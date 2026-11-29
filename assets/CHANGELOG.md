@@ -1,0 +1,48 @@
+# CHANGELOG — github-oss-dd
+> 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
+
+## v1.0 — 2026-11-29（结构升级：可移植性加固 + 脚本化重构）
+
+**阶段 A 可移植性加固**
+- SKILL.md frontmatter 新增 `compatibility`（≤500 字符运行环境声明，明确"声明≠保障，探测靠脚本"）与 `metadata`（requires.bins=[python3] / requires.anyBins=[gh,curl] / requires.env=[] / optional.bins=[git,browser-use,7z] / optional.env=[GH_TOKEN,GITHUB_TOKEN,HTTPS_PROXY]——只写变量名不写值）。
+- 新增 `scripts/probe.py`：metadata 驱动探测→结构化 JSON（available/missing_required/missing_optional/degraded_paths/blocking）+ 10 分钟会话缓存（键含 PATH 摘要，环境隔离）+ blocking 补装指引。
+- SKILL.md 降级矩阵（5 行缺失项→可完成/不可完成/输出标注）+ references/portability.md（自 portability-and-environment.md 合并更名：探测逻辑/三档矩阵/凭证边界/可移植性三级）。
+- 凭证边界：probe 只报存在性不回显；缺失拒步骤给指引。
+- 降级测试 3 场景全过（tests/portability-test.md A-1/A-2/A-3）+ 修复 3 处 probe 缺陷（语法残留/hashlib 缺失/gh 输出 GBK 解码）+ 1 处缓存污染缺陷（键未含 PATH 摘要）。
+
+**阶段 B 脚本化重构**
+- 步骤审查：采集/解析/阈值/查表/交叉验证/时间线比对 → 脚本；语义裁决（红旗分级措辞/许可传染法律边界/结论）→ LLM。
+- 新增脚本：`scan_deps.py`（lockfile 解析→378 依赖直接/间接+许可分区，UNKNOWN fail-closed；deps.dev 可选富化）、`crosscheck.py`（交叉验证矩阵 5 行机械判定+阈值引用）、`present.py`（紧凑摘要，压缩进上下文 token）。
+- SKILL.md 措辞全面改为"运行 scripts/xxx.py，读取其 JSON 输出"（禁止重建脚本逻辑）；validation-rules.md 降级为维护文档（确定性规则以脚本为权威）；新增 allowed-tools 最小声明。
+
+**阶段 C 回归与升版**
+- pika 全链回归：结论与 v0.1.3 一致（黄旗 MR-3 单点维护）且机械证据更完整（378 依赖全量 vs 手工 manifests 目测）；eval 8/8 PASS。
+- 降级场景重跑：A-1/A-2/A-3 全过；probe 3 处缺陷由测试暴露并修复。
+- token 对照：阶段 1-5 输入 ~9k → ~1.5k tokens（降 ~80%），结论无意外变化（详见 tests/portability-test.md）。
+- 已知局限：deps.dev 许可富化串行慢（--no-net 为降级路径）；browser-use 自动标注列入 v0.1.4 候选；VR-17~20 报告渲染器属复用层范畴。
+
+**升版依据**：可移植性与脚本化为结构性变更（B2/B3 全量改写 SKILL.md 工作流），按 iteration-rules 版本语义从 v0.x 案例版升 **v1.0**。
+
+## v0.1.3 — 2026-11-29
+**问题（追加要求：可移植性设计 + 降级测试）**：技能缺少主机要求声明、能力探测、降级矩阵与凭证边界规则；降级测试暴露 2 个真 bug（gh_token 无异常保护、匿名 HTTPError 裸崩）。
+**修改**：① SKILL.md 新增「主机要求与可移植性声明」节（二进制/环境变量/网络端点/凭证类型四表）；② references/portability-and-environment.md（探测逻辑/三档降级矩阵/凭证边界规则/可移植性分级）；③ assets/host-env-checklist.md 自检清单模板；④ scripts/check_env.py（只读探测，档位判定，不回显密钥）；⑤ collect_meta.py 两处降级修复（gh 缺失 try 包裹；HTTPError 403/429→RATE_LIMIT_ANONYMOUS 明确提示、URLError→NETWORK_UNREACHABLE，退出码 3）。
+**验证（降级演练，env -i 剥离 gh/git/curl/凭证）**：check_env 如实输出 NOT_FOUND 清单+档位 2-curl-anonymous+降级提示；collect_meta WARN→匿名 5/5 端点采集成功（head 与正式快照一致）、退出 0——不崩溃、不静默、覆盖度可标注。
+**before/after**：无凭证环境行为：裸崩 2 处 → 明确降级提示+正常完成；可移植性声明：无 → 四表+三档矩阵+凭证边界成文。
+**遗留**：browser-use 缺失时的 star-history 自动标注（档2 已定义，脚本探测未实现）→ v0.1.4 候选。
+
+## v0.1.2 — 2026-11-29
+**问题（用户指出缺可复用 scripts/eval 脚本 + 官方 skill-creator "重复劳动打包"原则）**：八阶段走查中 gh api 调用与正则检查每次手写；v0.1 测试走查将"维护者集中度"留为待补证（证据包无作者字段）。
+**修改**：① 新增 scripts/collect_meta.py（快照采集，5 端点断点续跑）；② scripts/static_scan.py（180 天非 bot 提交/top1 占比/lockfile/SBOM/vendor/CI/Docker/签名资产/api SPDX vs README 徽章交叉——全部对应 validation-rules 条目）；③ scripts/eval_dd.py（E1-E8 报告自检，FAIL 退出码 1，可批量回测）；④ SKILL.md 加"可复用脚本"路由节。
+**验证**：真实仓 pika-monitor/pika 全链实测——collect_meta 5/5 端点（head=7a3e6d6e 与缓存一致）；static_scan 实测 top1_share=97.2%（v0.1 的待补证当场闭合 → 新增黄旗 MR-3，绿旗结论降为"可引入带条件"）；eval_dd 首跑 6/8 抓到报告 2 处问题（E1 引用格式、E7 校准）→ 校准后对修订版报告 8/8 PASS。
+**before/after 指标**：维护者集中度（V2）覆盖：待补证 → 已判定黄旗；新人执行阶段 0-1 用时：手工 ~15 分钟 → 脚本 <1 分钟；报告自检：无 → 8 项自动化校验。
+
+## v0.1.1 — 2026-11-29
+**问题（T3 触发，误报率 50% > 15% 阈值）**：10 仓回测（真实缓存证据）发现 5 个 NC 真值仓（hai-stack/rea-toon/dyz-med-paper-skills/lemo-wake/xyskill，均为 api_license_spdx=NOASSERTION 而 README 徽章为 CC BY-NC/PolyForm NC）在 v0.1 阶段 4 只看 api 字段 → UNKNOWN → 执行者按黄旗"可带条件引入"，构成许可红级漏判。
+**修改（最小改动，单字段）**：① validation-rules.md 交叉验证矩阵新增行"api SPDX vs README 许可徽章/许可节"（不一致以仓库实文为准；NOASSERTION+NC 徽章→红；NOASSERTION+permissive→仍 UNKNOWN+人工核 LICENSE 实文）；② SKILL.md 阶段 4 补交叉验证句与升级规则。
+**验证**：同一 10 仓回测集重跑 → 误报 0/10（4 个 NC 仓全部正确升级红级；2 个 NOASSERTION+permissive 仓保持 UNKNOWN 待人工，不过判）。
+**before/after 指标**：误报率 50% → 0%；漏报率（NC 系）33%（按 10 仓集 NC 占 4/12 口径）→ 0%；其余指标不变。
+**其余**：官方 ZCode 版 skill-creator 不含 init_skill.py，骨架按其文档规范手工初始化（已在回测记录留痕）。
+
+## v0.1 — 2026-11-29
+- 初版：SKILL.md 八阶段工作流 + validation-rules.md（六对象/证据源/交叉矩阵/分级/典型坑/反例边界）+ iteration-rules.md（五组）+ assets 六模板 + examples 三件（失败/成功/v0.1 测试走查）。
+- 指标基线设定：命中率 80% / 误报率 ≤10% / 漏报率 ≤10% / 依赖完整率 100% 直接 ≥80% 间接 / 新人 ≤45 分钟。

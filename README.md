@@ -1,0 +1,57 @@
+# github-oss-dd
+
+ZCode 技能：**对 GitHub 开源项目做供应链尽调**——代码与依赖风险、间接依赖与构建脚本投毒检查、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染性判定，输出带证据引用的风险清单、红旗分级（红/黄/绿）与待补证清单。
+
+## 安装（ZCode）
+
+```bash
+# 复制到用户技能目录（任一发现路径均可）
+cp -r . ~/.agents/skills/github-oss-dd/
+```
+
+## 快速开始
+
+```bash
+# 0. 能力探测（档位判定 + 凭证检查，只读、不回显密钥）
+python scripts/probe.py
+
+# 1. 快照采集（5 端点，断点续跑）
+python scripts/collect_meta.py <owner>/<repo> --out <快照根> --as-of 2026-11-29
+
+# 2. 机械扫描（180 天非 bot 提交 / top1 占比 / lockfile / 构建脚本命中 / api SPDX vs README 徽章交叉）
+python scripts/static_scan.py <快照目录>
+
+# 3. 依赖树与许可分区（--no-net 为离线降级；deps.dev 富化默认开启）
+python scripts/scan_deps.py <快照目录> --use-context commercial_closed
+
+# 4. 交叉验证矩阵
+python scripts/crosscheck.py <快照目录>
+
+# 5. 紧凑摘要（给 LLM 解读，省 token）
+python scripts/present.py <快照目录>
+
+# 6. 报告自检（E1-E8：证据引用密度/词汇纪律/反例边界/交叉验证≥2组）
+python scripts/eval_dd.py <报告.md>
+```
+
+规则与分级标准见 [`SKILL.md`](SKILL.md) 与 [`references/validation-rules.md`](references/validation-rules.md)；迭代机制见 [`references/iteration-rules.md`](references/iteration-rules.md)；可移植性与凭证边界见 [`references/portability.md`](references/portability.md)。
+
+## 结构
+
+```
+SKILL.md                      工作流 + 降级矩阵 + 主机要求（<500 行）
+references/validation-rules.md 验证规则（维护文档：确定性阈值已脚本化）
+references/iteration-rules.md  迭代规则（触发/指标/变更/版本/Owner 五组）
+references/portability.md      可移植性分级 + 凭证边界
+scripts/                       probe / collect_meta / static_scan / scan_deps
+                               / crosscheck / present / eval_dd（stdlib-only）
+assets/                        六张模板 + CHANGELOG
+examples/                      失败案例 / 成功案例 / 测试走查 / 降级演练
+tests/                         可移植性与脚本化回归记录
+```
+
+## 版本
+
+v1.0（2026-11-29）——见 `assets/CHANGELOG.md`（v0.1→v0.1.1 误报回测 50%→0%→v0.1.2 脚本化→v0.1.3 可移植加固→v1.0 结构升级）。
+
+许可：未随附开源许可前，仓库内容默认保留所有权利；引用规则与模板请标注来源。
