@@ -102,6 +102,18 @@ def dispatch(case: dict, snap: Path, phrases: list, description: str):
         missing_skill = [s for s in case.get("skill_contains", []) if s not in skill]
         return (not missing and not missing_skill), f"参考缺={missing or '无'} 正文缺={missing_skill or '无'}"
 
+    # ---- 持续运营治理契约 ----
+    if ctype == "governance_contract":
+        ref_name = case.get("reference", "workflow-governance.md")
+        ref = ROOT / "references" / ref_name
+        if not ref.exists():
+            return False, f"references/{ref_name} 缺失"
+        text = ref.read_text(encoding="utf-8")
+        missing = [s for s in case.get("expect_contains", []) if s not in text]
+        skill = SKILL_MD.read_text(encoding="utf-8")
+        missing_skill = [s for s in case.get("skill_contains", []) if s not in skill]
+        return (not missing and not missing_skill), f"参考缺={missing or '无'} 正文缺={missing_skill or '无'}"
+
     # ---- 输出质量（实际执行脚本）----
     if ctype != "output_quality":
         return False, f"未知用例类型: {ctype}"

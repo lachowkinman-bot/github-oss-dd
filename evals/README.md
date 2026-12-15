@@ -21,6 +21,8 @@ python -I evals/run_evals.py --keep-tmp # 保留临时副本便于排错
 | `T-POS-` | trigger（正例） | 中文/英文/混合的代表性请求应触发 |
 | `T-NEG-` / `T-AMB-` | trigger（负例/歧义） | 泛编程问答、版本咨询、仅问 star 数等不应触发 |
 | `Q-` | output_quality | 对 `data-test/pika-monitor__pika` 临时副本**实际执行** probe / static_scan / crosscheck / scan_deps / present / eval_dd，并校验输出；含凭证边界静态守卫 |
+| `P-` | portfolio_contract | 组合模式四层验收、生命周期、真实性评级契约 |
+| `G-` | governance_contract | 持续运营七项闭环、周/月/季节奏、交接/复盘留痕契约 |
 
 输出质量用例逐项验证：机械字段与阈值、交叉矩阵机械行、离线许可分区 fail-closed、
 快照 pinning、紧凑摘要、报告 E1–E8 自检（合格报告全 PASS / 劣质报告被拒）。

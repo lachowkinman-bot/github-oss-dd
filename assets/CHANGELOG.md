@@ -1,6 +1,20 @@
 # CHANGELOG — github-oss-dd
 > 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
 
+## v1.2 — 2026-12-15（持续运营治理 + 工作流 review-revision）
+
+**问题**：全盘模式能完成一次尽调，但运营层缺少固定节奏、定期复盘/交接契约、工作流级 review-revision 审计和对应 Evals；存在“脚本存在但不知道何时运行、交接后无法独立接手”的风险。
+
+**修改**：
+- 新增 `references/workflow-governance.md`：七项闭环（新增内容、去重、定期复盘、技能迭代、定期交接、溯源评估与 Evals、工作流 review-revision）、周/月/季与事件触发节奏、交接快照模板、人工签核边界、逾期与失败处理。
+- `SKILL.md` 新增「持续运营、交接与工作流 review-revision」节与导航；description 增加定期复盘、工作流复盘、定期交接、技能迭代、review-revision 等中英触发词。
+- `evals/` 新增治理契约用例 G-01–G-03 与触发用例 T-POS-10–T-POS-12；`run_evals.py` 支持 `governance_contract`。
+- README/evals README 同步运营节奏与契约说明。
+
+**验证**：RED（新增用例后 32/36 PASS）→ GREEN（实现契约后 `python -I evals/run_evals.py` 36/36 PASS，触发词覆盖全量）。
+
+**升版依据**：新增持续运营治理面与工作流 review-revision 契约，按 iteration-rules 从 v1.1 升 **v1.2**；单仓八阶段与既有脚本行为不变。
+
 ## v1.1 — 2026-12-15（组合/全盘模式 + 四层 Evals）
 
 **问题**：单仓尽调已闭环，但用户需要全盘复盘、真实性/营销评级、新增/重复/重大更新生命周期；原技能没有组合模式入口与跨仓验收。

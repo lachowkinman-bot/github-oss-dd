@@ -34,7 +34,7 @@ python scripts/present.py <快照目录>
 python scripts/eval_dd.py <报告.md>
 ```
 
-规则与分级标准见 [`SKILL.md`](SKILL.md) 与 [`references/validation-rules.md`](references/validation-rules.md)；迭代机制见 [`references/iteration-rules.md`](references/iteration-rules.md)；可移植性与凭证边界见 [`references/portability.md`](references/portability.md)。
+规则与分级标准见 [`SKILL.md`](SKILL.md) 与 [`references/validation-rules.md`](references/validation-rules.md)；迭代机制见 [`references/iteration-rules.md`](references/iteration-rules.md)；持续运营、交接与工作流 review-revision 见 [`references/workflow-governance.md`](references/workflow-governance.md)；可移植性与凭证边界见 [`references/portability.md`](references/portability.md)。
 
 ## 组合 / 全盘模式
 
@@ -61,6 +61,7 @@ references/validation-rules.md 验证规则（维护文档：确定性阈值已�
 references/iteration-rules.md  迭代规则（触发/指标/变更/版本/Owner 五组）
 references/portability.md      可移植性分级 + 凭证边界
 references/portfolio-mode.md   组合/全盘模式 + 四层 Evals
+references/workflow-governance.md 持续运营：七项闭环 + 周/月/季节奏 + 交接/复盘模板
 scripts/                       probe / collect_meta / static_scan / scan_deps
                                / crosscheck / present / eval_dd（stdlib-only）
 assets/                        模板 + CHANGELOG
@@ -70,8 +71,17 @@ evals/                         触发/输出质量/组合模式契约用例
 data-test/                     pika 真实缓存夹具
 ```
 
+## 持续运营与工作流 review-revision
+
+当用户要求“定期复盘、定期交接、工作流复盘、review-revision、技能迭代”时，按
+[`references/workflow-governance.md`](references/workflow-governance.md) 执行：
+
+- 七项闭环：新增内容、去重、定期复盘、技能迭代、定期交接、溯源评估与 Evals、工作流 review-revision。
+- 节奏：每周增量扫描与交接；每月全盘复盘与工作流审计；每季度技能迭代评审；事件触发立即处理。
+- 交接必须包含 `snapshot_id`、Evals、人工签核、未决项、待办与下一动作；不得伪造签核。
+
 ## 版本
 
-v1.1（2026-12-15）——组合/全盘模式 + 四层 Evals（30/30 PASS）。见 `assets/CHANGELOG.md`。
+v1.2（2026-12-15）——持续运营治理 + 定期复盘/交接/workflow review-revision 契约（36/36 PASS）。见 `assets/CHANGELOG.md`。
 
 许可：未随附开源许可前，仓库内容默认保留所有权利；引用规则与模板请标注来源。

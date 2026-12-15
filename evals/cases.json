@@ -1,5 +1,5 @@
 {
- "schema_version": "1.0",
+ "schema_version": "1.1",
  "skill": "github-oss-dd",
  "note": "evals-based iteration loop: cases here are the regression set; run_evals.py output is the backtest evidence. Replaces CHANGELOG/backtest-log.",
  "fixture": "data-test/pika-monitor__pika",
@@ -37,7 +37,17 @@
   "which projects are production-ready",
   "marketing hype",
   "duplicate repo",
-  "major update"
+  "major update",
+  "新增内容",
+  "定期复盘",
+  "工作流复盘",
+  "定期交接",
+  "技能迭代",
+  "review-revision",
+  "periodic retrospective",
+  "handoff",
+  "workflow review",
+  "skill iteration"
  ],
  "cases": [
   {
@@ -314,6 +324,77 @@
    "name": "普通营销文案不应触发",
    "request": "帮我写一段产品营销文案。",
    "expect_trigger": false
+  },
+  {
+   "id": "G-01",
+   "type": "governance_contract",
+   "reference": "workflow-governance.md",
+   "name": "持续运营治理契约覆盖七项闭环",
+   "expect_contains": [
+    "新增内容",
+    "去重",
+    "定期复盘",
+    "定期交接",
+    "Evals",
+    "review-revision",
+    "Owner"
+   ],
+   "skill_contains": [
+    "workflow-governance.md",
+    "持续运营"
+   ]
+  },
+  {
+   "id": "G-02",
+   "type": "governance_contract",
+   "reference": "workflow-governance.md",
+   "name": "治理节奏覆盖周/月/季与事件触发",
+   "expect_contains": [
+    "每周",
+    "每月",
+    "每季度",
+    "事件触发",
+    "逾期"
+   ],
+   "skill_contains": [
+    "运营节奏"
+   ]
+  },
+  {
+   "id": "G-03",
+   "type": "governance_contract",
+   "reference": "workflow-governance.md",
+   "name": "交接与复盘留痕模板可执行",
+   "expect_contains": [
+    "snapshot_id",
+    "人工签核",
+    "待办",
+    "变更记录"
+   ],
+   "skill_contains": [
+    "技能迭代"
+   ]
+  },
+  {
+   "id": "T-POS-10",
+   "type": "trigger",
+   "name": "持续运营：定期复盘与交接",
+   "request": "请做定期复盘，并生成本次定期交接快照。",
+   "expect_trigger": true
+  },
+  {
+   "id": "T-POS-11",
+   "type": "trigger",
+   "name": "持续运营：工作流 review-revision",
+   "request": "对整个尽调工作流做一次 review-revision，检查是否会识别新增内容。",
+   "expect_trigger": true
+  },
+  {
+   "id": "T-POS-12",
+   "type": "trigger",
+   "name": "持续运营：英文 skill iteration",
+   "request": "Run a workflow review and skill iteration with Evals for this GitHub due diligence workflow.",
+   "expect_trigger": true
   }
  ]
 }

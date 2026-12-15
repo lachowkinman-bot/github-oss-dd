@@ -1,6 +1,6 @@
 ---
 name: github-oss-dd
-description: "GitHub 开源项目/仓库/第三方库的供应链尽调（OSS supply-chain due diligence / dependency risk assessment）：逐仓产出带证据引用的风险清单——依赖与构建脚本投毒、间接依赖与许可分区、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染义务、红/黄/绿红旗分级与待补证清单。中文触发：尽调、供应链、依赖安全评估、能不能用于生产、依赖有没有风险、这个项目还活着吗、许可证合规、star 异常甄别、维护者画像、fork/镜像仓调查、能不能商用、选型对比、全盘复盘、所有项目、哪些项目能用、营销噱头、真实性评级、新增项目、重复项目、重大更新、生命周期；用户问「这个 repo 能不能用于生产」「这个依赖有没有风险」「这个项目还活着吗」时即使没说「尽调」也要触发。English triggers: due diligence on a GitHub repo / open-source dependency, OSS supply-chain risk, is this dependency safe for production / commercial use, license compliance and copyleft contagion, maintainer bus factor and activity check, fake star / star anomaly detection, fork/mirror investigation, portfolio review, which projects are production-ready, marketing hype, duplicate repo, major update. 不触发：泛泛的编程问答、与尽调无关的代码编写或重构、非 GitHub 生态的版本升级咨询。"
+description: "GitHub 开源项目/仓库/第三方库的供应链尽调（OSS supply-chain due diligence / dependency risk assessment）：逐仓产出带证据引用的风险清单——依赖与构建脚本投毒、间接依赖与许可分区、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染义务、红/黄/绿红旗分级与待补证清单。中文触发：尽调、供应链、依赖安全评估、能不能用于生产、依赖有没有风险、这个项目还活着吗、许可证合规、star 异常甄别、维护者画像、fork/镜像仓调查、能不能商用、选型对比、全盘复盘、所有项目、哪些项目能用、营销噱头、真实性评级、新增项目、重复项目、重大更新、生命周期、新增内容、去重、定期复盘、工作流复盘、定期交接、技能迭代、review-revision；用户问「这个 repo 能不能用于生产」「这个依赖有没有风险」「这个项目还活着吗」时即使没说「尽调」也要触发。English triggers: due diligence on a GitHub repo / open-source dependency, OSS supply-chain risk, is this dependency safe for production / commercial use, license compliance and copyleft contagion, maintainer bus factor and activity check, fake star / star anomaly detection, fork/mirror investigation, portfolio review, which projects are production-ready, marketing hype, duplicate repo, major update, periodic retrospective, handoff, workflow review, skill iteration. 不触发：泛泛的编程问答、与尽调无关的代码编写或重构、非 GitHub 生态的版本升级咨询。"
 compatibility: Python>=3.10（脚本 stdlib-only，无 pip 依赖）；必需 bin: python3；任一 bin:
   gh 或 curl；可选 bin: git/browser-use/7z；可选 env: GH_TOKEN/GITHUB_TOKEN/HTTPS_PROXY
   （凭证只经环境变量或 gh keyring，绝不写入任何文件）。Windows/macOS/Linux 均可。
@@ -44,10 +44,11 @@ allowed-tools: Bash(python3 scripts/*.py:*), Bash(python scripts/*.py:*), Bash(g
 - `references/output-format.md` — 输出表格模板索引、证据格式、结论段示例。
 - `references/iteration-rules.md` — 触发/指标/evals 迭代闭环/版本回滚/Owner 节奏。
 - `references/portfolio-mode.md` — 组合/全盘模式：四层 Evals、真实性/营销评级、生命周期（新增/重复/重大更新）。
+- `references/workflow-governance.md` — 持续运营治理：新增内容、去重、定期复盘、定期交接、技能迭代、溯源评估与 Evals、工作流 review-revision。
 - `scripts/` — 确定性脚本（probe / collect_meta / static_scan / scan_deps / crosscheck /
   present / eval_dd）。
 - `assets/` — 输出表格模板（阶段 7 填写）。
-- `evals/` — 触发、输出质量与组合模式契约用例 + `run_evals.py` 执行器。
+- `evals/` — 触发、输出质量、组合模式与治理契约用例 + `run_evals.py` 执行器。
 
 ## 工作流（八阶段；"运行" = 执行脚本并读其 JSON 输出，不重建脚本逻辑）
 
@@ -97,6 +98,14 @@ allowed-tools: Bash(python3 scripts/*.py:*), Bash(python scripts/*.py:*), Bash(g
 - 组合模式必须跑 `evals/lifecycle/`、`evals/trust_hype/`、`evals/retrospective/`，全部 PASS
   （人工项可 pending，但不得伪装成已签）后才可宣称全盘完成。
 
+## 持续运营、交接与工作流 review-revision
+
+当用户要求定期复盘、工作流复盘、定期交接、技能迭代或 review-revision 时，按
+`references/workflow-governance.md` 执行。运营节奏固定为：每周增量扫描与交接快照；
+每月全盘复盘与工作流 review-revision；每季度技能迭代评审；事件触发（Eval FAIL、来源缺失、
+新风险模式、用户重启）立即审计并阻断交付。每次交接必须记录 `snapshot_id`、Evals、人工签核、
+待办与下一动作；每次修订必须有变更记录与回测证据。七项闭环全部 PASS 才能宣称工作流健康。
+
 ## 反例边界（速查；完整表见 `references/validation-rules.md` §6）
 
 归档项目 / 停维声明 / 内部 fork → 不按活跃度红旗处理，记「上游定位=已停维，按冻结版本评估」；
@@ -107,4 +116,5 @@ star 异常需时间序列佐证，fork/star 比异常只作甄别候选；无 s
 
 每次产出必须经 `scripts/eval_dd.py` 全 PASS。规则变更走 `references/iteration-rules.md` 的
 evals 闭环：新增/更新 `evals/` 用例 → 运行 `python -I evals/run_evals.py` → before/after
-对比 → 升版。禁止无回测变更，禁止覆盖旧版。
+对比 → 升版。禁止无回测变更，禁止覆盖旧版。技能迭代评审同时检查
+`references/workflow-governance.md` 的七项运营闭环与交接留痕契约。
