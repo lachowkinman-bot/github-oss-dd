@@ -1,0 +1,39 @@
+{
+ "repo": "pika-monitor/pika",
+ "as_of": "2026-11-29",
+ "cross": [
+  {
+   "rule": "star×commit",
+   "stars": 695,
+   "commits_180d_nonbot": 71,
+   "verdict": "consistent",
+   "threshold": "stars≥5000 且 180天提交<10 → 异常候选（需时间序列佐证）"
+  },
+  {
+   "rule": "fork×commit",
+   "fork_star_ratio": 0.125,
+   "verdict": "normal_range",
+   "threshold": ">0.5 → 甄别候选；仅候选不定论"
+  },
+  {
+   "rule": "维护者×响应",
+   "closed_issue_median_days": 7.5,
+   "open_issues_no_reply_over_30d": 0,
+   "verdict": "healthy_or_sampled",
+   "threshold": "中位 >30 天或 stale>3 → 黄旗候选"
+  },
+  {
+   "rule": "release×commit",
+   "latest_release": "2026-10-03",
+   "last_commit": "2026-10-03",
+   "drift_days": 0,
+   "verdict": "consistent",
+   "threshold": ">90 天错位 → 发版纪律候选"
+  },
+  {
+   "rule": "README×代码",
+   "has_deploy_artifact": true,
+   "note": "能力声明与实现的语义比对属 LLM 阶段；机械层仅确认部署产物存在性"
+  }
+ ]
+}

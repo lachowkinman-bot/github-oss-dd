@@ -1,0 +1,3099 @@
+{
+ "use_context": "internal_only",
+ "lockfiles": [
+  "go.sum",
+  "web/package-lock.json"
+ ],
+ "unresolved_lockfiles": [],
+ "counts": {
+  "total": 378,
+  "direct": 23,
+  "indirect_or_unknown": 355,
+  "zones": {
+   "UNKNOWN": 378
+  }
+ },
+ "direct": [
+  {
+   "name": "@dnd-kit/core",
+   "version": "6.3.1",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@dnd-kit/modifiers",
+   "version": "9.0.0",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@dnd-kit/sortable",
+   "version": "10.0.0",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@dnd-kit/utilities",
+   "version": "3.2.2",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/vite",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tanstack/react-query",
+   "version": "5.101.4",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@vitejs/plugin-react",
+   "version": "6.0.5",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "antd",
+   "version": "6.5.3",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "clsx",
+   "version": "2.1.1",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "copy-to-clipboard",
+   "version": "4.0.2",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "dayjs",
+   "version": "1.11.21",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "eslint",
+   "version": "10.8.0",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "globals",
+   "version": "17.8.0",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lucide-react",
+   "version": "1.28.0",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "qs",
+   "version": "6.15.3",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "react",
+   "version": "19.2.8",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "react-dom",
+   "version": "19.2.8",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "react-router-dom",
+   "version": "7.18.2",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "tailwind-merge",
+   "version": "3.6.0",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "tw-animate-css",
+   "version": "1.4.0",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "typescript",
+   "version": "6.0.3",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "typescript-eslint",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "vite",
+   "version": "8.1.4",
+   "system": "npm",
+   "direct": true,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  }
+ ],
+ "indirect": [
+  {
+   "name": "aead.dev/minisign",
+   "version": "0.3.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "filippo.io/edwards25519",
+   "version": "1.2.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/coreos/go-oidc/v3",
+   "version": "3.21.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/dustin/go-humanize",
+   "version": "1.1.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/ebitengine/purego",
+   "version": "0.11.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/frankban/quicktest",
+   "version": "1.14.6",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/fsnotify/fsnotify",
+   "version": "1.10.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/gabriel-vasile/mimetype",
+   "version": "1.4.15",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/glebarez/go-sqlite",
+   "version": "1.23.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/glebarez/sqlite",
+   "version": "1.11.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-errors/errors",
+   "version": "1.5.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-jose/go-jose/v4",
+   "version": "4.1.4",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-ole/go-ole",
+   "version": "1.2.6",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-orz/cache",
+   "version": "0.0.5",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-orz/orz",
+   "version": "0.4.3",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-orz/orz/drivers/postgres",
+   "version": "0.0.0-20260929025942-9157e2717ed6",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-orz/orz/drivers/sqlite",
+   "version": "0.0.0-20260929025942-9157e2717ed6",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-orz/toolkit",
+   "version": "0.1.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-playground/assert/v2",
+   "version": "2.2.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-playground/locales",
+   "version": "0.14.2",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-playground/universal-translator",
+   "version": "0.18.2",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-playground/validator/v10",
+   "version": "10.30.5",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-sql-driver/mysql",
+   "version": "1.10.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/go-viper/mapstructure/v2",
+   "version": "2.5.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/golang-jwt/jwt/v5",
+   "version": "5.3.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/golang-sql/civil",
+   "version": "0.0.0-20220223132316-b832511892a9",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/golang-sql/sqlexp",
+   "version": "0.1.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/google/go-cmp",
+   "version": "0.7.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/google/pprof",
+   "version": "0.0.0-20260802141513-ef3492d7dac3",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/google/uuid",
+   "version": "1.6.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/google/wire",
+   "version": "0.7.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/gorilla/websocket",
+   "version": "1.5.3",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/hashicorp/golang-lru/v2",
+   "version": "2.0.7",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/inconshreveable/mousetrap",
+   "version": "1.1.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/jackc/pgpassfile",
+   "version": "1.0.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/jackc/pgservicefile",
+   "version": "0.0.0-20240606120523-5a60cdf6a761",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/jackc/pgx/v5",
+   "version": "5.11.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/jackc/puddle/v2",
+   "version": "2.2.2",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/jinzhu/inflection",
+   "version": "1.0.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/jinzhu/now",
+   "version": "1.1.5",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/jpillora/backoff",
+   "version": "1.0.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/kardianos/service",
+   "version": "1.3.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/kr/pretty",
+   "version": "0.3.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/kr/text",
+   "version": "0.2.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/labstack/echo/v5",
+   "version": "5.4.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/leodido/go-urn",
+   "version": "1.5.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/libdns/alidns",
+   "version": "1.0.7",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/libdns/cloudflare",
+   "version": "0.2.2",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/libdns/huaweicloud",
+   "version": "1.0.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/libdns/libdns",
+   "version": "1.1.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/libdns/tencentcloud",
+   "version": "1.4.3",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/lufia/plan9stats",
+   "version": "0.0.0-20211012122336-39d0f177ccd0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/mattn/go-isatty",
+   "version": "0.0.24",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/mattn/go-sqlite3",
+   "version": "1.14.22",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/microsoft/go-mssqldb",
+   "version": "1.7.2",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/minio/selfupdate",
+   "version": "0.6.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/ncruces/go-strftime",
+   "version": "1.1.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/oschwald/geoip2-golang",
+   "version": "1.13.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/oschwald/maxminddb-golang",
+   "version": "1.13.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/pelletier/go-toml/v2",
+   "version": "2.4.3",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/power-devops/perfstat",
+   "version": "0.0.0-20260805114148-88456608a4f6",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/prometheus-community/pro-bing",
+   "version": "0.9.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/remyoudompheng/bigfft",
+   "version": "0.0.0-20230129092748-24d4a6f8daec",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/robfig/cron/v3",
+   "version": "3.0.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/rogpeppe/go-internal",
+   "version": "1.13.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/sagikazarmark/locafero",
+   "version": "0.12.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/shirou/gopsutil/v4",
+   "version": "4.26.9",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/sourcegraph/conc",
+   "version": "0.3.1-0.20240121214520-5f936abd7ae8",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/spf13/afero",
+   "version": "1.15.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/spf13/cast",
+   "version": "1.10.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/spf13/cobra",
+   "version": "1.10.2",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/spf13/pflag",
+   "version": "1.0.10",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/spf13/viper",
+   "version": "1.21.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/stretchr/testify",
+   "version": "1.12.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/subosito/gotenv",
+   "version": "1.6.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/tklauser/go-sysconf",
+   "version": "0.4.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/tklauser/numcpus",
+   "version": "0.12.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/valyala/bytebufferpool",
+   "version": "1.0.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/valyala/fasttemplate",
+   "version": "1.2.2",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "github.com/yusufpapurcu/wmi",
+   "version": "1.2.4",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "go.uber.org/goleak",
+   "version": "1.3.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "go.uber.org/multierr",
+   "version": "1.11.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "go.uber.org/zap",
+   "version": "1.28.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "go.yaml.in/yaml/v3",
+   "version": "3.0.5",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "golang.org/x/crypto",
+   "version": "0.57.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "golang.org/x/mod",
+   "version": "0.41.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "golang.org/x/net",
+   "version": "0.59.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "golang.org/x/oauth2",
+   "version": "0.37.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "golang.org/x/sync",
+   "version": "0.23.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "golang.org/x/sys",
+   "version": "0.48.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "golang.org/x/text",
+   "version": "0.42.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "golang.org/x/time",
+   "version": "0.15.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "golang.org/x/tools",
+   "version": "0.50.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gopkg.in/alexcesaro/quotedprintable.v3",
+   "version": "3.0.0-20150716171945-2caba252f4dc",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gopkg.in/check.v1",
+   "version": "1.0.0-20201130134442-10cb98267c6c",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gopkg.in/gomail.v2",
+   "version": "2.0.0-20160411212932-81ebce5c23df",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gopkg.in/natefinch/lumberjack.v2",
+   "version": "2.2.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gopkg.in/yaml.v3",
+   "version": "3.0.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gorm.io/datatypes",
+   "version": "1.2.7",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gorm.io/driver/mysql",
+   "version": "1.6.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gorm.io/driver/postgres",
+   "version": "1.6.3",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gorm.io/driver/sqlite",
+   "version": "1.6.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gorm.io/driver/sqlserver",
+   "version": "1.6.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gorm.io/gorm",
+   "version": "1.31.2",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/cc/v4",
+   "version": "4.29.7",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/ccgo/v4",
+   "version": "4.36.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/fileutil",
+   "version": "1.4.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/gc/v2",
+   "version": "2.6.5",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/gc/v3",
+   "version": "3.1.5",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/goabi0",
+   "version": "0.2.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/libc",
+   "version": "1.77.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/mathutil",
+   "version": "1.7.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/memory",
+   "version": "1.12.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/opt",
+   "version": "0.2.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/sortutil",
+   "version": "1.2.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/sqlite",
+   "version": "1.60.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/strutil",
+   "version": "1.2.1",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "modernc.org/token",
+   "version": "1.1.0",
+   "system": "go",
+   "direct": null,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@ant-design/colors",
+   "version": "8.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@ant-design/cssinjs",
+   "version": "2.1.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@ant-design/cssinjs-utils",
+   "version": "2.1.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@ant-design/fast-color",
+   "version": "3.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@ant-design/icons",
+   "version": "6.3.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@ant-design/icons-svg",
+   "version": "4.5.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@ant-design/react-slick",
+   "version": "2.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@babel/runtime",
+   "version": "7.29.7",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@dnd-kit/accessibility",
+   "version": "3.1.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@emnapi/core",
+   "version": "1.11.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@emnapi/runtime",
+   "version": "1.11.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@emnapi/wasi-threads",
+   "version": "1.2.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@emotion/hash",
+   "version": "0.8.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@emotion/unitless",
+   "version": "0.7.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@eslint-community/eslint-utils",
+   "version": "4.10.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "eslint-visitor-keys",
+   "version": "3.4.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@eslint-community/regexpp",
+   "version": "4.12.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@eslint/config-array",
+   "version": "0.23.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@eslint/config-helpers",
+   "version": "0.7.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@eslint/core",
+   "version": "1.2.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@eslint/object-schema",
+   "version": "3.0.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@eslint/plugin-kit",
+   "version": "0.7.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@humanfs/core",
+   "version": "0.19.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@humanfs/node",
+   "version": "0.16.8",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@humanfs/types",
+   "version": "0.15.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@humanwhocodes/module-importer",
+   "version": "1.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@humanwhocodes/retry",
+   "version": "0.4.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@jridgewell/gen-mapping",
+   "version": "0.3.13",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@jridgewell/remapping",
+   "version": "2.3.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@jridgewell/resolve-uri",
+   "version": "3.1.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@jridgewell/sourcemap-codec",
+   "version": "1.5.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@jridgewell/trace-mapping",
+   "version": "0.3.31",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@napi-rs/wasm-runtime",
+   "version": "1.2.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@oxc-project/types",
+   "version": "0.139.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/async-validator",
+   "version": "6.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/cascader",
+   "version": "1.17.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/checkbox",
+   "version": "2.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/collapse",
+   "version": "1.2.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/color-picker",
+   "version": "3.1.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/context",
+   "version": "2.0.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/dialog",
+   "version": "1.10.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/drawer",
+   "version": "1.4.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/dropdown",
+   "version": "1.0.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/form",
+   "version": "1.8.6",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/image",
+   "version": "1.9.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/input",
+   "version": "1.3.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/input-number",
+   "version": "1.6.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/mentions",
+   "version": "1.10.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/menu",
+   "version": "1.4.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/mini-decimal",
+   "version": "1.1.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/motion",
+   "version": "1.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/mutate-observer",
+   "version": "2.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/notification",
+   "version": "2.0.7",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/overflow",
+   "version": "1.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/pagination",
+   "version": "1.4.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/picker",
+   "version": "1.12.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/portal",
+   "version": "2.2.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/progress",
+   "version": "1.0.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/qrcode",
+   "version": "2.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/rate",
+   "version": "1.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/resize-observer",
+   "version": "1.1.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/segmented",
+   "version": "1.3.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/select",
+   "version": "1.8.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/slider",
+   "version": "1.1.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/steps",
+   "version": "1.2.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/switch",
+   "version": "1.0.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/table",
+   "version": "1.10.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/tabs",
+   "version": "1.11.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/tooltip",
+   "version": "1.4.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/tour",
+   "version": "2.4.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/tree",
+   "version": "1.3.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/tree-select",
+   "version": "1.11.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/trigger",
+   "version": "3.10.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/upload",
+   "version": "1.1.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/util",
+   "version": "1.12.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rc-component/virtual-list",
+   "version": "1.5.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@babel/runtime",
+   "version": "8.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-android-arm64",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-darwin-arm64",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-darwin-x64",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-freebsd-x64",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-linux-arm-gnueabihf",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-linux-arm64-gnu",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-linux-arm64-musl",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-linux-ppc64-gnu",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-linux-s390x-gnu",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-linux-x64-gnu",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-linux-x64-musl",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-openharmony-arm64",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-wasm32-wasi",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-win32-arm64-msvc",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/binding-win32-x64-msvc",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@rolldown/pluginutils",
+   "version": "1.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/node",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-android-arm64",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-darwin-arm64",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-darwin-x64",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-freebsd-x64",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-linux-arm-gnueabihf",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-linux-arm64-gnu",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-linux-arm64-musl",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-linux-x64-gnu",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-linux-x64-musl",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-wasm32-wasi",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@napi-rs/wasm-runtime",
+   "version": "1.1.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tybys/wasm-util",
+   "version": "0.10.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "tslib",
+   "version": "2.8.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-win32-arm64-msvc",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tailwindcss/oxide-win32-x64-msvc",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tanstack/query-core",
+   "version": "5.101.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@tybys/wasm-util",
+   "version": "0.10.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@typescript-eslint/eslint-plugin",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "ignore",
+   "version": "7.0.6",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@typescript-eslint/parser",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@typescript-eslint/project-service",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@typescript-eslint/scope-manager",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@typescript-eslint/tsconfig-utils",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@typescript-eslint/type-utils",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@typescript-eslint/types",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@typescript-eslint/typescript-estree",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@typescript-eslint/utils",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "@typescript-eslint/visitor-keys",
+   "version": "8.65.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "acorn",
+   "version": "8.18.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "acorn-jsx",
+   "version": "5.3.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "ajv",
+   "version": "6.15.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "balanced-match",
+   "version": "4.0.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "brace-expansion",
+   "version": "5.0.9",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "call-bind-apply-helpers",
+   "version": "1.0.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "call-bound",
+   "version": "1.0.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "compute-scroll-into-view",
+   "version": "3.1.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "cookie",
+   "version": "1.1.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "cross-spawn",
+   "version": "7.0.6",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "csstype",
+   "version": "3.2.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "debug",
+   "version": "4.4.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "deep-is",
+   "version": "0.1.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "detect-libc",
+   "version": "2.1.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "dunder-proto",
+   "version": "1.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "enhanced-resolve",
+   "version": "5.24.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "es-define-property",
+   "version": "1.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "es-errors",
+   "version": "1.3.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "es-object-atoms",
+   "version": "1.1.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "escape-string-regexp",
+   "version": "4.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "eslint-scope",
+   "version": "9.1.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "eslint-visitor-keys",
+   "version": "5.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "espree",
+   "version": "11.2.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "esquery",
+   "version": "1.7.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "esrecurse",
+   "version": "4.3.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "estraverse",
+   "version": "5.3.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "esutils",
+   "version": "2.0.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "fast-deep-equal",
+   "version": "3.1.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "fast-json-stable-stringify",
+   "version": "2.1.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "fast-levenshtein",
+   "version": "2.0.6",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "fdir",
+   "version": "6.5.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "file-entry-cache",
+   "version": "8.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "find-up",
+   "version": "5.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "flat-cache",
+   "version": "4.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "flatted",
+   "version": "3.4.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "fsevents",
+   "version": "2.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "function-bind",
+   "version": "1.1.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "get-intrinsic",
+   "version": "1.3.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "get-proto",
+   "version": "1.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "glob-parent",
+   "version": "6.0.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "gopd",
+   "version": "1.2.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "graceful-fs",
+   "version": "4.2.11",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "has-symbols",
+   "version": "1.1.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "hasown",
+   "version": "2.0.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "ignore",
+   "version": "5.3.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "imurmurhash",
+   "version": "0.1.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "is-extglob",
+   "version": "2.1.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "is-glob",
+   "version": "4.0.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "is-mobile",
+   "version": "5.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "isexe",
+   "version": "2.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "jiti",
+   "version": "2.7.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "json-buffer",
+   "version": "3.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "json-schema-traverse",
+   "version": "0.4.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "json-stable-stringify-without-jsonify",
+   "version": "1.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "json2mq",
+   "version": "0.2.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "keyv",
+   "version": "4.5.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "levn",
+   "version": "0.4.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-android-arm64",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-darwin-arm64",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-darwin-x64",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-freebsd-x64",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-linux-arm-gnueabihf",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-linux-arm64-gnu",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-linux-arm64-musl",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-linux-x64-gnu",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-linux-x64-musl",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-win32-arm64-msvc",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "lightningcss-win32-x64-msvc",
+   "version": "1.32.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "locate-path",
+   "version": "6.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "magic-string",
+   "version": "0.30.21",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "math-intrinsics",
+   "version": "1.1.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "minimatch",
+   "version": "10.2.6",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "ms",
+   "version": "2.1.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "nanoid",
+   "version": "3.3.16",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "natural-compare",
+   "version": "1.4.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "object-inspect",
+   "version": "1.13.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "optionator",
+   "version": "0.9.4",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "p-limit",
+   "version": "3.1.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "p-locate",
+   "version": "5.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "path-exists",
+   "version": "4.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "path-key",
+   "version": "3.1.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "picocolors",
+   "version": "1.1.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "picomatch",
+   "version": "4.0.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "postcss",
+   "version": "8.5.25",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "prelude-ls",
+   "version": "1.2.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "punycode",
+   "version": "2.3.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "react-is",
+   "version": "19.2.8",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "react-router",
+   "version": "7.18.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "rolldown",
+   "version": "1.1.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "scheduler",
+   "version": "0.27.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "scroll-into-view-if-needed",
+   "version": "3.1.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "semver",
+   "version": "7.8.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "set-cookie-parser",
+   "version": "2.7.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "shebang-command",
+   "version": "2.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "shebang-regex",
+   "version": "3.0.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "side-channel",
+   "version": "1.1.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "side-channel-list",
+   "version": "1.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "side-channel-map",
+   "version": "1.0.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "side-channel-weakmap",
+   "version": "1.0.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "source-map-js",
+   "version": "1.2.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "string-convert",
+   "version": "0.2.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "stylis",
+   "version": "4.4.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "tailwindcss",
+   "version": "4.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "tapable",
+   "version": "2.3.3",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "throttle-debounce",
+   "version": "5.0.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "tinyglobby",
+   "version": "0.2.17",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "ts-api-utils",
+   "version": "2.5.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "type-check",
+   "version": "0.4.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "undici-types",
+   "version": "8.3.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "uri-js",
+   "version": "4.4.1",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "which",
+   "version": "2.0.2",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "word-wrap",
+   "version": "1.2.5",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  },
+  {
+   "name": "yocto-queue",
+   "version": "0.1.0",
+   "system": "npm",
+   "direct": false,
+   "license": "UNKNOWN",
+   "zone": "UNKNOWN"
+  }
+ ],
+ "red_deps": [],
+ "unknown_license_deps": [
+  "aead.dev/minisign",
+  "filippo.io/edwards25519",
+  "github.com/coreos/go-oidc/v3",
+  "github.com/dustin/go-humanize",
+  "github.com/ebitengine/purego",
+  "github.com/frankban/quicktest",
+  "github.com/fsnotify/fsnotify",
+  "github.com/gabriel-vasile/mimetype",
+  "github.com/glebarez/go-sqlite",
+  "github.com/glebarez/sqlite",
+  "github.com/go-errors/errors",
+  "github.com/go-jose/go-jose/v4",
+  "github.com/go-ole/go-ole",
+  "github.com/go-orz/cache",
+  "github.com/go-orz/orz",
+  "github.com/go-orz/orz/drivers/postgres",
+  "github.com/go-orz/orz/drivers/sqlite",
+  "github.com/go-orz/toolkit",
+  "github.com/go-playground/assert/v2",
+  "github.com/go-playground/locales",
+  "github.com/go-playground/universal-translator",
+  "github.com/go-playground/validator/v10",
+  "github.com/go-sql-driver/mysql",
+  "github.com/go-viper/mapstructure/v2",
+  "github.com/golang-jwt/jwt/v5",
+  "github.com/golang-sql/civil",
+  "github.com/golang-sql/sqlexp",
+  "github.com/google/go-cmp",
+  "github.com/google/pprof",
+  "github.com/google/uuid",
+  "github.com/google/wire",
+  "github.com/gorilla/websocket",
+  "github.com/hashicorp/golang-lru/v2",
+  "github.com/inconshreveable/mousetrap",
+  "github.com/jackc/pgpassfile",
+  "github.com/jackc/pgservicefile",
+  "github.com/jackc/pgx/v5",
+  "github.com/jackc/puddle/v2",
+  "github.com/jinzhu/inflection",
+  "github.com/jinzhu/now",
+  "github.com/jpillora/backoff",
+  "github.com/kardianos/service",
+  "github.com/kr/pretty",
+  "github.com/kr/text",
+  "github.com/labstack/echo/v5",
+  "github.com/leodido/go-urn",
+  "github.com/libdns/alidns",
+  "github.com/libdns/cloudflare",
+  "github.com/libdns/huaweicloud",
+  "github.com/libdns/libdns"
+ ],
+ "generated_at": "2026-11-28T23:49:24.175358+00:00",
+ "metric_tool": "scan_deps.py v1.0 (lockfile-regex + optional deps.dev)"
+}

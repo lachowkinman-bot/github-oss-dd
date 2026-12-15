@@ -1,6 +1,20 @@
 # CHANGELOG — github-oss-dd
 > 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
 
+## v1.1 — 2026-12-15（组合/全盘模式 + 四层 Evals）
+
+**问题**：单仓尽调已闭环，但用户需要全盘复盘、真实性/营销评级、新增/重复/重大更新生命周期；原技能没有组合模式入口与跨仓验收。
+
+**修改**：
+- 新增 `references/portfolio-mode.md`：四层验收（交付/复盘/真实性/生命周期）、真实性四轴、五档评级、成果三方交叉、生命周期状态机。
+- `SKILL.md` 新增「组合 / 全盘模式」节与 `portfolio-mode.md` 导航；description 增加全盘复盘、营销噱头、真实性评级、新增/重复/重大更新、生命周期等中英触发词。
+- 新增 `evals/` 组合模式契约用例 P-01–P-03 与触发用例 T-POS-07–T-POS-09、T-NEG-07；`run_evals.py` 支持 `portfolio_contract`。
+- 同步技能目录的 `evals/` 与 `data-test/`，保留仓库原有 `examples/`、`tests/`、`README.md`、`assets/CHANGELOG.md`。
+
+**验证**：`python -I evals/run_evals.py` → 30/30 PASS；触发词 34 项全覆盖；组合模式参考文档与正文契约检查全 PASS。
+
+**升版依据**：新增组合模式与跨仓验收面，按 iteration-rules 从 v1.0 升 **v1.1**；单仓八阶段与原有脚本行为不变。
+
 ## v1.0 — 2026-11-29（结构升级：可移植性加固 + 脚本化重构）
 
 **阶段 A 可移植性加固**

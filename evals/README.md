@@ -1,0 +1,36 @@
+# evals — github-oss-dd 实测评估套件
+
+> 本目录是技能的回归集与变更留痕，取代旧 `assets/CHANGELOG.md` 与 `assets/backtest-log.md`。
+> 迭代规则见 `references/iteration-rules.md`。任何规则/脚本变更都必须跑本套件至全 PASS。
+
+## 运行
+
+```bash
+python -I evals/run_evals.py            # 全部用例，临时副本执行，结束自动清理
+python -I evals/run_evals.py --keep-tmp # 保留临时副本便于排错
+```
+
+退出码：0 = 全 PASS；1 = 有 FAIL。输出逐条 `[PASS|FAIL] <id> <name> | <detail>` 与
+`EVALS: <n>/<total> PASS`。
+
+## 用例分类（`cases.json`）
+
+| 前缀 | 类型 | 覆盖 |
+|---|---|---|
+| `D-` | description_coverage | SKILL.md frontmatter description 覆盖全部中英触发词 |
+| `T-POS-` | trigger（正例） | 中文/英文/混合的代表性请求应触发 |
+| `T-NEG-` / `T-AMB-` | trigger（负例/歧义） | 泛编程问答、版本咨询、仅问 star 数等不应触发 |
+| `Q-` | output_quality | 对 `data-test/pika-monitor__pika` 临时副本**实际执行** probe / static_scan / crosscheck / scan_deps / present / eval_dd，并校验输出；含凭证边界静态守卫 |
+
+输出质量用例逐项验证：机械字段与阈值、交叉矩阵机械行、离线许可分区 fail-closed、
+快照 pinning、紧凑摘要、报告 E1–E8 自检（合格报告全 PASS / 劣质报告被拒）。
+
+## 契约保护
+
+套件验证但不削弱：0 幻觉、不可信输入、凭证边界（env 或 gh keyring）、快照 pinning、
+三层分工、`use_context` 默认 commercial_closed、证据引用与 fail-closed。
+
+## Owner
+
+当前 Owner：尽调项目 Owner（F 盘尽调产出目录维护者）。接手者在此登记姓名与接手日期。
+破坏性变更在本文件顶部标注。

@@ -36,22 +36,42 @@ python scripts/eval_dd.py <报告.md>
 
 规则与分级标准见 [`SKILL.md`](SKILL.md) 与 [`references/validation-rules.md`](references/validation-rules.md)；迭代机制见 [`references/iteration-rules.md`](references/iteration-rules.md)；可移植性与凭证边界见 [`references/portability.md`](references/portability.md)。
 
+## 组合 / 全盘模式
+
+当用户要“全盘复盘、所有项目、同类对比、哪些能直接用、哪些是营销噱头、新增/重复/重大更新”时，走组合模式：
+
+```text
+references/portfolio-mode.md
+```
+
+组合模式接入四层验收：
+
+- 交付：`EVALS_ACCEPTANCE.md`
+- 复盘：`EVALS_RETROSPECTIVE_REPORT.md`（R01–R20）
+- 真实性/营销：`EVALS_TRUST_HYPE_LANDING.md`（M01–M20）
+- 生命周期：`EVALS_LIFECYCLE.md`（L01–L20）
+
+组合模式不替代单仓八阶段；单仓证据仍由 `collect_meta / static_scan / scan_deps / crosscheck / eval_dd` 产生。
+
 ## 结构
 
 ```
-SKILL.md                      工作流 + 降级矩阵 + 主机要求（<500 行）
+SKILL.md                      工作流 + 降级矩阵 + 组合模式（<500 行）
 references/validation-rules.md 验证规则（维护文档：确定性阈值已脚本化）
 references/iteration-rules.md  迭代规则（触发/指标/变更/版本/Owner 五组）
 references/portability.md      可移植性分级 + 凭证边界
+references/portfolio-mode.md   组合/全盘模式 + 四层 Evals
 scripts/                       probe / collect_meta / static_scan / scan_deps
                                / crosscheck / present / eval_dd（stdlib-only）
-assets/                        六张模板 + CHANGELOG
+assets/                        模板 + CHANGELOG
 examples/                      失败案例 / 成功案例 / 测试走查 / 降级演练
 tests/                         可移植性与脚本化回归记录
+evals/                         触发/输出质量/组合模式契约用例
+data-test/                     pika 真实缓存夹具
 ```
 
 ## 版本
 
-v1.0（2026-11-29）——见 `assets/CHANGELOG.md`（v0.1→v0.1.1 误报回测 50%→0%→v0.1.2 脚本化→v0.1.3 可移植加固→v1.0 结构升级）。
+v1.1（2026-12-15）——组合/全盘模式 + 四层 Evals（30/30 PASS）。见 `assets/CHANGELOG.md`。
 
 许可：未随附开源许可前，仓库内容默认保留所有权利；引用规则与模板请标注来源。

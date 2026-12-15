@@ -1,5 +1,5 @@
 # 主机环境自检清单模板（运行 github-oss-dd 前填写）
-> 快捷方式：`python -I scripts/check_env.py` 可自动探测本清单大部分条目并给出档位判定。
+> 快捷方式：`python -I scripts/probe.py --json` 可自动探测本清单大部分条目（bin/env/端点/凭证状态）。
 
 ## A. 最低必需工具（缺任一 → 无法开始新仓尽调，只能用已有快照走档3）
 

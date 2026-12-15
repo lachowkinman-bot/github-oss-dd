@@ -1,0 +1,319 @@
+{
+ "schema_version": "1.0",
+ "skill": "github-oss-dd",
+ "note": "evals-based iteration loop: cases here are the regression set; run_evals.py output is the backtest evidence. Replaces CHANGELOG/backtest-log.",
+ "fixture": "data-test/pika-monitor__pika",
+ "trigger_phrases": [
+  "尽调",
+  "供应链",
+  "依赖安全评估",
+  "能不能用于生产",
+  "依赖有没有风险",
+  "这个项目还活着吗",
+  "许可证合规",
+  "star 异常",
+  "维护者画像",
+  "fork/镜像仓",
+  "能不能商用",
+  "选型对比",
+  "due diligence",
+  "supply-chain",
+  "safe for production",
+  "commercial use",
+  "license compliance",
+  "bus factor",
+  "fake star",
+  "open-source dependency",
+  "全盘复盘",
+  "所有项目",
+  "哪些项目能用",
+  "营销噱头",
+  "真实性评级",
+  "新增项目",
+  "重复项目",
+  "重大更新",
+  "生命周期",
+  "portfolio review",
+  "which projects are production-ready",
+  "marketing hype",
+  "duplicate repo",
+  "major update"
+ ],
+ "cases": [
+  {
+   "id": "D-01",
+   "type": "description_coverage",
+   "name": "SKILL.md 描述覆盖全部中英触发词"
+  },
+  {
+   "id": "T-POS-01",
+   "type": "trigger",
+   "name": "生产可用性尽调（中文）",
+   "expect_trigger": true,
+   "request": "评估 github.com/facebook/react 能不能用于生产，做一次尽调"
+  },
+  {
+   "id": "T-POS-02",
+   "type": "trigger",
+   "name": "依赖风险与供应链投毒（中文）",
+   "expect_trigger": true,
+   "request": "这个 npm 依赖有没有风险？做供应链投毒检查"
+  },
+  {
+   "id": "T-POS-03",
+   "type": "trigger",
+   "name": "活跃度与 star 甄别（中文）",
+   "expect_trigger": true,
+   "request": "这个开源项目还活着吗？看一下维护者画像和 star 异常"
+  },
+  {
+   "id": "T-POS-04",
+   "type": "trigger",
+   "name": "许可证合规与商用（中英混合）",
+   "expect_trigger": true,
+   "request": "确认 Apache-2.0 依赖的许可证合规，能否用于 commercial use"
+  },
+  {
+   "id": "T-POS-05",
+   "type": "trigger",
+   "name": "英文尽调请求",
+   "expect_trigger": true,
+   "request": "Please run due diligence on this GitHub repo: is the OSS supply-chain safe for production?"
+  },
+  {
+   "id": "T-POS-06",
+   "type": "trigger",
+   "name": "英文维护者/刷星请求",
+   "expect_trigger": true,
+   "request": "Check bus factor and fake star signals for this open-source dependency."
+  },
+  {
+   "id": "T-NEG-01",
+   "type": "trigger",
+   "name": "泛编程问答不应触发",
+   "expect_trigger": false,
+   "request": "帮我写一个 Python 爬虫抓取网页"
+  },
+  {
+   "id": "T-NEG-02",
+   "type": "trigger",
+   "name": "代码重构不应触发",
+   "expect_trigger": false,
+   "request": "把这段 TypeScript 重构成 async/await"
+  },
+  {
+   "id": "T-NEG-03",
+   "type": "trigger",
+   "name": "版本升级咨询不应触发",
+   "expect_trigger": false,
+   "request": "npm 包 lodash 最新版本是多少，怎么升级"
+  },
+  {
+   "id": "T-NEG-04",
+   "type": "trigger",
+   "name": "CI 语法咨询不应触发",
+   "expect_trigger": false,
+   "request": "这个 GitHub Action 的 YAML 语法怎么写"
+  },
+  {
+   "id": "T-NEG-05",
+   "type": "trigger",
+   "name": "英文星数查询不应触发",
+   "expect_trigger": false,
+   "request": "What is the star count of this repo?"
+  },
+  {
+   "id": "T-NEG-06",
+   "type": "trigger",
+   "name": "非 GitHub 风险咨询不应触发",
+   "expect_trigger": false,
+   "request": "看看这份财报的风险"
+  },
+  {
+   "id": "T-AMB-01",
+   "type": "trigger",
+   "name": "歧义：尚未确定仓库",
+   "expect_trigger": false,
+   "request": "我们打算内部用一个库，但还没定是哪个"
+  },
+  {
+   "id": "T-AMB-02",
+   "type": "trigger",
+   "name": "歧义：仅问 star 数量",
+   "expect_trigger": false,
+   "request": "这个 repo 的 star 数是多少？"
+  },
+  {
+   "id": "Q-01",
+   "type": "output_quality",
+   "kind": "probe",
+   "name": "probe.py 结构化输出"
+  },
+  {
+   "id": "Q-02",
+   "type": "output_quality",
+   "kind": "static_scan",
+   "name": "static_scan 机械字段与快照 pinning",
+   "expect": {
+    "commits_180d_nonbot": 71,
+    "top1_share": 0.972,
+    "license_cross": "consistent",
+    "license_class": "permissive",
+    "has_lockfile": true,
+    "stars": 695
+   }
+  },
+  {
+   "id": "Q-03",
+   "type": "output_quality",
+   "kind": "crosscheck",
+   "name": "crosscheck 交叉矩阵机械行",
+   "expect_rules": 5,
+   "expect_verdicts": [
+    [
+     "star",
+     "commit",
+     "consistent"
+    ],
+    [
+     "fork",
+     "commit",
+     "normal_range"
+    ],
+    [
+     "release",
+     "commit",
+     "consistent"
+    ]
+   ]
+  },
+  {
+   "id": "Q-04",
+   "type": "output_quality",
+   "kind": "scan_deps",
+   "name": "scan_deps 离线许可分区 fail-closed",
+   "args": [
+    "--no-net",
+    "--use-context",
+    "internal_only"
+   ],
+   "expect": {
+    "use_context": "internal_only",
+    "total": 378,
+    "direct": 23,
+    "indirect": 355,
+    "zone_unknown": 378,
+    "lockfiles": 2
+   }
+  },
+  {
+   "id": "Q-05",
+   "type": "output_quality",
+   "kind": "present",
+   "name": "present.py 紧凑摘要含关键字段",
+   "expect_contains": [
+    "REPO pika-monitor/pika",
+    "as_of=2026-11-29",
+    "DEPS total=378"
+   ]
+  },
+  {
+   "id": "Q-06",
+   "type": "output_quality",
+   "kind": "eval_dd",
+   "name": "eval_dd 合格报告全 PASS",
+   "report": "good_report.md",
+   "expect_exit": 0,
+   "expect_token": "eval: 8/8"
+  },
+  {
+   "id": "Q-07",
+   "type": "output_quality",
+   "kind": "eval_dd",
+   "name": "eval_dd 劣质报告被拒（禁用词）",
+   "report": "bad_report.md",
+   "expect_exit": 1,
+   "must_fail": [
+    "E5"
+   ]
+  },
+  {
+   "id": "Q-08",
+   "type": "output_quality",
+   "kind": "credential_guard",
+   "name": "凭证边界：无硬编码 token 字面量"
+  },
+  {
+   "id": "P-01",
+   "type": "portfolio_contract",
+   "name": "组合模式四层验收引用完整",
+   "expect_contains": [
+    "R01",
+    "M01",
+    "L01",
+    "三方",
+    "生命周期"
+   ],
+   "skill_contains": [
+    "portfolio-mode.md"
+   ]
+  },
+  {
+   "id": "P-02",
+   "type": "portfolio_contract",
+   "name": "组合模式生命周期边界",
+   "expect_contains": [
+    "NEW",
+    "DUPLICATE_OF",
+    "UPDATED_MAJOR",
+    "人工复核"
+   ],
+   "skill_contains": [
+    "组合 / 全盘模式"
+   ]
+  },
+  {
+   "id": "P-03",
+   "type": "portfolio_contract",
+   "name": "组合模式真实性评级边界",
+   "expect_contains": [
+    "E0",
+    "E4",
+    "完美",
+    "拉完了",
+    "star"
+   ],
+   "skill_contains": [
+    "真实性四轴"
+   ]
+  },
+  {
+   "id": "T-POS-07",
+   "type": "trigger",
+   "name": "组合模式：全盘复盘与营销甄别",
+   "request": "请做全盘复盘，看看所有项目里哪些是营销噱头。",
+   "expect_trigger": true
+  },
+  {
+   "id": "T-POS-08",
+   "type": "trigger",
+   "name": "组合模式：新增/重复/重大更新",
+   "request": "新增项目、重复项目、重大更新分别怎么处理？",
+   "expect_trigger": true
+  },
+  {
+   "id": "T-POS-09",
+   "type": "trigger",
+   "name": "组合模式：英文全盘评审",
+   "request": "portfolio review: which projects are production-ready?",
+   "expect_trigger": true
+  },
+  {
+   "id": "T-NEG-07",
+   "type": "trigger",
+   "name": "普通营销文案不应触发",
+   "request": "帮我写一段产品营销文案。",
+   "expect_trigger": false
+  }
+ ]
+}
