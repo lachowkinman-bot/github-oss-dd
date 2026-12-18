@@ -19,7 +19,7 @@
 | 周期 | 动作 | 执行入口 | 逾期规则 |
 |---|---|---|---|
 | 每周 | 增量扫描、新增候选核验；生成本周交接快照 | 增量脚本 + `handoff_snapshot.py` | 交接超过 7 天视为逾期，写入待办 |
-| 每月 | 全量复盘报告 + 工作流 review-revision + 四层 Evals | `build_retrospective_report.py`、`workflow_review.py`、四层 Evals | 复盘/工作流审计超过 31 天视为逾期 |
+| 每月 | 全量复盘报告 + 工作流 review-revision + 四层 Evals；**月度复盘审四层指标**：资产覆盖率、边界误判与 needs_review 积压、边 precision 与 pending、token/仓 与预算用量、人工复核积压（契约见 `reuse-graph-contract.md`） | `build_retrospective_report.py`、`workflow_review.py`、四层 Evals、`run_reuse_graph_evals.py` | 复盘/工作流审计超过 31 天视为逾期 |
 | 每季度 | 技能迭代评审：规则保留/修订/废弃、用例回归、升版 | `evals/run_evals.py`、`assets/CHANGELOG.md` | 超过 92 天视为逾期 |
 | 事件触发 | 新增未覆盖风险、Eval FAIL、人工签核被推翻、新本机依赖、来源缺失、用户要求重启 | 立即开 review，不受周期限制 | 阻断交付，直到修复并重跑 Evals |
 

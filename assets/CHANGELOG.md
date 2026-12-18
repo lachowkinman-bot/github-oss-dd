@@ -1,6 +1,20 @@
 # CHANGELOG — github-oss-dd
 > 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
 
+## v1.3 — 2026-12-18（复用 / 组合本体契约 + Token 治理 + 单页四问）
+
+**问题**：工作流 v2 已产出四层结构化产物（复用边界 `reuse_boundary`、资产索引 `asset_index`、组合图 `composition_graph`、Token 治理 `token_governance`），但技能正文与参考文档未声明如何只读消费这些契约；组合模式问答仍可能回退到 README 重算，且缺少“不得全量重跑 LLM 生成目录/卡片”的硬约束与对应回归用例。
+
+**修改**：
+- 新增 `references/reuse-graph-contract.md`：四层模型与只读输入、证据引用与 fail-closed、复用边界/资产索引语义、组合图与配方许可传播、Token 治理（白名单 `TG-ALLOW-01`..06、`TG-FORBID-04`、500 次 / 8,000,000 tokens 预算、cache、`reject_enum` 回退、before/after ≥60%）、单页四问、月度四层指标与增量幂等。
+- `SKILL.md`：description 增加复用边界、资产索引、组合图、组合本体、本体图谱、token 治理、互补推荐及英文 reuse boundary / asset index / composition graph / reuse graph / token governance 触发词；导航与正文新增「复用 / 组合本体契约（v1.3）」节。
+- `evals/cases.json`（schema_version 1.2）：新增契约用例 R-01–R-05 与触发用例 T-POS-13–T-POS-16，触发词 44 → 56；`evals/run_evals.py` 新增 `reuse_graph_contract` 契约类型；`evals/README.md` 同步分类说明。
+- `references/workflow-governance.md` 月度复盘接入四层指标（资产覆盖率、边界误判、边 precision、token/仓、人工复核积压）；`README.md` 同步新参考文档与结构清单。
+
+**验证**：RED（仅新增用例后）39/45 PASS（D-01 + R-01..R-05 失败）→ GREEN（实现契约后 `python -I evals/run_evals.py` **45/45 PASS**，触发词 56 项全覆盖）。
+
+**升版依据**：新增复用/组合本体契约面与 Token 治理硬约束，按 iteration-rules 从 v1.2 升 **v1.3**；单仓八阶段与既有脚本行为不变。
+
 ## v1.2 — 2026-12-15（持续运营治理 + 工作流 review-revision）
 
 **问题**：全盘模式能完成一次尽调，但运营层缺少固定节奏、定期复盘/交接契约、工作流级 review-revision 审计和对应 Evals；存在“脚本存在但不知道何时运行、交接后无法独立接手”的风险。

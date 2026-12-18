@@ -34,7 +34,7 @@ python scripts/present.py <快照目录>
 python scripts/eval_dd.py <报告.md>
 ```
 
-规则与分级标准见 [`SKILL.md`](SKILL.md) 与 [`references/validation-rules.md`](references/validation-rules.md)；迭代机制见 [`references/iteration-rules.md`](references/iteration-rules.md)；持续运营、交接与工作流 review-revision 见 [`references/workflow-governance.md`](references/workflow-governance.md)；可移植性与凭证边界见 [`references/portability.md`](references/portability.md)。
+规则与分级标准见 [`SKILL.md`](SKILL.md) 与 [`references/validation-rules.md`](references/validation-rules.md)；迭代机制见 [`references/iteration-rules.md`](references/iteration-rules.md)；持续运营、交接与工作流 review-revision 见 [`references/workflow-governance.md`](references/workflow-governance.md)；复用/组合本体契约与 Token 治理（v1.3，四层 `reuse_boundary` / `asset_index` / `composition_graph` / `token_governance`、单页四问、月度四层指标）见 [`references/reuse-graph-contract.md`](references/reuse-graph-contract.md)；可移植性与凭证边界见 [`references/portability.md`](references/portability.md)。
 
 ## 组合 / 全盘模式
 
@@ -62,6 +62,7 @@ references/iteration-rules.md  迭代规则（触发/指标/变更/版本/Owner 
 references/portability.md      可移植性分级 + 凭证边界
 references/portfolio-mode.md   组合/全盘模式 + 四层 Evals
 references/workflow-governance.md 持续运营：七项闭环 + 周/月/季节奏 + 交接/复盘模板
+references/reuse-graph-contract.md 复用/组合本体契约（v1.3）：四层 + fail-closed + 许可传播 + Token 治理 + 单页四问
 scripts/                       probe / collect_meta / static_scan / scan_deps
                                / crosscheck / present / eval_dd（stdlib-only）
 assets/                        模板 + CHANGELOG

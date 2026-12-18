@@ -1,5 +1,5 @@
 {
- "schema_version": "1.1",
+ "schema_version": "1.2",
  "skill": "github-oss-dd",
  "note": "evals-based iteration loop: cases here are the regression set; run_evals.py output is the backtest evidence. Replaces CHANGELOG/backtest-log.",
  "fixture": "data-test/pika-monitor__pika",
@@ -47,7 +47,19 @@
   "periodic retrospective",
   "handoff",
   "workflow review",
-  "skill iteration"
+  "skill iteration",
+  "复用边界",
+  "资产索引",
+  "组合图",
+  "组合本体",
+  "本体图谱",
+  "token 治理",
+  "互补推荐",
+  "reuse boundary",
+  "asset index",
+  "composition graph",
+  "reuse graph",
+  "token governance"
  ],
  "cases": [
   {
@@ -394,6 +406,122 @@
    "type": "trigger",
    "name": "持续运营：英文 skill iteration",
    "request": "Run a workflow review and skill iteration with Evals for this GitHub due diligence workflow.",
+   "expect_trigger": true
+  },
+  {
+   "id": "R-01",
+   "type": "reuse_graph_contract",
+   "reference": "reuse-graph-contract.md",
+   "name": "四层契约：复用边界 / 资产索引 / 组合图谱 / token 治理",
+   "expect_contains": [
+    "reuse_boundary",
+    "asset_index",
+    "composition_graph",
+    "token_governance",
+    "四层"
+   ],
+   "skill_contains": [
+    "reuse-graph-contract.md",
+    "复用 / 组合本体契约"
+   ]
+  },
+  {
+   "id": "R-02",
+   "type": "reuse_graph_contract",
+   "reference": "reuse-graph-contract.md",
+   "name": "fail-closed 与证据引用契约",
+   "expect_contains": [
+    "fail-closed",
+    "needs_review",
+    "no_asset_evidence",
+    "evidence_refs",
+    "NOT_COLLECTED"
+   ],
+   "skill_contains": [
+    "fail-closed"
+   ]
+  },
+  {
+   "id": "R-03",
+   "type": "reuse_graph_contract",
+   "reference": "reuse-graph-contract.md",
+   "name": "许可传播与配方候选边界",
+   "expect_contains": [
+    "direct_commercial",
+    "derivative_with_obligations",
+    "blocked",
+    "reference_only",
+    "license_effect",
+    "PART_OF_GRAPH"
+   ],
+   "skill_contains": [
+    "许可传播"
+   ]
+  },
+  {
+   "id": "R-04",
+   "type": "reuse_graph_contract",
+   "reference": "reuse-graph-contract.md",
+   "name": "Token 治理与禁止全量重跑 LLM",
+   "expect_contains": [
+    "TG-ALLOW-01",
+    "TG-FORBID-04",
+    "500",
+    "8,000,000",
+    "cache",
+    "reject_enum",
+    "全量重跑"
+   ],
+   "skill_contains": [
+    "不得全量重跑 LLM",
+    "token"
+   ]
+  },
+  {
+   "id": "R-05",
+   "type": "reuse_graph_contract",
+   "reference": "reuse-graph-contract.md",
+   "name": "四问展示与月度复盘四层指标",
+   "expect_contains": [
+    "复用边界",
+    "组合接口",
+    "互补推荐",
+    "资产覆盖率",
+    "边 precision",
+    "token/仓",
+    "人工复核积压",
+    "月度"
+   ],
+   "skill_contains": [
+    "四问"
+   ]
+  },
+  {
+   "id": "T-POS-13",
+   "type": "trigger",
+   "name": "复用图谱：复用边界与资产索引",
+   "request": "帮我核对这几个仓的复用边界和资产索引，看看哪些能直接商用",
+   "expect_trigger": true
+  },
+  {
+   "id": "T-POS-14",
+   "type": "trigger",
+   "name": "复用图谱：组合图与互补推荐",
+   "request": "用组合图做互补推荐，看看哪些项目能组成生产交付配方",
+   "expect_trigger": true
+  },
+  {
+   "id": "T-POS-15",
+   "type": "trigger",
+   "name": "复用图谱：token 治理台账",
+   "request": "审计 token 治理台账，确认确定性字段是不是零 LLM 调用",
+   "expect_trigger": true
+  },
+  {
+   "id": "T-POS-16",
+   "type": "trigger",
+   "name": "复用图谱：英文 reuse graph / token governance",
+   "request": "Inspect the reuse graph contract and token governance ledger for this portfolio",
    "expect_trigger": true
   }
  ]
