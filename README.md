@@ -1,6 +1,30 @@
 # github-oss-dd
 
-ZCode 技能：**对 GitHub 开源项目做供应链尽调**——代码与依赖风险、间接依赖与构建脚本投毒检查、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染性判定，输出带证据引用的风险清单、红旗分级（红/黄/绿）与待补证清单。
+**GitHub 开源项目供应链尽调技能（github-oss-dd · OSS supply-chain due diligence / dependency risk assessment / license compliance）**——代码与依赖风险、间接依赖与构建脚本投毒检查、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染性判定，输出带证据引用的风险清单、红旗分级（红/黄/绿）与待补证清单；并只读消费工作流 v2 四层结果（复用边界、资产索引、组合图谱 / 组合本体、Token 治理），以单页四问回答任意仓的复用与组合问题。
+
+> 作者/维护者：**lachowkinman-bot** · 来源：https://github.com/lachowkinman-bot/github-oss-dd · 许可证：**Apache-2.0**（`LICENSE` + `NOTICE`）
+
+## 许可证与署名（Apache-2.0）
+
+- 许可证：**Apache License 2.0** —— 全文见 [`LICENSE`](LICENSE)，版权、作者与署名声明见 [`NOTICE`](NOTICE)。
+- 作者 / 维护者：**lachowkinman-bot**（https://github.com/lachowkinman-bot）。
+- 来源仓库：https://github.com/lachowkinman-bot/github-oss-dd
+- **非作者本人用于分发或商用，必须明显注明出处与作者署名**；请保留 `LICENSE` 与 `NOTICE`，并在显著位置标注：
+
+  ```text
+  Based on github-oss-dd by lachowkinman-bot — https://github.com/lachowkinman-bot/github-oss-dd (Apache-2.0)
+  ```
+
+- 任何再分发、衍生作品或商用集成不得删除、隐匿或改写作者署名、来源链接与许可证声明。
+
+## GitHub API/CLI 检索元数据（description / topics / README 同步）
+
+本仓库的 GitHub description、topics 与 README / SKILL.md description 保持同一组检索关键词，确保可通过 GitHub API / CLI 检索：
+
+- `gh repo view lachowkinman-bot/github-oss-dd`
+- `gh api repos/lachowkinman-bot/github-oss-dd`
+- `gh search repos github-oss-dd supply-chain due diligence`
+- 关键词：`github-oss-dd`、`supply-chain due diligence`、`dependency risk`、`license compliance`、`复用边界`、`资产索引`、`组合图谱`、`组合本体`、`Token 治理`、`Apache-2.0`、`lachowkinman-bot`。
 
 ## 安装（ZCode）
 
@@ -63,6 +87,8 @@ references/portability.md      可移植性分级 + 凭证边界
 references/portfolio-mode.md   组合/全盘模式 + 四层 Evals
 references/workflow-governance.md 持续运营：七项闭环 + 周/月/季节奏 + 交接/复盘模板
 references/reuse-graph-contract.md 复用/组合本体契约（v1.3）：四层 + fail-closed + 许可传播 + Token 治理 + 单页四问
+LICENSE                        Apache License 2.0 全文
+NOTICE                         版权/作者/出处与署名要求（非作者分发或商用须注明出处与作者署名）
 scripts/                       probe / collect_meta / static_scan / scan_deps
                                / crosscheck / present / eval_dd（stdlib-only）
 assets/                        模板 + CHANGELOG

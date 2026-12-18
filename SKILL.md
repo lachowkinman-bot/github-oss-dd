@@ -1,6 +1,7 @@
 ---
 name: github-oss-dd
-description: "GitHub 开源项目/仓库/第三方库的供应链尽调（OSS supply-chain due diligence / dependency risk assessment）：逐仓产出带证据引用的风险清单——依赖与构建脚本投毒、间接依赖与许可分区、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染义务、红/黄/绿红旗分级与待补证清单。中文触发：尽调、供应链、依赖安全评估、能不能用于生产、依赖有没有风险、这个项目还活着吗、许可证合规、star 异常甄别、维护者画像、fork/镜像仓调查、能不能商用、选型对比、全盘复盘、所有项目、哪些项目能用、营销噱头、真实性评级、新增项目、重复项目、重大更新、生命周期、新增内容、去重、定期复盘、工作流复盘、定期交接、技能迭代、review-revision、复用边界、资产索引、组合图、组合本体、本体图谱、token 治理、互补推荐；用户问「这个 repo 能不能用于生产」「这个依赖有没有风险」「这个项目还活着吗」时即使没说「尽调」也要触发。English triggers: due diligence on a GitHub repo / open-source dependency, OSS supply-chain risk, is this dependency safe for production / commercial use, license compliance and copyleft contagion, maintainer bus factor and activity check, fake star / star anomaly detection, fork/mirror investigation, portfolio review, which projects are production-ready, marketing hype, duplicate repo, major update, periodic retrospective, handoff, workflow review, skill iteration, reuse boundary, asset index, composition graph, reuse graph, token governance. 不触发：泛泛的编程问答、与尽调无关的代码编写或重构、非 GitHub 生态的版本升级咨询。"
+description: "github-oss-dd — GitHub 开源项目/仓库/第三方库的供应链尽调（OSS supply-chain due diligence / dependency risk assessment）：逐仓产出带证据引用的风险清单——依赖与构建脚本投毒、间接依赖与许可分区、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染义务、红/黄/绿红旗分级与待补证清单。中文触发：尽调、供应链、依赖安全评估、能不能用于生产、依赖有没有风险、这个项目还活着吗、许可证合规、star 异常甄别、维护者画像、fork/镜像仓调查、能不能商用、选型对比、全盘复盘、所有项目、哪些项目能用、营销噱头、真实性评级、新增项目、重复项目、重大更新、生命周期、新增内容、去重、定期复盘、工作流复盘、定期交接、技能迭代、review-revision、复用边界、资产索引、组合图、组合图谱、组合本体、本体图谱、Token 治理、互补推荐；用户问「这个 repo 能不能用于生产」「这个依赖有没有风险」「这个项目还活着吗」时即使没说「尽调」也要触发。English triggers: due diligence on a GitHub repo / open-source dependency, OSS supply-chain risk, is this dependency safe for production / commercial use, license compliance and copyleft contagion, maintainer bus factor and activity check, fake star / star anomaly detection, fork/mirror investigation, portfolio review, which projects are production-ready, marketing hype, duplicate repo, major update, periodic retrospective, handoff, workflow review, skill iteration, reuse boundary, asset index, composition graph, reuse graph, token governance. 不触发：泛泛的编程问答、与尽调无关的代码编写或重构、非 GitHub 生态的版本升级咨询。 协议/检索：Apache-2.0（LICENSE + NOTICE）；GitHub API/CLI 可检索关键词含 github-oss-dd、supply-chain due diligence、license compliance、复用边界、资产索引、组合图谱、Token 治理。非作者本人用于分发或商用必须明显注明出处与作者署名（lachowkinman-bot · https://github.com/lachowkinman-bot/github-oss-dd）。"
+license: Apache-2.0
 compatibility: Python>=3.10（脚本 stdlib-only，无 pip 依赖）；必需 bin: python3；任一 bin:
   gh 或 curl；可选 bin: git/browser-use/7z；可选 env: GH_TOKEN/GITHUB_TOKEN/HTTPS_PROXY
   （凭证只经环境变量或 gh keyring，绝不写入任何文件）。Windows/macOS/Linux 均可。
@@ -22,6 +23,19 @@ allowed-tools: Bash(python3 scripts/*.py:*), Bash(python scripts/*.py:*), Bash(g
 对单个 GitHub 开源项目完成供应链尽调，产出可审计的分级结论。本技能只服务 GitHub 开源
 项目尽调。**确定性规则已全部脚本化：脚本输出是权威，本文件不重建阈值，只引用脚本输出
 字段；LLM 只做语义判断与呈现。三层分工见 `references/architecture.md`。**
+
+## 许可证与署名（Apache-2.0）
+
+本技能以 **Apache License 2.0** 发布（全文见仓库 `LICENSE`，版权/作者/署名见 `NOTICE`）。
+作者 / 维护者：**lachowkinman-bot** · 来源仓库：https://github.com/lachowkinman-bot/github-oss-dd
+
+**非作者本人用于分发或商用，必须明显注明出处与作者署名**，并保留 `LICENSE` 与 `NOTICE`；显著位置标注：
+
+```text
+Based on github-oss-dd by lachowkinman-bot — https://github.com/lachowkinman-bot/github-oss-dd (Apache-2.0)
+```
+
+任何再分发、衍生作品或商用集成不得删除、隐匿或改写作者署名、来源链接与许可证声明。
 
 ## 核心原则（不可削弱）
 

@@ -102,6 +102,27 @@ def dispatch(case: dict, snap: Path, phrases: list, description: str):
         missing_skill = [s for s in case.get("skill_contains", []) if s not in skill]
         return (not missing and not missing_skill), f"参考缺={missing or '无'} 正文缺={missing_skill or '无'}"
 
+    # ---- 许可证 / 署名 / GitHub 检索元数据契约（v1.3.1）----
+    if ctype == "license_contract":
+        missing = []
+        for rel, needles in (case.get("files_contains") or {}).items():
+            fp = ROOT / rel
+            if not fp.exists():
+                missing.append(f"{rel} 缺失")
+                continue
+            txt = fp.read_text(encoding="utf-8")
+            for s in needles:
+                if s not in txt:
+                    missing.append(f"{rel} 缺[{s}]")
+        for s in case.get("description_contains") or []:
+            if s.lower() not in (description or "").lower():
+                missing.append(f"description 缺[{s}]")
+        skill_txt = SKILL_MD.read_text(encoding="utf-8")
+        for s in case.get("skill_contains") or []:
+            if s not in skill_txt:
+                missing.append(f"SKILL.md 缺[{s}]")
+        return (not missing), f"缺={missing or '无'}"
+
     # ---- 复用 / 组合本体契约（v1.3）----
     if ctype == "reuse_graph_contract":
         ref_name = case.get("reference", "reuse-graph-contract.md")

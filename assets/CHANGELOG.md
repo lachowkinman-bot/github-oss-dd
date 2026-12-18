@@ -1,6 +1,21 @@
 # CHANGELOG — github-oss-dd
 > 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
 
+## v1.3.1 — 2026-12-18（许可证 Apache-2.0 + 署名强调 + README/description 检索同步）
+
+**问题**：v1.3 发布仓库缺少 `LICENSE` / `NOTICE` 与明确作者署名；README 与 `SKILL.md` description 未声明协议与“非作者本人分发或商用须注明出处/作者署名”；GitHub API/CLI 检索元数据（description / topics / README 关键词）未与技能能力同步。
+
+**修改**：
+- 新增 `LICENSE`（Apache License 2.0 全文）与 `NOTICE`（Copyright 2026 lachowkinman-bot、来源仓库、署名要求）。
+- `README.md`：补充作者/来源/协议头部、**许可证与署名（Apache-2.0）** 节（非作者本人分发或商用必须明显注明出处与作者署名、保留 LICENSE/NOTICE）、GitHub API/CLI 检索元数据节与检索关键词，结构清单加入 LICENSE/NOTICE。
+- `SKILL.md`：frontmatter 新增 `license: Apache-2.0`；description 前置 `github-oss-dd —`、补充「组合图谱 / Token 治理」与协议/署名/检索关键词（GitHub API/CLI 可检索）；正文新增「许可证与署名（Apache-2.0）」节。
+- `evals/cases.json`（schema_version 1.3）：新增 `license_contract` 用例 L-01（许可证与署名契约）与 L-02（GitHub API/CLI 检索元数据同步）；`evals/run_evals.py` 支持 `license_contract`；`evals/README.md` 同步分类表。
+- GitHub 仓库元数据：`gh repo edit` 更新 description 与 topics（与 README/description 关键词一致），`gh api` 可检索；GitHub 识别许可证为 Apache-2.0。
+
+**验证**：RED（仅新增 L-01/L-02）45/47 PASS → GREEN **47/47 PASS**（仓库与 `~/.agents/skills/github-oss-dd` 安装副本）；`gh repo view` / `gh api` 返回 description、topics 与 Apache-2.0 许可证。
+
+**升版依据**：仅许可证、署名、文档、GitHub 检索元数据与契约用例修补，不改变任何判定阈值/脚本语义 → v1.3 升修补版 **v1.3.1**。
+
 ## v1.3 — 2026-12-18（复用 / 组合本体契约 + Token 治理 + 单页四问）
 
 **问题**：工作流 v2 已产出四层结构化产物（复用边界 `reuse_boundary`、资产索引 `asset_index`、组合图 `composition_graph`、Token 治理 `token_governance`），但技能正文与参考文档未声明如何只读消费这些契约；组合模式问答仍可能回退到 README 重算，且缺少“不得全量重跑 LLM 生成目录/卡片”的硬约束与对应回归用例。
