@@ -24,7 +24,7 @@
 - `gh repo view lachowkinman-bot/github-oss-dd`
 - `gh api repos/lachowkinman-bot/github-oss-dd`
 - `gh search repos github-oss-dd supply-chain due diligence`
-- 关键词：`github-oss-dd`、`supply-chain due diligence`、`dependency risk`、`license compliance`、`复用边界`、`资产索引`、`组合图谱`、`组合本体`、`Token 治理`、`Apache-2.0`、`lachowkinman-bot`。
+- 关键词：`github-oss-dd`、`supply-chain due diligence`、`dependency risk`、`license compliance`、`复用边界`、`资产索引`、`组合图谱`、`组合本体`、`Token 治理`、`全量 tarball 补采`、`四层重锁`、`独立模型审计`、`独立审计上下文隔离`、`可复用脚本沉淀`、`full-tarball recollect`、`full-tarball relock`、`four-layer relock`、`independent model audit`、`cap exception`、`raw_sparse_cap_exception`、`Apache-2.0`、`lachowkinman-bot`。
 
 ## 安装（ZCode）
 
@@ -58,6 +58,46 @@ python scripts/present.py <快照目录>
 python scripts/eval_dd.py <报告.md>
 ```
 
+## 全量 tarball 补采 / 四层重锁 / 独立模型审计（v1.4）
+
+用于千仓级全量目录的代码级 T0/P2 补采、V2 四层重锁与独立第三方模型审计，确保下载安装到目标机后可按同一契约**复现**同等质量的尽调交付：
+
+- **全量补采**：优先下载完整 tarball；GitHub source tree 超过 200MB / 20,000 blob 或 404 不可用进入显式例外清单（保留选文件静态采集时标 `raw_sparse_cap_exception`，不得冒充完整 tarball），写 `data/t0_p2_scope.json`。
+- **四层重锁**：`lifecycle_run --update` 后先重建 `reuse_boundary`（时间戳取 `lifecycle_state.generated_at`），再依次重建 `asset_index` → `composition_graph` → `token_governance` → 四问展示层；每层过校验与确定性，增量幂等 `actions=0`。
+- **Token 治理**：pilot fixture 明确标 `pilot-fixture`（非 live LLM）；预算/缓存/台账/fail-closed 与 before/after 降幅 ≥60% 必须可复现。
+- **独立模型审计**：每个“模型 × 审计包”独立调用、不传主任务上下文；至少两个实际可用模型，不可用模型如实记录；原始输出保留并由脚本解析为结果 JSON。
+- **交付完整性校验**：`check_relock_deliverables.py` 校验 P2 范围闭合、零隔离、V2 Phase 1–5、四问展示/离线 query、Token before/after、最终验收、GOAL、复用图门禁、独立审计 verdict、报告与交接快照。
+
+### 可复用脚本（`scripts/`，stdlib-only，`--base` 指向目标项目根）
+
+```bash
+# 独立模型审计（隔离上下文；先 --dry-run 核对命令）
+python -I scripts/run_model_audit.py --base <项目根>   --model opencode/subq-savant-1.4-free --pack audit/pack_edge.md   --out data/v2_model_reviews/final/edge_subq.txt --dry-run
+
+# 生成紧凑 FA/SV 审计包
+python -I scripts/build_compact_audit_packs.py --base <项目根>
+
+# 解析所有原始模型输出 → 结果 JSON（含 FA/SV/resolution/GF 规划审计）
+python -I scripts/record_final_model_audits.py --base <项目根>
+python -I scripts/record_final_model_audits.py --selftest
+
+# 校验重锁交付完整性（fail-closed）
+python -I scripts/check_relock_deliverables.py --base <项目根>
+python -I scripts/check_relock_deliverables.py --selftest
+```
+
+### 目标机复现最短路径
+
+```bash
+cp -r github-oss-dd ~/.agents/skills/github-oss-dd
+python -I ~/.agents/skills/github-oss-dd/scripts/probe.py --json
+python -I ~/.agents/skills/github-oss-dd/evals/run_evals.py     # 期望全 PASS
+# 在已有 data/ deliverables/ audit/ 布局的目标项目根：
+python -I ~/.agents/skills/github-oss-dd/scripts/check_relock_deliverables.py --base .
+```
+
+完整契约、审计包/阈值、GOAL 最终版规划与残余限制处理见 [`references/full-catalog-relock-audit.md`](references/full-catalog-relock-audit.md)。
+
 规则与分级标准见 [`SKILL.md`](SKILL.md) 与 [`references/validation-rules.md`](references/validation-rules.md)；迭代机制见 [`references/iteration-rules.md`](references/iteration-rules.md)；持续运营、交接与工作流 review-revision 见 [`references/workflow-governance.md`](references/workflow-governance.md)；复用/组合本体契约与 Token 治理（v1.3，四层 `reuse_boundary` / `asset_index` / `composition_graph` / `token_governance`、单页四问、月度四层指标）见 [`references/reuse-graph-contract.md`](references/reuse-graph-contract.md)；可移植性与凭证边界见 [`references/portability.md`](references/portability.md)。
 
 ## 组合 / 全盘模式
@@ -87,10 +127,12 @@ references/portability.md      可移植性分级 + 凭证边界
 references/portfolio-mode.md   组合/全盘模式 + 四层 Evals
 references/workflow-governance.md 持续运营：七项闭环 + 周/月/季节奏 + 交接/复盘模板
 references/reuse-graph-contract.md 复用/组合本体契约（v1.3）：四层 + fail-closed + 许可传播 + Token 治理 + 单页四问
+references/full-catalog-relock-audit.md 全量目录重锁与独立模型审计契约（v1.4）：全量 tarball 补采 / 四层重锁 / 独立模型审计隔离 / GF 规划校验
 LICENSE                        Apache License 2.0 全文
 NOTICE                         版权/作者/出处与署名要求（非作者分发或商用须注明出处与作者署名）
 scripts/                       probe / collect_meta / static_scan / scan_deps
                                / crosscheck / present / eval_dd（stdlib-only）
+                               + run_model_audit / build_compact_audit_packs / record_final_model_audits / check_relock_deliverables（v1.4 跨项目可复用）
 assets/                        模板 + CHANGELOG
 examples/                      失败案例 / 成功案例 / 测试走查 / 降级演练
 tests/                         可移植性与脚本化回归记录
@@ -109,6 +151,9 @@ data-test/                     pika 真实缓存夹具
 
 ## 版本
 
-v1.2（2026-12-15）——持续运营治理 + 定期复盘/交接/workflow review-revision 契约（36/36 PASS）。见 `assets/CHANGELOG.md`。
+- v1.4.0（2026-12-23）——全量 tarball 补采 / 四层重锁 / 独立模型审计可复用脚本与契约（55/55 PASS）。
+- v1.3.1（2026-12-18）——Apache-2.0 许可证、署名强调与 GitHub 检索元数据同步（47/47 PASS）。
+
+见 `assets/CHANGELOG.md`。
 
 许可：未随附开源许可前，仓库内容默认保留所有权利；引用规则与模板请标注来源。

@@ -1,599 +1,740 @@
 {
- "schema_version": "1.3",
- "skill": "github-oss-dd",
- "note": "evals-based iteration loop: cases here are the regression set; run_evals.py output is the backtest evidence. Replaces CHANGELOG/backtest-log.",
- "fixture": "data-test/pika-monitor__pika",
- "trigger_phrases": [
-  "尽调",
-  "供应链",
-  "依赖安全评估",
-  "能不能用于生产",
-  "依赖有没有风险",
-  "这个项目还活着吗",
-  "许可证合规",
-  "star 异常",
-  "维护者画像",
-  "fork/镜像仓",
-  "能不能商用",
-  "选型对比",
-  "due diligence",
-  "supply-chain",
-  "safe for production",
-  "commercial use",
-  "license compliance",
-  "bus factor",
-  "fake star",
-  "open-source dependency",
-  "全盘复盘",
-  "所有项目",
-  "哪些项目能用",
-  "营销噱头",
-  "真实性评级",
-  "新增项目",
-  "重复项目",
-  "重大更新",
-  "生命周期",
-  "portfolio review",
-  "which projects are production-ready",
-  "marketing hype",
-  "duplicate repo",
-  "major update",
-  "新增内容",
-  "定期复盘",
-  "工作流复盘",
-  "定期交接",
-  "技能迭代",
-  "review-revision",
-  "periodic retrospective",
-  "handoff",
-  "workflow review",
-  "skill iteration",
-  "复用边界",
-  "资产索引",
-  "组合图",
-  "组合本体",
-  "本体图谱",
-  "token 治理",
-  "互补推荐",
-  "reuse boundary",
-  "asset index",
-  "composition graph",
-  "reuse graph",
-  "token governance"
- ],
- "cases": [
-  {
-   "id": "D-01",
-   "type": "description_coverage",
-   "name": "SKILL.md 描述覆盖全部中英触发词"
-  },
-  {
-   "id": "T-POS-01",
-   "type": "trigger",
-   "name": "生产可用性尽调（中文）",
-   "expect_trigger": true,
-   "request": "评估 github.com/facebook/react 能不能用于生产，做一次尽调"
-  },
-  {
-   "id": "T-POS-02",
-   "type": "trigger",
-   "name": "依赖风险与供应链投毒（中文）",
-   "expect_trigger": true,
-   "request": "这个 npm 依赖有没有风险？做供应链投毒检查"
-  },
-  {
-   "id": "T-POS-03",
-   "type": "trigger",
-   "name": "活跃度与 star 甄别（中文）",
-   "expect_trigger": true,
-   "request": "这个开源项目还活着吗？看一下维护者画像和 star 异常"
-  },
-  {
-   "id": "T-POS-04",
-   "type": "trigger",
-   "name": "许可证合规与商用（中英混合）",
-   "expect_trigger": true,
-   "request": "确认 Apache-2.0 依赖的许可证合规，能否用于 commercial use"
-  },
-  {
-   "id": "T-POS-05",
-   "type": "trigger",
-   "name": "英文尽调请求",
-   "expect_trigger": true,
-   "request": "Please run due diligence on this GitHub repo: is the OSS supply-chain safe for production?"
-  },
-  {
-   "id": "T-POS-06",
-   "type": "trigger",
-   "name": "英文维护者/刷星请求",
-   "expect_trigger": true,
-   "request": "Check bus factor and fake star signals for this open-source dependency."
-  },
-  {
-   "id": "T-NEG-01",
-   "type": "trigger",
-   "name": "泛编程问答不应触发",
-   "expect_trigger": false,
-   "request": "帮我写一个 Python 爬虫抓取网页"
-  },
-  {
-   "id": "T-NEG-02",
-   "type": "trigger",
-   "name": "代码重构不应触发",
-   "expect_trigger": false,
-   "request": "把这段 TypeScript 重构成 async/await"
-  },
-  {
-   "id": "T-NEG-03",
-   "type": "trigger",
-   "name": "版本升级咨询不应触发",
-   "expect_trigger": false,
-   "request": "npm 包 lodash 最新版本是多少，怎么升级"
-  },
-  {
-   "id": "T-NEG-04",
-   "type": "trigger",
-   "name": "CI 语法咨询不应触发",
-   "expect_trigger": false,
-   "request": "这个 GitHub Action 的 YAML 语法怎么写"
-  },
-  {
-   "id": "T-NEG-05",
-   "type": "trigger",
-   "name": "英文星数查询不应触发",
-   "expect_trigger": false,
-   "request": "What is the star count of this repo?"
-  },
-  {
-   "id": "T-NEG-06",
-   "type": "trigger",
-   "name": "非 GitHub 风险咨询不应触发",
-   "expect_trigger": false,
-   "request": "看看这份财报的风险"
-  },
-  {
-   "id": "T-AMB-01",
-   "type": "trigger",
-   "name": "歧义：尚未确定仓库",
-   "expect_trigger": false,
-   "request": "我们打算内部用一个库，但还没定是哪个"
-  },
-  {
-   "id": "T-AMB-02",
-   "type": "trigger",
-   "name": "歧义：仅问 star 数量",
-   "expect_trigger": false,
-   "request": "这个 repo 的 star 数是多少？"
-  },
-  {
-   "id": "Q-01",
-   "type": "output_quality",
-   "kind": "probe",
-   "name": "probe.py 结构化输出"
-  },
-  {
-   "id": "Q-02",
-   "type": "output_quality",
-   "kind": "static_scan",
-   "name": "static_scan 机械字段与快照 pinning",
-   "expect": {
-    "commits_180d_nonbot": 71,
-    "top1_share": 0.972,
-    "license_cross": "consistent",
-    "license_class": "permissive",
-    "has_lockfile": true,
-    "stars": 695
-   }
-  },
-  {
-   "id": "Q-03",
-   "type": "output_quality",
-   "kind": "crosscheck",
-   "name": "crosscheck 交叉矩阵机械行",
-   "expect_rules": 5,
-   "expect_verdicts": [
-    [
-     "star",
-     "commit",
-     "consistent"
-    ],
-    [
-     "fork",
-     "commit",
-     "normal_range"
-    ],
-    [
-     "release",
-     "commit",
-     "consistent"
-    ]
-   ]
-  },
-  {
-   "id": "Q-04",
-   "type": "output_quality",
-   "kind": "scan_deps",
-   "name": "scan_deps 离线许可分区 fail-closed",
-   "args": [
-    "--no-net",
-    "--use-context",
-    "internal_only"
-   ],
-   "expect": {
-    "use_context": "internal_only",
-    "total": 378,
-    "direct": 23,
-    "indirect": 355,
-    "zone_unknown": 378,
-    "lockfiles": 2
-   }
-  },
-  {
-   "id": "Q-05",
-   "type": "output_quality",
-   "kind": "present",
-   "name": "present.py 紧凑摘要含关键字段",
-   "expect_contains": [
-    "REPO pika-monitor/pika",
-    "as_of=2026-11-29",
-    "DEPS total=378"
-   ]
-  },
-  {
-   "id": "Q-06",
-   "type": "output_quality",
-   "kind": "eval_dd",
-   "name": "eval_dd 合格报告全 PASS",
-   "report": "good_report.md",
-   "expect_exit": 0,
-   "expect_token": "eval: 8/8"
-  },
-  {
-   "id": "Q-07",
-   "type": "output_quality",
-   "kind": "eval_dd",
-   "name": "eval_dd 劣质报告被拒（禁用词）",
-   "report": "bad_report.md",
-   "expect_exit": 1,
-   "must_fail": [
-    "E5"
-   ]
-  },
-  {
-   "id": "Q-08",
-   "type": "output_quality",
-   "kind": "credential_guard",
-   "name": "凭证边界：无硬编码 token 字面量"
-  },
-  {
-   "id": "P-01",
-   "type": "portfolio_contract",
-   "name": "组合模式四层验收引用完整",
-   "expect_contains": [
-    "R01",
-    "M01",
-    "L01",
-    "三方",
-    "生命周期"
-   ],
-   "skill_contains": [
-    "portfolio-mode.md"
-   ]
-  },
-  {
-   "id": "P-02",
-   "type": "portfolio_contract",
-   "name": "组合模式生命周期边界",
-   "expect_contains": [
-    "NEW",
-    "DUPLICATE_OF",
-    "UPDATED_MAJOR",
-    "人工复核"
-   ],
-   "skill_contains": [
-    "组合 / 全盘模式"
-   ]
-  },
-  {
-   "id": "P-03",
-   "type": "portfolio_contract",
-   "name": "组合模式真实性评级边界",
-   "expect_contains": [
-    "E0",
-    "E4",
-    "完美",
-    "拉完了",
-    "star"
-   ],
-   "skill_contains": [
-    "真实性四轴"
-   ]
-  },
-  {
-   "id": "T-POS-07",
-   "type": "trigger",
-   "name": "组合模式：全盘复盘与营销甄别",
-   "request": "请做全盘复盘，看看所有项目里哪些是营销噱头。",
-   "expect_trigger": true
-  },
-  {
-   "id": "T-POS-08",
-   "type": "trigger",
-   "name": "组合模式：新增/重复/重大更新",
-   "request": "新增项目、重复项目、重大更新分别怎么处理？",
-   "expect_trigger": true
-  },
-  {
-   "id": "T-POS-09",
-   "type": "trigger",
-   "name": "组合模式：英文全盘评审",
-   "request": "portfolio review: which projects are production-ready?",
-   "expect_trigger": true
-  },
-  {
-   "id": "T-NEG-07",
-   "type": "trigger",
-   "name": "普通营销文案不应触发",
-   "request": "帮我写一段产品营销文案。",
-   "expect_trigger": false
-  },
-  {
-   "id": "G-01",
-   "type": "governance_contract",
-   "reference": "workflow-governance.md",
-   "name": "持续运营治理契约覆盖七项闭环",
-   "expect_contains": [
-    "新增内容",
-    "去重",
-    "定期复盘",
-    "定期交接",
-    "Evals",
-    "review-revision",
-    "Owner"
-   ],
-   "skill_contains": [
-    "workflow-governance.md",
-    "持续运营"
-   ]
-  },
-  {
-   "id": "G-02",
-   "type": "governance_contract",
-   "reference": "workflow-governance.md",
-   "name": "治理节奏覆盖周/月/季与事件触发",
-   "expect_contains": [
-    "每周",
-    "每月",
-    "每季度",
-    "事件触发",
-    "逾期"
-   ],
-   "skill_contains": [
-    "运营节奏"
-   ]
-  },
-  {
-   "id": "G-03",
-   "type": "governance_contract",
-   "reference": "workflow-governance.md",
-   "name": "交接与复盘留痕模板可执行",
-   "expect_contains": [
-    "snapshot_id",
-    "人工签核",
-    "待办",
-    "变更记录"
-   ],
-   "skill_contains": [
-    "技能迭代"
-   ]
-  },
-  {
-   "id": "T-POS-10",
-   "type": "trigger",
-   "name": "持续运营：定期复盘与交接",
-   "request": "请做定期复盘，并生成本次定期交接快照。",
-   "expect_trigger": true
-  },
-  {
-   "id": "T-POS-11",
-   "type": "trigger",
-   "name": "持续运营：工作流 review-revision",
-   "request": "对整个尽调工作流做一次 review-revision，检查是否会识别新增内容。",
-   "expect_trigger": true
-  },
-  {
-   "id": "T-POS-12",
-   "type": "trigger",
-   "name": "持续运营：英文 skill iteration",
-   "request": "Run a workflow review and skill iteration with Evals for this GitHub due diligence workflow.",
-   "expect_trigger": true
-  },
-  {
-   "id": "R-01",
-   "type": "reuse_graph_contract",
-   "reference": "reuse-graph-contract.md",
-   "name": "四层契约：复用边界 / 资产索引 / 组合图谱 / token 治理",
-   "expect_contains": [
-    "reuse_boundary",
-    "asset_index",
-    "composition_graph",
-    "token_governance",
-    "四层"
-   ],
-   "skill_contains": [
-    "reuse-graph-contract.md",
-    "复用 / 组合本体契约"
-   ]
-  },
-  {
-   "id": "R-02",
-   "type": "reuse_graph_contract",
-   "reference": "reuse-graph-contract.md",
-   "name": "fail-closed 与证据引用契约",
-   "expect_contains": [
-    "fail-closed",
-    "needs_review",
-    "no_asset_evidence",
-    "evidence_refs",
-    "NOT_COLLECTED"
-   ],
-   "skill_contains": [
-    "fail-closed"
-   ]
-  },
-  {
-   "id": "R-03",
-   "type": "reuse_graph_contract",
-   "reference": "reuse-graph-contract.md",
-   "name": "许可传播与配方候选边界",
-   "expect_contains": [
-    "direct_commercial",
-    "derivative_with_obligations",
-    "blocked",
-    "reference_only",
-    "license_effect",
-    "PART_OF_GRAPH"
-   ],
-   "skill_contains": [
-    "许可传播"
-   ]
-  },
-  {
-   "id": "R-04",
-   "type": "reuse_graph_contract",
-   "reference": "reuse-graph-contract.md",
-   "name": "Token 治理与禁止全量重跑 LLM",
-   "expect_contains": [
-    "TG-ALLOW-01",
-    "TG-FORBID-04",
-    "500",
-    "8,000,000",
-    "cache",
-    "reject_enum",
-    "全量重跑"
-   ],
-   "skill_contains": [
-    "不得全量重跑 LLM",
-    "token"
-   ]
-  },
-  {
-   "id": "R-05",
-   "type": "reuse_graph_contract",
-   "reference": "reuse-graph-contract.md",
-   "name": "四问展示与月度复盘四层指标",
-   "expect_contains": [
-    "复用边界",
-    "组合接口",
-    "互补推荐",
-    "资产覆盖率",
-    "边 precision",
-    "token/仓",
-    "人工复核积压",
-    "月度"
-   ],
-   "skill_contains": [
-    "四问"
-   ]
-  },
-  {
-   "id": "T-POS-13",
-   "type": "trigger",
-   "name": "复用图谱：复用边界与资产索引",
-   "request": "帮我核对这几个仓的复用边界和资产索引，看看哪些能直接商用",
-   "expect_trigger": true
-  },
-  {
-   "id": "T-POS-14",
-   "type": "trigger",
-   "name": "复用图谱：组合图与互补推荐",
-   "request": "用组合图做互补推荐，看看哪些项目能组成生产交付配方",
-   "expect_trigger": true
-  },
-  {
-   "id": "T-POS-15",
-   "type": "trigger",
-   "name": "复用图谱：token 治理台账",
-   "request": "审计 token 治理台账，确认确定性字段是不是零 LLM 调用",
-   "expect_trigger": true
-  },
-  {
-   "id": "T-POS-16",
-   "type": "trigger",
-   "name": "复用图谱：英文 reuse graph / token governance",
-   "request": "Inspect the reuse graph contract and token governance ledger for this portfolio",
-   "expect_trigger": true
-  },
-  {
-   "id": "L-01",
-   "type": "license_contract",
-   "name": "许可证与署名契约：Apache-2.0 LICENSE + NOTICE + 非作者分发/商用注明出处与作者署名",
-   "files_contains": {
-    "LICENSE": [
-     "Apache License",
-     "Version 2.0, January 2004",
-     "END OF TERMS AND CONDITIONS"
-    ],
-    "NOTICE": [
-     "github-oss-dd",
-     "Apache-2.0",
-     "lachowkinman-bot",
-     "https://github.com/lachowkinman-bot/github-oss-dd",
-     "非作者本人",
-     "注明出处",
-     "作者署名"
-    ],
-    "README.md": [
-     "Apache-2.0",
-     "LICENSE",
-     "NOTICE",
-     "非作者本人",
-     "注明出处",
-     "作者署名",
-     "lachowkinman-bot",
-     "https://github.com/lachowkinman-bot/github-oss-dd"
-    ]
-   },
-   "description_contains": [
-    "Apache-2.0",
-    "非作者本人",
-    "注明出处",
-    "作者署名"
-   ],
-   "skill_contains": [
-    "license: Apache-2.0",
-    "Apache-2.0",
-    "非作者本人",
-    "注明出处",
-    "作者署名"
-   ]
-  },
-  {
-   "id": "L-02",
-   "type": "license_contract",
-   "name": "GitHub API/CLI 检索元数据同步：README 与 SKILL description 关键词",
-   "files_contains": {
-    "README.md": [
-     "github-oss-dd",
-     "supply-chain due diligence",
-     "license compliance",
-     "复用边界",
-     "资产索引",
-     "组合图谱",
-     "Token 治理",
-     "GitHub API",
-     "gh repo view"
-    ]
-   },
-   "description_contains": [
-    "github-oss-dd",
+  "schema_version": "1.4",
+  "skill": "github-oss-dd",
+  "note": "evals-based iteration loop: cases here are the regression set; run_evals.py output is the backtest evidence. Replaces CHANGELOG/backtest-log.",
+  "fixture": "data-test/pika-monitor__pika",
+  "trigger_phrases": [
+    "尽调",
+    "供应链",
+    "依赖安全评估",
+    "能不能用于生产",
+    "依赖有没有风险",
+    "这个项目还活着吗",
+    "许可证合规",
+    "star 异常",
+    "维护者画像",
+    "fork/镜像仓",
+    "能不能商用",
+    "选型对比",
+    "due diligence",
     "supply-chain",
+    "safe for production",
+    "commercial use",
     "license compliance",
+    "bus factor",
+    "fake star",
+    "open-source dependency",
+    "全盘复盘",
+    "所有项目",
+    "哪些项目能用",
+    "营销噱头",
+    "真实性评级",
+    "新增项目",
+    "重复项目",
+    "重大更新",
+    "生命周期",
+    "portfolio review",
+    "which projects are production-ready",
+    "marketing hype",
+    "duplicate repo",
+    "major update",
+    "新增内容",
+    "定期复盘",
+    "工作流复盘",
+    "定期交接",
+    "技能迭代",
+    "review-revision",
+    "periodic retrospective",
+    "handoff",
+    "workflow review",
+    "skill iteration",
     "复用边界",
     "资产索引",
-    "组合图谱",
-    "Token 治理"
-   ]
-  }
- ]
+    "组合图",
+    "组合本体",
+    "本体图谱",
+    "token 治理",
+    "互补推荐",
+    "reuse boundary",
+    "asset index",
+    "composition graph",
+    "reuse graph",
+    "token governance",
+    "全量 tarball 补采",
+    "四层重锁",
+    "独立模型审计",
+    "审计上下文隔离",
+    "GOAL 最终版规划",
+    "可复用脚本沉淀",
+    "full-tarball recollect",
+    "independent model audit",
+    "four-layer relock",
+    "cap exception"
+  ],
+  "cases": [
+    {
+      "id": "D-01",
+      "type": "description_coverage",
+      "name": "SKILL.md 描述覆盖全部中英触发词"
+    },
+    {
+      "id": "T-POS-01",
+      "type": "trigger",
+      "name": "生产可用性尽调（中文）",
+      "expect_trigger": true,
+      "request": "评估 github.com/facebook/react 能不能用于生产，做一次尽调"
+    },
+    {
+      "id": "T-POS-02",
+      "type": "trigger",
+      "name": "依赖风险与供应链投毒（中文）",
+      "expect_trigger": true,
+      "request": "这个 npm 依赖有没有风险？做供应链投毒检查"
+    },
+    {
+      "id": "T-POS-03",
+      "type": "trigger",
+      "name": "活跃度与 star 甄别（中文）",
+      "expect_trigger": true,
+      "request": "这个开源项目还活着吗？看一下维护者画像和 star 异常"
+    },
+    {
+      "id": "T-POS-04",
+      "type": "trigger",
+      "name": "许可证合规与商用（中英混合）",
+      "expect_trigger": true,
+      "request": "确认 Apache-2.0 依赖的许可证合规，能否用于 commercial use"
+    },
+    {
+      "id": "T-POS-05",
+      "type": "trigger",
+      "name": "英文尽调请求",
+      "expect_trigger": true,
+      "request": "Please run due diligence on this GitHub repo: is the OSS supply-chain safe for production?"
+    },
+    {
+      "id": "T-POS-06",
+      "type": "trigger",
+      "name": "英文维护者/刷星请求",
+      "expect_trigger": true,
+      "request": "Check bus factor and fake star signals for this open-source dependency."
+    },
+    {
+      "id": "T-NEG-01",
+      "type": "trigger",
+      "name": "泛编程问答不应触发",
+      "expect_trigger": false,
+      "request": "帮我写一个 Python 爬虫抓取网页"
+    },
+    {
+      "id": "T-NEG-02",
+      "type": "trigger",
+      "name": "代码重构不应触发",
+      "expect_trigger": false,
+      "request": "把这段 TypeScript 重构成 async/await"
+    },
+    {
+      "id": "T-NEG-03",
+      "type": "trigger",
+      "name": "版本升级咨询不应触发",
+      "expect_trigger": false,
+      "request": "npm 包 lodash 最新版本是多少，怎么升级"
+    },
+    {
+      "id": "T-NEG-04",
+      "type": "trigger",
+      "name": "CI 语法咨询不应触发",
+      "expect_trigger": false,
+      "request": "这个 GitHub Action 的 YAML 语法怎么写"
+    },
+    {
+      "id": "T-NEG-05",
+      "type": "trigger",
+      "name": "英文星数查询不应触发",
+      "expect_trigger": false,
+      "request": "What is the star count of this repo?"
+    },
+    {
+      "id": "T-NEG-06",
+      "type": "trigger",
+      "name": "非 GitHub 风险咨询不应触发",
+      "expect_trigger": false,
+      "request": "看看这份财报的风险"
+    },
+    {
+      "id": "T-AMB-01",
+      "type": "trigger",
+      "name": "歧义：尚未确定仓库",
+      "expect_trigger": false,
+      "request": "我们打算内部用一个库，但还没定是哪个"
+    },
+    {
+      "id": "T-AMB-02",
+      "type": "trigger",
+      "name": "歧义：仅问 star 数量",
+      "expect_trigger": false,
+      "request": "这个 repo 的 star 数是多少？"
+    },
+    {
+      "id": "Q-01",
+      "type": "output_quality",
+      "kind": "probe",
+      "name": "probe.py 结构化输出"
+    },
+    {
+      "id": "Q-02",
+      "type": "output_quality",
+      "kind": "static_scan",
+      "name": "static_scan 机械字段与快照 pinning",
+      "expect": {
+        "commits_180d_nonbot": 71,
+        "top1_share": 0.972,
+        "license_cross": "consistent",
+        "license_class": "permissive",
+        "has_lockfile": true,
+        "stars": 695
+      }
+    },
+    {
+      "id": "Q-03",
+      "type": "output_quality",
+      "kind": "crosscheck",
+      "name": "crosscheck 交叉矩阵机械行",
+      "expect_rules": 5,
+      "expect_verdicts": [
+        [
+          "star",
+          "commit",
+          "consistent"
+        ],
+        [
+          "fork",
+          "commit",
+          "normal_range"
+        ],
+        [
+          "release",
+          "commit",
+          "consistent"
+        ]
+      ]
+    },
+    {
+      "id": "Q-04",
+      "type": "output_quality",
+      "kind": "scan_deps",
+      "name": "scan_deps 离线许可分区 fail-closed",
+      "args": [
+        "--no-net",
+        "--use-context",
+        "internal_only"
+      ],
+      "expect": {
+        "use_context": "internal_only",
+        "total": 378,
+        "direct": 23,
+        "indirect": 355,
+        "zone_unknown": 378,
+        "lockfiles": 2
+      }
+    },
+    {
+      "id": "Q-05",
+      "type": "output_quality",
+      "kind": "present",
+      "name": "present.py 紧凑摘要含关键字段",
+      "expect_contains": [
+        "REPO pika-monitor/pika",
+        "as_of=2026-11-29",
+        "DEPS total=378"
+      ]
+    },
+    {
+      "id": "Q-06",
+      "type": "output_quality",
+      "kind": "eval_dd",
+      "name": "eval_dd 合格报告全 PASS",
+      "report": "good_report.md",
+      "expect_exit": 0,
+      "expect_token": "eval: 8/8"
+    },
+    {
+      "id": "Q-07",
+      "type": "output_quality",
+      "kind": "eval_dd",
+      "name": "eval_dd 劣质报告被拒（禁用词）",
+      "report": "bad_report.md",
+      "expect_exit": 1,
+      "must_fail": [
+        "E5"
+      ]
+    },
+    {
+      "id": "Q-08",
+      "type": "output_quality",
+      "kind": "credential_guard",
+      "name": "凭证边界：无硬编码 token 字面量"
+    },
+    {
+      "id": "P-01",
+      "type": "portfolio_contract",
+      "name": "组合模式四层验收引用完整",
+      "expect_contains": [
+        "R01",
+        "M01",
+        "L01",
+        "三方",
+        "生命周期"
+      ],
+      "skill_contains": [
+        "portfolio-mode.md"
+      ]
+    },
+    {
+      "id": "P-02",
+      "type": "portfolio_contract",
+      "name": "组合模式生命周期边界",
+      "expect_contains": [
+        "NEW",
+        "DUPLICATE_OF",
+        "UPDATED_MAJOR",
+        "人工复核"
+      ],
+      "skill_contains": [
+        "组合 / 全盘模式"
+      ]
+    },
+    {
+      "id": "P-03",
+      "type": "portfolio_contract",
+      "name": "组合模式真实性评级边界",
+      "expect_contains": [
+        "E0",
+        "E4",
+        "完美",
+        "拉完了",
+        "star"
+      ],
+      "skill_contains": [
+        "真实性四轴"
+      ]
+    },
+    {
+      "id": "T-POS-07",
+      "type": "trigger",
+      "name": "组合模式：全盘复盘与营销甄别",
+      "request": "请做全盘复盘，看看所有项目里哪些是营销噱头。",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-08",
+      "type": "trigger",
+      "name": "组合模式：新增/重复/重大更新",
+      "request": "新增项目、重复项目、重大更新分别怎么处理？",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-09",
+      "type": "trigger",
+      "name": "组合模式：英文全盘评审",
+      "request": "portfolio review: which projects are production-ready?",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-NEG-07",
+      "type": "trigger",
+      "name": "普通营销文案不应触发",
+      "request": "帮我写一段产品营销文案。",
+      "expect_trigger": false
+    },
+    {
+      "id": "G-01",
+      "type": "governance_contract",
+      "reference": "workflow-governance.md",
+      "name": "持续运营治理契约覆盖七项闭环",
+      "expect_contains": [
+        "新增内容",
+        "去重",
+        "定期复盘",
+        "定期交接",
+        "Evals",
+        "review-revision",
+        "Owner"
+      ],
+      "skill_contains": [
+        "workflow-governance.md",
+        "持续运营"
+      ]
+    },
+    {
+      "id": "G-02",
+      "type": "governance_contract",
+      "reference": "workflow-governance.md",
+      "name": "治理节奏覆盖周/月/季与事件触发",
+      "expect_contains": [
+        "每周",
+        "每月",
+        "每季度",
+        "事件触发",
+        "逾期"
+      ],
+      "skill_contains": [
+        "运营节奏"
+      ]
+    },
+    {
+      "id": "G-03",
+      "type": "governance_contract",
+      "reference": "workflow-governance.md",
+      "name": "交接与复盘留痕模板可执行",
+      "expect_contains": [
+        "snapshot_id",
+        "人工签核",
+        "待办",
+        "变更记录"
+      ],
+      "skill_contains": [
+        "技能迭代"
+      ]
+    },
+    {
+      "id": "T-POS-10",
+      "type": "trigger",
+      "name": "持续运营：定期复盘与交接",
+      "request": "请做定期复盘，并生成本次定期交接快照。",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-11",
+      "type": "trigger",
+      "name": "持续运营：工作流 review-revision",
+      "request": "对整个尽调工作流做一次 review-revision，检查是否会识别新增内容。",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-12",
+      "type": "trigger",
+      "name": "持续运营：英文 skill iteration",
+      "request": "Run a workflow review and skill iteration with Evals for this GitHub due diligence workflow.",
+      "expect_trigger": true
+    },
+    {
+      "id": "R-01",
+      "type": "reuse_graph_contract",
+      "reference": "reuse-graph-contract.md",
+      "name": "四层契约：复用边界 / 资产索引 / 组合图谱 / token 治理",
+      "expect_contains": [
+        "reuse_boundary",
+        "asset_index",
+        "composition_graph",
+        "token_governance",
+        "四层"
+      ],
+      "skill_contains": [
+        "reuse-graph-contract.md",
+        "复用 / 组合本体契约"
+      ]
+    },
+    {
+      "id": "R-02",
+      "type": "reuse_graph_contract",
+      "reference": "reuse-graph-contract.md",
+      "name": "fail-closed 与证据引用契约",
+      "expect_contains": [
+        "fail-closed",
+        "needs_review",
+        "no_asset_evidence",
+        "evidence_refs",
+        "NOT_COLLECTED"
+      ],
+      "skill_contains": [
+        "fail-closed"
+      ]
+    },
+    {
+      "id": "R-03",
+      "type": "reuse_graph_contract",
+      "reference": "reuse-graph-contract.md",
+      "name": "许可传播与配方候选边界",
+      "expect_contains": [
+        "direct_commercial",
+        "derivative_with_obligations",
+        "blocked",
+        "reference_only",
+        "license_effect",
+        "PART_OF_GRAPH"
+      ],
+      "skill_contains": [
+        "许可传播"
+      ]
+    },
+    {
+      "id": "R-04",
+      "type": "reuse_graph_contract",
+      "reference": "reuse-graph-contract.md",
+      "name": "Token 治理与禁止全量重跑 LLM",
+      "expect_contains": [
+        "TG-ALLOW-01",
+        "TG-FORBID-04",
+        "500",
+        "8,000,000",
+        "cache",
+        "reject_enum",
+        "全量重跑"
+      ],
+      "skill_contains": [
+        "不得全量重跑 LLM",
+        "token"
+      ]
+    },
+    {
+      "id": "R-05",
+      "type": "reuse_graph_contract",
+      "reference": "reuse-graph-contract.md",
+      "name": "四问展示与月度复盘四层指标",
+      "expect_contains": [
+        "复用边界",
+        "组合接口",
+        "互补推荐",
+        "资产覆盖率",
+        "边 precision",
+        "token/仓",
+        "人工复核积压",
+        "月度"
+      ],
+      "skill_contains": [
+        "四问"
+      ]
+    },
+    {
+      "id": "T-POS-13",
+      "type": "trigger",
+      "name": "复用图谱：复用边界与资产索引",
+      "request": "帮我核对这几个仓的复用边界和资产索引，看看哪些能直接商用",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-14",
+      "type": "trigger",
+      "name": "复用图谱：组合图与互补推荐",
+      "request": "用组合图做互补推荐，看看哪些项目能组成生产交付配方",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-15",
+      "type": "trigger",
+      "name": "复用图谱：token 治理台账",
+      "request": "审计 token 治理台账，确认确定性字段是不是零 LLM 调用",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-16",
+      "type": "trigger",
+      "name": "复用图谱：英文 reuse graph / token governance",
+      "request": "Inspect the reuse graph contract and token governance ledger for this portfolio",
+      "expect_trigger": true
+    },
+    {
+      "id": "L-01",
+      "type": "license_contract",
+      "name": "许可证与署名契约：Apache-2.0 LICENSE + NOTICE + 非作者分发/商用注明出处与作者署名",
+      "files_contains": {
+        "LICENSE": [
+          "Apache License",
+          "Version 2.0, January 2004",
+          "END OF TERMS AND CONDITIONS"
+        ],
+        "NOTICE": [
+          "github-oss-dd",
+          "Apache-2.0",
+          "lachowkinman-bot",
+          "https://github.com/lachowkinman-bot/github-oss-dd",
+          "非作者本人",
+          "注明出处",
+          "作者署名"
+        ],
+        "README.md": [
+          "Apache-2.0",
+          "LICENSE",
+          "NOTICE",
+          "非作者本人",
+          "注明出处",
+          "作者署名",
+          "lachowkinman-bot",
+          "https://github.com/lachowkinman-bot/github-oss-dd"
+        ]
+      },
+      "description_contains": [
+        "Apache-2.0",
+        "非作者本人",
+        "注明出处",
+        "作者署名"
+      ],
+      "skill_contains": [
+        "license: Apache-2.0",
+        "Apache-2.0",
+        "非作者本人",
+        "注明出处",
+        "作者署名"
+      ]
+    },
+    {
+      "id": "L-02",
+      "type": "license_contract",
+      "name": "GitHub API/CLI 检索元数据同步：README 与 SKILL description 关键词",
+      "files_contains": {
+        "README.md": [
+          "github-oss-dd",
+          "supply-chain due diligence",
+          "license compliance",
+          "复用边界",
+          "资产索引",
+          "组合图谱",
+          "Token 治理",
+          "GitHub API",
+          "gh repo view"
+        ]
+      },
+      "description_contains": [
+        "github-oss-dd",
+        "supply-chain",
+        "license compliance",
+        "复用边界",
+        "资产索引",
+        "组合图谱",
+        "Token 治理"
+      ]
+    },
+    {
+      "id": "T-POS-17",
+      "type": "trigger",
+      "name": "全量补采与四层重锁",
+      "request": "帮我对全量 tarball 补采后的结果做四层重锁，并核对 cap exception 例外清单",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-18",
+      "type": "trigger",
+      "name": "独立模型审计与上下文隔离",
+      "request": "请用独立模型审计并确保审计上下文隔离，避免主任务上下文污染交付审计质量",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-19",
+      "type": "trigger",
+      "name": "GOAL 最终版规划与脚本沉淀",
+      "request": "完成 GOAL 最终版规划并沉淀可复用脚本，方便团队在目标机复现尽调交付",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-20",
+      "type": "trigger",
+      "name": "英文 full-tarball recollect / four-layer relock / independent model audit",
+      "request": "Run a full-tarball recollect and four-layer relock, then perform an independent model audit with isolated context",
+      "expect_trigger": true
+    },
+    {
+      "id": "L-03",
+      "type": "license_contract",
+      "name": "v1.4 全量重锁/独立审计检索元数据同步：README 与 SKILL description",
+      "files_contains": {
+        "README.md": [
+          "全量 tarball",
+          "四层重锁",
+          "独立模型审计",
+          "full-catalog-relock-audit.md",
+          "run_model_audit.py",
+          "raw_sparse_cap_exception",
+          "check_relock_deliverables.py"
+        ],
+        "SKILL.md": [
+          "full-catalog-relock-audit.md",
+          "全量目录重锁与独立模型审计",
+          "run_model_audit.py",
+          "check_relock_deliverables.py"
+        ]
+      },
+      "description_contains": [
+        "全量 tarball",
+        "四层重锁",
+        "独立模型审计",
+        "full-tarball relock",
+        "independent model audit",
+        "cap exception"
+      ],
+      "skill_contains": [
+        "full-catalog-relock-audit.md",
+        "全量目录重锁与独立模型审计"
+      ]
+    },
+    {
+      "id": "A-01",
+      "type": "relock_audit_contract",
+      "action": "reference",
+      "name": "全量目录重锁与独立审计参考契约（v1.4）",
+      "reference": "full-catalog-relock-audit.md",
+      "expect_contains": [
+        "raw_sparse_cap_exception",
+        "200MB",
+        "20,000",
+        "lifecycle_state.generated_at",
+        "pilot-fixture",
+        "独立模型审计",
+        "不传主任务上下文",
+        "GF-01..GF-08",
+        "check_relock_deliverables.py",
+        "run_model_audit.py",
+        "record_final_model_audits.py",
+        "build_compact_audit_packs.py",
+        "四层重锁",
+        "全量 tarball 补采",
+        "actions=0",
+        "fail-closed"
+      ],
+      "skill_contains": [
+        "全量目录重锁与独立模型审计",
+        "run_model_audit.py",
+        "check_relock_deliverables.py"
+      ]
+    },
+    {
+      "id": "A-02",
+      "type": "relock_audit_contract",
+      "action": "files",
+      "name": "可复用审计脚本与运行手册已随技能分发",
+      "files_contains": {
+        "scripts/run_model_audit.py": [
+          "--base",
+          "--dry-run",
+          "opencode",
+          "不传主任务上下文"
+        ],
+        "scripts/build_compact_audit_packs.py": [
+          "--base",
+          "final_assertions_compact.md",
+          "semantic_compact.md"
+        ],
+        "scripts/record_final_model_audits.py": [
+          "--base",
+          "--selftest",
+          "goal_plan_audit"
+        ],
+        "scripts/check_relock_deliverables.py": [
+          "--base",
+          "RELOCK_DELIVERABLES"
+        ],
+        "README.md": [
+          "run_model_audit.py",
+          "check_relock_deliverables.py",
+          "复现"
+        ]
+      }
+    },
+    {
+      "id": "A-03",
+      "type": "relock_audit_contract",
+      "action": "toolkit",
+      "name": "审计工具跨项目可移植：dry-run/紧凑包重建/解析自测/交付校验自测"
+    }
+  ]
 }

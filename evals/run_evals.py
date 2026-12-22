@@ -135,6 +135,68 @@ def dispatch(case: dict, snap: Path, phrases: list, description: str):
         missing_skill = [s for s in case.get("skill_contains", []) if s not in skill]
         return (not missing and not missing_skill), f"参考缺={missing or '无'} 正文缺={missing_skill or '无'}"
 
+    # ---- 全量目录重锁 / 独立模型审计契约（v1.4）----
+    if ctype == "relock_audit_contract":
+        action = case.get("action")
+        if action == "reference":
+            ref_name = case.get("reference", "full-catalog-relock-audit.md")
+            ref = ROOT / "references" / ref_name
+            if not ref.exists():
+                return False, f"references/{ref_name} 缺失"
+            text = ref.read_text(encoding="utf-8")
+            miss = [s for s in case.get("expect_contains", []) if s not in text]
+            skill = SKILL_MD.read_text(encoding="utf-8")
+            miss_skill = [s for s in case.get("skill_contains", []) if s not in skill]
+            return (not miss and not miss_skill), f"参考缺={miss or '无'} 正文缺={miss_skill or '无'}"
+        if action == "files":
+            miss = []
+            for rel, needles in (case.get("files_contains") or {}).items():
+                fp = ROOT / rel
+                if not fp.exists():
+                    miss.append(f"{rel} 缺失")
+                    continue
+                txt = fp.read_text(encoding="utf-8")
+                for s in needles:
+                    if s not in txt:
+                        miss.append(f"{rel} 缺[{s}]")
+            return (not miss), f"缺={miss or '无'}"
+        if action == "toolkit":
+            tmp = Path(tempfile.mkdtemp(prefix="relock-audit-toolkit-"))
+            try:
+                (tmp / "audit").mkdir(parents=True)
+                (tmp / "data").mkdir(parents=True)
+                (tmp / "audit" / "pack_edge.md").write_text("# edge pack\n## ES-01\n", encoding="utf-8")
+                rc1, out1, err1 = run_script("run_model_audit.py",
+                    ["--base", tmp, "--model", "opencode/subq-savant-1.4-free",
+                     "--pack", "audit/pack_edge.md", "--out", "data/out.txt", "--dry-run"])
+                ok1 = rc1 == 0 and "opencode run -m opencode/subq-savant-1.4-free" in out1
+                (tmp / "audit" / "final_audit_pack.md").write_text(
+                    "# pack\n\n## FA-01\n- x\n\n## 补充语义抽检：逐项目四问（对应根本目标）\n- y\n", encoding="utf-8")
+                sample = [{"id": "SV-01", "tag": "t", "full_name": "a/b",
+                           "q1": {"summary": "功能"}, "q2": {"summary": "资产", "asset_count": 1, "no_asset_evidence": False},
+                           "q3": {"summary": "边界", "code_reuse_decision": "direct_commercial", "rule_code": "RB-R11",
+                                  "license_class": "permissive", "license_spdx": "MIT", "license_obligations": [],
+                                  "commercial_use_allowed": True},
+                           "q4": {"summary": "组合", "complement_candidates_total": 0, "recipe_ids": []}}]
+                (tmp / "data" / "final_semantic_sample.json").write_text(
+                    json.dumps(sample, ensure_ascii=False), encoding="utf-8")
+                rc2, out2, err2 = run_script("build_compact_audit_packs.py", ["--base", tmp])
+                fa = (tmp / "audit" / "final_assertions_compact.md").read_text(encoding="utf-8") if (tmp / "audit" / "final_assertions_compact.md").exists() else ""
+                sv = (tmp / "audit" / "semantic_compact.md").read_text(encoding="utf-8") if (tmp / "audit" / "semantic_compact.md").exists() else ""
+                ok2 = rc2 == 0 and "## FA-01" in fa and "补充语义抽检" not in fa and "## SV-01" in sv and "a/b" in sv
+                rc3, out3, err3 = run_script("record_final_model_audits.py", ["--selftest"])
+                ok3 = rc3 == 0 and "SELFTEST: PASS" in out3
+                rc4, out4, err4 = run_script("check_relock_deliverables.py", ["--selftest"])
+                ok4 = rc4 == 0 and "SELFTEST: PASS" in out4
+                ok = ok1 and ok2 and ok3 and ok4
+                detail = f"dryrun={ok1} compact={ok2} record_selftest={ok3} checker_selftest={ok4}"
+                if not ok:
+                    detail += f" | rc=({rc1},{rc2},{rc3},{rc4}) err={(err1+err2+err3+err4)[:120]}"
+                return ok, detail
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+        return False, f"未知 relock action: {action}"
+
     # ---- 持续运营治理契约 ----
     if ctype == "governance_contract":
         ref_name = case.get("reference", "workflow-governance.md")

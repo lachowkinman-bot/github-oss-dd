@@ -1,6 +1,22 @@
 # CHANGELOG — github-oss-dd
 > 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
 
+## v1.4.0 — 2026-12-23（全量 tarball 补采 / 四层重锁 / 独立模型审计可复用工具）
+
+**问题**：v1.3.1 已覆盖单仓八阶段、组合模式与四层只读契约，但缺少千仓级全量目录的完整 tarball 补采与超限/404 例外标注、四层重锁时序（lifecycle 时间戳耦合）、Token pilot fixture 非 live 标注、独立模型审计上下文隔离及跨项目可复用审计工具；其他用户下载安装后无法按统一契约复现同等质量交付。
+
+**修改**：
+- 新增 `references/full-catalog-relock-audit.md`（v1.4）：全量 tarball 补采与 200MB / 20,000 blob 上限、`raw_sparse_cap_exception` 显式例外、四层重锁顺序与 `lifecycle_state.generated_at` 时序、`pilot-fixture` 标注、独立模型审计（不传主任务上下文）包清单/阈值/原始输出留存、GF-01..GF-08 最终版 GOAL 规划校验、`check_relock_deliverables.py` 闭环与残余限制。
+- 新增可移植脚本（stdlib-only，`--base` 指向任意目标项目）：`scripts/run_model_audit.py`（隔离模型调用，`--dry-run`，Windows `opencode.cmd` 兼容）、`scripts/build_compact_audit_packs.py`（紧凑 FA/SV 审计包，`--selftest`）、`scripts/record_final_model_audits.py`（解析行式/合并行/列表/表格输出并写结果 JSON，含 GF 规划审计，`--selftest`）、`scripts/check_relock_deliverables.py`（P2 范围/零隔离/V2 Phase/展示/Token/门禁/审计 verdict/报告快照完整性校验，`--selftest`）。
+- `SKILL.md`：description 增加全量 tarball 补采、四层重锁、独立模型审计、审计上下文隔离、GOAL 最终版规划、可复用脚本沉淀及英文 full-tarball recollect / full-tarball relock / four-layer relock / independent model audit / cap exception 触发词；导航与正文新增「全量目录重锁与独立模型审计（v1.4）」节。
+- `README.md`：新增 v1.4 能力与目标机复现最短路径、可复用脚本命令、GitHub 元数据关键词、结构清单、版本更新；`evals/README.md` 新增 `A-` 契约分类。
+- `evals/cases.json`（schema_version 1.4）：新增触发词 10 项（共 66）、T-POS-17..20 触发用例、L-03 元数据契约、A-01..A-03 重锁与审计工具契约（共 55 用例）；`evals/run_evals.py` 新增 `relock_audit_contract` 执行器（含临时项目 fixture 的 dry-run / 紧凑包 / 解析自测 / 校验自测）。
+- GitHub 仓库 description 与 topics 更新为包含全量 tarball 补采、四层重锁、独立模型审计等关键词，push main + tag `v1.4`，并同步 `~/.agents/skills/github-oss-dd` 安装副本。
+
+**验证**：RED（仅新增用例后 D-01/L-03/A-01..A-03 失败）**50/55 PASS** → GREEN（实现参考/脚本/文档/description 后）**55/55 PASS**（仓库与安装副本一致）；`record_final_model_audits.py --selftest`、`check_relock_deliverables.py --selftest` 通过；A-03 在临时项目 fixture 验证 dry-run、紧凑包重建、结果解析自测与交付校验自测全通过。
+
+**升版依据**：新增全量重锁/独立模型审计契约面与四个可移植脚本，按 iteration-rules 从 v1.3.1 升 **v1.4.0**；单仓八阶段与既有阈值行为不变。
+
 ## v1.3.1 — 2026-12-18（许可证 Apache-2.0 + 署名强调 + README/description 检索同步）
 
 **问题**：v1.3 发布仓库缺少 `LICENSE` / `NOTICE` 与明确作者署名；README 与 `SKILL.md` description 未声明协议与“非作者本人分发或商用须注明出处/作者署名”；GitHub API/CLI 检索元数据（description / topics / README 关键词）未与技能能力同步。
