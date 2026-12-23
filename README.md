@@ -121,7 +121,7 @@ python -I ~/.agents/skills/github-oss-dd/scripts/check_relock_deliverables.py --
   python -I scripts/probe.py --json
   ```
 - 审计阶梯：L1 仅做确定性自审时，必须显式标注 **「自审（确定性）·未达独立审计强度」** 并降低置信度，不得写“第三方已审计”；L3 独立模型审计（≥2 个实际可用模型，隔离上下文，不传主任务上下文）是加分强度而非唯一通道；模型不可用/限额/拒绝调用如实记录，不伪造 PASS。完整阶梯见 [`references/review-revision.md`](references/review-revision.md)。
-- 本机 v1.5 实测：`evals/run_evals.py` **67/67 PASS**；`eval_dd` 8/8；`workflow_review.py` 7/7；`check_relock_deliverables.py --selftest` PASS；干净 clone/安装副本 smoke test 见 `assets/iteration-review-v3-report.md`。
+- 本机 v1.5.1 实测：`evals/run_evals.py` **69/69 PASS**；`eval_dd` 8/8；`workflow_review.py` 7/7（校验实际 review packet）；`check_relock_deliverables.py --selftest` PASS；干净 clone v1.5.1 / 安装副本 smoke test 与阶段级复盘/benchmark 见 `assets/iteration-review-v3-report.md`；实际 packet 见 `assets/review-packet-v1.5.0.md` / `review-packet-v1.5.1.md`。
 
 规则与分级标准见 [`SKILL.md`](SKILL.md) 与 [`references/validation-rules.md`](references/validation-rules.md)；迭代机制见 [`references/iteration-rules.md`](references/iteration-rules.md)；持续运营、交接与工作流 review-revision 见 [`references/workflow-governance.md`](references/workflow-governance.md)；复用/组合本体契约与 Token 治理（v1.3，四层 `reuse_boundary` / `asset_index` / `composition_graph` / `token_governance`、单页四问、月度四层指标）见 [`references/reuse-graph-contract.md`](references/reuse-graph-contract.md)；可移植性与凭证边界见 [`references/portability.md`](references/portability.md)。
 
@@ -184,6 +184,7 @@ data-test/                     pika 真实缓存夹具
 
 ## 版本
 
+- v1.5.1（2026-12-23）——评审 v3 补丁：实际 review packet（v1.5.0/v1.5.1）、workflow_review 实际校验、阶段级工作流复盘、成功率对比与 benchmark 实测证据（69/69 PASS）。
 - v1.5.0（2026-12-23）——任务分级路由/token 策略、数据治理、脚本 manifest、无第三方审计 review-revision 自审阶梯与 workflow_review（67/67 PASS）。
 - v1.4.0（2026-12-23）——全量 tarball 补采 / 四层重锁 / 独立模型审计可复用脚本与契约（55/55 PASS）。
 - v1.3.1（2026-12-18）——Apache-2.0 许可证、署名强调与 GitHub 检索元数据同步（47/47 PASS）。

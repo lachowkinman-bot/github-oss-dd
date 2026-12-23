@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.5",
+  "schema_version": "1.6",
   "skill": "github-oss-dd",
   "note": "evals-based iteration loop: cases here are the regression set; run_evals.py output is the backtest evidence. Replaces CHANGELOG/backtest-log.",
   "fixture": "data-test/pika-monitor__pika",
@@ -846,6 +846,18 @@
       "type": "iteration_review_contract",
       "action": "artifacts",
       "name": "v3 验收输出齐全（基线/报告/升级前后对比/未解决风险）"
+    },
+    {
+      "id": "V-08",
+      "type": "iteration_review_contract",
+      "action": "review_packet",
+      "name": "v1.5.0/v1.5.1 实际 review packet 交付物齐备且非模板占位符；workflow_review 校验实际 packet"
+    },
+    {
+      "id": "V-09",
+      "type": "iteration_review_contract",
+      "action": "report_evidence",
+      "name": "报告补齐单仓八阶段+组合/全盘成功/失败/人工/重试/降级复盘、成功率对比与 benchmark 实测证据"
     }
   ]
 }

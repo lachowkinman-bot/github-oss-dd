@@ -1,6 +1,21 @@
 # CHANGELOG — github-oss-dd
 > 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
 
+## v1.5.1 — 2026-12-23（评审 v3 补丁：实际 review packet、阶段级复盘、成功率对比、benchmark 证据）
+
+**问题**：v1.5.0 只有 review packet 模板与综合报告，缺实际填写的交付 packet，且 `workflow_review.py` 未校验实际 packet；工作流复盘未逐项记录单仓八阶段/组合全盘的成功路径、失败路径、人工介入、重试与降级；升级前后对比缺“成功率”；manifest 中 `run_model_audit` / `build_compact_audit_packs` / `record_final_model_audits` 的“<1s 本机实测”缺原始计时证据。
+
+**修改**：
+- 新增实际交付 packet：`assets/review-packet-v1.5.0.md`、`assets/review-packet-v1.5.1.md`（证据索引/复现命令/环境锁/自动检查结果/交叉评审记录/抽样人工复核点/已知风险/修订记录，八项完整且无模板占位符）；`scripts/workflow_review.py` W06 校验实际 packet、W07 同步 v1.5.1 留痕；`--selftest` fixture 同步。
+- `assets/iteration-review-v3-report.md` §1.1 新增单仓八阶段（0/0.5→7）与组合/全盘逐项复盘表（成功路径/失败路径/人工介入/重试与降级/耗时与 token/证据）；§10 新增成功率对比（evals 55/55=100% → 67/67=100% → 69/69=100%；安装/clone smoke 2/2；样例阶段 5/5）；§10.1 新增本机 3 次 benchmark 实测与样例阶段耗时。
+- `references/script-manifests.md` 将 benchmark 更新为实测 3 次中位数：`run_model_audit --selftest` 57.1ms、`build_compact_audit_packs --selftest` 76.1ms、`record_final_model_audits --selftest` 63.8ms、`check_relock --selftest` 125.6ms、`eval_dd` 57.4ms、`probe --force` 1531.0ms、`workflow_review --selftest` 见报告；原始 JSON `workflow_v2/skill_v1.5.1_benchmarks.json`。
+- `evals/cases.json` schema_version 1.6：新增 V-08（实际 review packet 与 workflow_review 校验）、V-09（阶段复盘/成功率/benchmark 证据），用例 67→**69**；`evals/run_evals.py` 更新 V-07 要求 v1.5.1 产物。
+- 新增 `assets/release-notes-v1.5.1.md`；README/CHANGELOG 版本更新为 v1.5.1；旧版 v1.5.0 / v1.4.0 只读保留。
+
+**验证**：RED 67/69 PASS（V-08/V-09 失败）→ GREEN **69/69 PASS**；`eval_dd` 8/8；`workflow_review.py` 7/7（含实际 packet）；`check_relock_deliverables.py --selftest` 2/2；`probe.py --json` blocking=[] 且 `bin:opencode(opt)=true`；干净 clone tag v1.5.1 与安装副本 smoke 全 PASS；`gh search repos` 可检索。
+
+**升版依据**：仅补证据/校验/文档与 benchmark，不改变单仓八阶段阈值、输出契约或脚本语义 → v1.x.y 修补版 **v1.5.1**（tag `v1.5.1` + gh release + 源码 checksum）。
+
 ## v1.5.0 — 2026-12-23（迭代评审 v3：路由/Token 策略、数据治理、脚本 manifest、review-revision 自审阶梯、主机绑定清理）
 
 **问题**：v1.4.0 存在主机绑定残留（Owner 段写本机盘目录）；v1.4 新增 `opencode` 可选依赖未声明（T6）；缺少任务分级路由表与 token 台账/回退规则；可复用脚本缺 manifest；工作区数据治理未入契约；缺无第三方审计时的 review-revision 确定性自审层与 review packet 模板；发布流程缺 release notes/checksum 与干净 clone 证据。

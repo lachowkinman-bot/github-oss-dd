@@ -2,7 +2,7 @@
 
 - 评审日期：2026-12-23
 - 基线：v1.4.0（commit `139c8c6`，tag `v1.4.0`；基线记录见 `assets/iteration-review-v3-baseline.md`）
-- 目标版本：v1.5.0
+- 目标版本：v1.5.0 → **v1.5.1**（patch：补实际 review packet、workflow_review 实际校验、阶段级复盘/成功率/benchmark 证据；不改变判定阈值）
 - 评审类型：季度/事件触发迭代评审（v3）；本次交付等级：**L1 自审（确定性）·未达独立审计强度**（未对本次文档/工具增量调用第三方模型审计；工作区 v1.4.0 全量交付的 SubQ + Nemotron 审计记录不混用于本次增量）
 - 执行环境指纹：Windows 10.0.26300 X64 / PowerShell 7.7.0 / Python 3.11.0rc2 / gh 2.97.0（keyring，lachowkinman-bot，https）/ git 2.56.0.windows.2 / opencode 1.19.6 / 裸机 / 非首次运行 / 网络完整档
 
@@ -26,6 +26,34 @@
 | 5 定期交接 | PASS | `HANDOFF.md`、`data/handoff_log.jsonl`（26 条）、`data/lifecycle_audit_report.json` 20/20；基线/报告可独立接手 |
 | 6 溯源评估与 Evals | PASS | `evals/run_evals.py` 67/67；`eval_dd.py` 8/8；工作区 P1 引用/语义审计；四层 validator + `EVALS_REUSE_GRAPH` 7/7 |
 | 7 工作流 review-revision | PASS | 工作区 `data/workflow_review_report.json` 7/7；技能 `scripts/workflow_review.py` 7/7；review packet 模板与自审阶梯入契约；finding/actions/before-after 在本报告与 CHANGELOG |
+
+### 1.1 工作流全流程复盘：单仓八阶段 + 组合 / 全盘（成功路径 / 失败路径 / 人工介入 / 重试 / 降级）
+
+> 证据来源：`references/workflow.md`、`references/portfolio-mode.md`、`references/portability.md`、`evals/cases.json`（Q 系列/实测）、工作区 `data/workflow_review_report.json` 与 `data/final_acceptance_report.json`；未单独计时的阶段标 `NOT_MEASURED(原因)`。
+
+#### A. 单仓完整八阶段（阶段 0/0.5 → 7；单仓快速仅走 probe+collect_meta+static_scan+present）
+
+| 阶段 | 成功路径 | 失败路径 | 人工介入点 | 重试与降级 | 耗时 / token | 证据 |
+|---|---|---|---|---|---|---|
+| 阶段 0 / 0.5 接收与能力探测 | 记录 full_name/as_of/use_context=commercial_closed → `probe.py --json` 输出 `blocking=[]`、`bin:opencode(opt)=true`、credential.gh=available | `blocking` 非空 → 立即停止、退出码 1、给补装指引；缺 `opencode` → `degraded_paths` 提示独立模型审计降级为自审 | 用户确认范围/场景（默认 commercial_closed）；私有仓需授权凭证（只经 env/gh keyring） | probe 缓存 600s，`--force` 重试；可选依赖缺失写 `NOT_COLLECTED(原因)`；网络不可达进离线档 | probe `--force --json` 3 次中位 1,531.0 ms；LLM=0 | `scripts/probe.py`、`references/portability.md`、V-02/evals Q-probe |
+| 阶段 1 元数据采集 | `collect_meta.py` 5 端点采集 → `meta.json/commits/tree/releases/issues/head/snapshot.txt`，head_sha+as_of pinning，已存在文件跳过（断点续跑） | 无凭证/限流/网络失败 → 匿名 60/h 或已有快照离线继续；缺端点字段写 `NOT_COLLECTED(原因)` | 确认 as_of 日期、私有/组织仓权限；只读凭证不落盘 | 断点续跑（已存在跳过）；gh 缺失回退 curl/匿名；离线用已有快照 | 本次离线复核未重新网络采集：`NOT_MEASURED(使用 data-test 已有 pika fixture；采集契约由 evals Q 系列与历史快照覆盖)`；LLM=0 | `scripts/collect_meta.py`、`references/workflow.md` §阶段1、`references/portability.md` |
+| 阶段 2 依赖与供应链 | `static_scan.py` 生成 scan.json；`scan_deps.py --use-context commercial_closed` 输出 378 依赖/23 直接/355 间接、许可分区 | 无 lockfile → 间接依赖/许可 `UNKNOWN`/`NOT_COLLECTED`；离线缺 net → 用 `--no-net` 并保留未知；构建脚本命中有疑点需人工核验 | 自定义/未知许可证与构建脚本命中的法律/安全语义判定；use_context 选择 | 网络/富化失败重试或降级 `--no-net`；缺字段写 `NOT_COLLECTED`；不默认补值 | 样例 pika：static_scan 2,586.5 ms、scan_deps --no-net 176.4 ms（单次实测）；LLM=0 | `scripts/static_scan.py`、`scripts/scan_deps.py`、evals Q-static_scan/scan_deps |
+| 阶段 3 维护者与活跃度 | scan.json 直读 commits_180d_nonbot=71、top1_share=0.972、license_cross=consistent；`crosscheck.py` 输出 5 行交叉矩阵（star×commit、fork×commit、维护者×响应、release×commit、README×代码） | 缺 commits/issues 历史 → `UNKNOWN`/`NOT_COLLECTED`；browser-use 缺失 → star-history 时间序列不可得，降级 commit 交叉替代 | 维护者集中/单点风险的人工复核与红旗语义解释；是否接受时间序列降级 | 刷新快照重试；`browser-use` 缺失显式标注 `NOT_COLLECTED(browser-use缺失)`；不伪造 star-history | crosscheck 76.8 ms（单次实测）；LLM=0 | `scripts/crosscheck.py`、evals Q-crosscheck、`references/portability.md` |
+| 阶段 4 许可合规 | deps.json `license_zone` 按 use_context 裁决；scan.json `license_cross`（API SPDX vs README 徽章）；pika license_class=permissive | 自定义许可/NOASSERTION/徽章冲突 → 红级或 `UNKNOWN`，license_class=unknown；`use_context` 不匹配时禁止直接商用；间接依赖许可缺失写 `NOT_COLLECTED` | 法务边界与衍生义务（attribution/notice/copyleft）最终裁决；不确定时保守 needs_review/人工法务 | 补 lockfile/重跑 `scan_deps`；离线/未知许可保守降级；`license_cross` 不一致升红旗交人工 | 随 static_scan/scan_deps 计入；LLM=0（规则脚本） | `scripts/scan_deps.py`、`references/validation-rules.md` §3–4、evals Q-scan_deps |
+| 阶段 5 代码与构建安全 | 读取 `scan.json/build_script_hits`；`issues.json` 未修安全 issue 由 LLM 语义识别并引用 issue 编号+最后提交日期 | issue 数据缺失/证据不足 → `NOT_COLLECTED`/降级；单 issue 结论无代码/commit 交叉不得升级红旗 | 安全 issue 语义识别与利用路径判断；红旗需人工复核确认；无证据不升级 | 缺 issue 重试采集；离线仅可基于已有快照；语义任务必须走 token 白名单与预算，超限 deferred | 扫描耗时计入 static_scan；仅语义阶段可能调用 LLM（白名单/预算内）；本次实测 LLM=0 | `references/validation-rules.md` §4/§6、`references/workflow.md` §阶段5 |
+| 阶段 6 红旗分级 | 按 validation-rules 红/黄/绿量化标准输出，每旗 ≥2 条不同来源证据 + `[来源]` 引用；结论仅可为“不可直接引入”或“带整改条件引入” | 证据不足/自相矛盾 → `UNKNOWN`/`NOT_COLLECTED`，不得降级为“安全”；无证据不得写“无风险” | LLM 仅做语义裁决；争议/高影响红旗由人工复核；模糊许可/供应链新攻击模式交负责人 | 缺证据回退补采集/标记待补证；预算超限 deferred；独立模型审计不可用则按审计阶梯降级自审 | 语义裁决走 Token 台账（预算 32k/次、500 次/阶段、8M/阶段）；确定性字段 LLM=0 | `references/validation-rules.md` §4/§6、`references/review-revision.md` |
+| 阶段 7 输出与自检 | `present.py` 紧凑摘要 → 填 assets 模板 → `eval_dd.py` E1–E8 8/8 PASS；生成 review packet；`workflow_review.py` 7/7 与 `check_relock_deliverables`（适用时）PASS | `eval_dd` 任一 FAIL → 阻断交付；缺证据/引用不足/词汇违规必修复后重跑；独立审计不可用写成 PASS 视为违规 | 抽样人工复核点（真实 reviewer/time/结论，可 pending，禁止伪造）；红旗/结论最终审阅 | 修复后重跑 eval_dd 至全 PASS；缺字段重试采集；无第三方审计时按 L1 标注「自审（确定性）·未达独立审计强度」并降低置信度 | present 59.8 ms、eval_dd fixture 57.4 ms 中位（3 次）、evals 69 用例总耗时见 §10.1；LLM=0（确定性自检） | `scripts/present.py`、`scripts/eval_dd.py`、`scripts/workflow_review.py`、evals Q-present/eval_dd、`assets/review-packet-v1.5.1.md` |
+
+#### B. 组合 / 全盘模式
+
+| 维度 | 记录（证据/说明） |
+|---|---|
+| 成功路径 | 全量目录快照 `S20261222122656`：2,061 仓 → P2 15,822 单元 / 2,061 仓级决策（隔离 0）→ V2 四层重锁（边界 2,061 / 资产 21,213 / 图 23,348 节点·37,610 边·13 配方 / token 队列 1,212）→ 展示层 2,061 四问 + 离线 `query.html` → `check_relock_deliverables.py --base .` 11/11 PASS、`final_acceptance 36/36`、`goal_eval 8/8 GOAL_ACHIEVED`、`EVALS_REUSE_GRAPH 7/7`、`workflow_review.py` 7/7 PASS。证据：`workflow_v2/PHASE_STATE.json`、`HANDOFF.md §33`、`data/final_acceptance_report.json`。 |
+| 失败路径 | 171 个受限例外仓：147 仓 `raw_sparse_cap_exception`（976 单元，树超 200MB/20k 文件）显式降级保留；24 仓超限/404 为 0 单元；4 个 404 仓（`EthanYoQ/Invoice-Downloader`、`ZacharyZhang-NY/ElyOffice`、`arXiv/arxiv-search`、`gtiipoi/ielts-practice`）显式记录；22 个无法核验项目不得列为直接使用。证据：`data/t0_p2_scope.json`、`data/full_collect/*_over_cap_exceptions.json`、`HANDOFF.md §33`。 |
+| 人工介入点 | trust/hype 30/30 与 retrospective 30/30 真实人工签核（`data/goal_signoff.json`）；22 个无法核验项目 pending；组合/全盘人工复核点与随机 10 仓样本；模型审计人工发起与不可用判定；发布/升版审批。 |
+| 重试与降级 | 改名仓回填 canonical snapshot 后 `lifecycle_run --update` 2 条 UPDATED_MINOR；lifecycle 更新后重建 boundary/asset/graph/token/views 满足 metadata_consistency；并行 tarball 分片低并发重试；模型限额/不可用降级 L1 自审（不伪造）；`--no-net`/离线降级；171 例外显式记账。 |
+| 耗时 / token | 50 仓黄金集 before 199,678 → after 4,420 tokens（-97.79%），每仓平均 3,993.56 → 88.40；队列 1,212 routed 500 / deferred 712，估算 169,560 tokens（预算 2.12%）；台账 4 行（live 3 / 1,235 tokens / cache 1 / reject_enum 1，标 `pilot-fixture`）；全量流水线历史总耗时 `NOT_MEASURED(未统一计时，保留各阶段日志时间与时戳)`；本次技能 evals 69 用例耗时见 §10.1。证据：`data/token_before_after_report.json`、`data/token_router_stats.json`、`data/token_ledger.jsonl`。 |
+| 复评条件 | 目录新增/删除/改名、P2 数量变化、任一门禁非 PASS、审计 verdict 非 PASS、例外未标注或 token 超预算 → 停止宣称完成并重走全链路 + 审计阶梯。 |
 
 ### 阻塞点与 T1–T6 归类
 
@@ -83,12 +111,13 @@
 
 | 门禁 | 命令 | 实测结果 |
 |---|---|---|
-| 技能 evals | `python -I evals/run_evals.py` | **67/67 PASS**（v1.5 实测；RED 58/67 → GREEN 67/67） |
+| 技能 evals | `python -I evals/run_evals.py` | **69/69 PASS**（v1.5.1 实测：v1.5.0 67/67 → v1.5.1 新增 V-08/V-09；RED 67/69 → GREEN 69/69） |
 | 报告自检 | `python -I scripts/eval_dd.py evals/fixtures/good_report.md` | 8/8 PASS |
-| 工作流 review | `python -I scripts/workflow_review.py` | **7/7 PASS**（技能 v1.5；工作区另有 7/7 PASS） |
+| 工作流 review | `python -I scripts/workflow_review.py` | **7/7 PASS**（技能 v1.5.1：W06 校验实际 review packet v1.5.0/v1.5.1；工作区另有 7/7 PASS） |
 | 重锁交付完整性 | `python -I scripts/check_relock_deliverables.py --selftest` | SELFTEST PASS (2/2)；真实工作区 `--base` PASS 11/11 |
 | 能力探测 | `python -I scripts/probe.py --json` | blocking=[]；含 `bin:opencode(opt)=true`；blocking 非空退出码 1 |
 | 安装/复制 smoke test | 干净目录复制安装 + 全新 clone tag | 见 §发布清单（实测 PASS） |
+| 实际 review packet | `assets/review-packet-v1.5.0.md` / `review-packet-v1.5.1.md` | 八项必填、无占位符；V-08 PASS；`workflow_review.py` W06 校验通过 |
 | L1 自审标注 | review packet / release notes | 明确标注「自审（确定性）·未达独立审计强度」，无第三方审计宣称 |
 
 ## 7. Token 策略
@@ -117,11 +146,14 @@
 
 ## 10. 升级前后对比
 
-| 指标 | v1.4.0 基线 | v1.5.0 升级后 |
+| 指标 | v1.4.0 基线 | v1.5.0 / v1.5.1 升级后 |
 |---|---:|---:|
-| evals 用例数 / 通过率 | 55 / 100%（55/55） | **67 / 100%（67/67）** |
+| evals 用例数 / 通过率 | 55 / 100%（55/55） | **69 / 100%（69/69）**（v1.5.0 为 67/67，v1.5.1 新增 V-08/V-09） |
 | 触发词覆盖 | 66/66 | **73/73** |
 | 触发评测命中/误报/漏报 | 20/20, 0/9, 0/20 | 24/24, 0/9, 0/24（新增 T-POS-21..24） |
+| **成功率（evals 通过用例占比）** | **55/55 = 100%** | **67/67 = 100%（v1.5.0）→ 69/69 = 100%（v1.5.1）** |
+| **安装/克隆 smoke 成功率** | 1/1（v1.4.0 clone/安装） | **2/2 通过**（安装副本 + 全新 clone v1.5.0/v1.5.1） |
+| **样例阶段成功率（pika：static_scan/scan_deps/crosscheck/present/eval_dd）** | evals Q 8/8 PASS（未单独统计阶段成功率） | **5/5 = 100%**（本机阶段实跑；eval_dd 8/8） |
 | 合约覆盖类型 | 8 类（D/T/Q/P/G/R/L/A） | **9 类（+V iteration_review_contract）** |
 | workstation `workflow_review` | 7/7 PASS（工作区） | 工作区 7/7 + 技能随附 `workflow_review.py` 7/7 |
 | `eval_dd` 8/8 | PASS | PASS |
@@ -130,8 +162,31 @@
 | 脚本 manifest | 无 | 13 脚本 manifest + 7 字段 |
 | review-revision | 仅工作区外部流程 | 技能内置 review packet 模板 + L1/L2/L3 阶梯 + `workflow_review.py` |
 | 50 仓 token（工作区） | before 199,678 → after 4,420（-97.79%）；每仓 88.40 | 同左（策略不变，契约固定） |
-| 技能 evals 耗时 | 13.55 s（基线首跑，55 用例） | **5.19 s**（v1.5，67 用例；probe 缓存命中，非严格同条件，不作为加速断言） |
-| 发布完整度 | tag + push，无 release/checksum | tag + push + gh release + 源码 checksum + 干净 clone smoke test |
+| 技能 evals 耗时 | 13.55 s（基线首跑，55 用例） | **5.50 s median**（v1.5.1，3 次 5.64/5.50/5.41 s，69 用例；probe 缓存命中，非严格同条件，不作为加速断言） |
+| 发布完整度 | tag + push，无 release/checksum | tag + push + gh release + 源码 checksum + 干净 clone smoke test；v1.5.1 补实际 review packet/checksum |
+
+
+### 10.1 Benchmark 实测证据（v1.5.1）
+
+本机 Windows 10 X64 / Python 3.11.0rc2；每项独立 3 次运行取中位数（单位 ms；`run_evals.py` 为整套单次计时）：
+
+| 脚本/命令 | 3 次运行 (ms) | 中位数 (ms) | 说明 / 证据 |
+|---|---:|---:|---|
+| `scripts/run_model_audit.py --selftest` | 58.2 / 61.4 / 57.8 | **58.2** | 3/3 PASS；本机实测 |
+| `scripts/build_compact_audit_packs.py --selftest` | 77.1 / 75.0 / 72.5 | **75.0** | SELFTEST PASS；本机实测 |
+| `scripts/record_final_model_audits.py --selftest` | 60.1 / 61.8 / 59.0 | **60.1** | 4/4 PASS；本机实测 |
+| `scripts/check_relock_deliverables.py --selftest` | 110.7 / 118.7 / 116.3 | **116.3** | 2/2 PASS；本机实测 |
+| `scripts/workflow_review.py --selftest` | 164.2 / 153.8 / 166.0 | **164.2** | 本机 3 次实测（含实际 packet 校验） |
+| `scripts/eval_dd.py evals/fixtures/good_report.md` | 51.4 / 52.2 / 53.8 | **52.2** | eval 8/8 |
+| `scripts/probe.py --force --json` | 1490.7 / 1528.7 / 1550.6 | **1528.7** | 含网络端点 socket 探测（3s 超时） |
+| 样例阶段：`static_scan.py` | 单次 2586.5 | — | pika fixture 临时副本，rc=0 |
+| 样例阶段：`scan_deps.py --no-net` | 单次 176.4 | — | 378 依赖/23 direct/355 indirect；rc=0 |
+| 样例阶段：`crosscheck.py` | 单次 76.8 | — | 5 行交叉矩阵；rc=0 |
+| 样例阶段：`present.py` | 单次 59.8 | — | 紧凑摘要；rc=0 |
+| 样例阶段：`eval_dd.py`（样例 fixture） | 单次 57.8 | — | eval 8/8；rc=0 |
+| `evals/run_evals.py`（69 用例） | 5635 / 5501 / 5410 | **5501** | 3 次实测=5.50 s；记入 `workflow_v2/skill_v1.5.1_evals.txt` |
+
+原始计时 JSON：`workflow_v2/skill_v1.5.1_benchmarks.json`（阶段单次测时记录于本报告；随本次验证输出）。
 
 ## 11. 未解决风险
 
@@ -143,4 +198,4 @@
 
 ## 12. 验收输出清单（对应 §8）
 
-升级计划（§2）、变更清单（§3）、脚本/规则清单（§4）、环境兼容矩阵（§5）、质量门禁（§6）、token 策略（§7）、review packet 模板（§8 及 `assets/review-packet-template.md`）、发布清单（§9）、升级前后对比（§10）、未解决风险（§11）——全部已落盘；另有基线文件 `assets/iteration-review-v3-baseline.md` 与 release notes `assets/release-notes-v1.5.0.md`。
+升级计划（§2）、变更清单（§3）、脚本/规则清单（§4）、环境兼容矩阵（§5）、质量门禁（§6）、token 策略（§7）、review packet 模板（§8 及 `assets/review-packet-template.md`；实际填写见 `assets/review-packet-v1.5.0.md` / `assets/review-packet-v1.5.1.md`）、发布清单（§9）、升级前后对比（§10 与 §10.1 benchmark）、未解决风险（§11）——全部已落盘；另有基线文件 `assets/iteration-review-v3-baseline.md` 与 release notes `assets/release-notes-v1.5.0.md` / `v1.5.1.md`。

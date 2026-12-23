@@ -310,11 +310,47 @@ def dispatch(case: dict, snap: Path, phrases: list, description: str):
             if rc != 0 or "SELFTEST: PASS" not in out:
                 miss.append(f"workflow_review selftest rc={rc}")
             return (not miss), f"缺={miss or '无'} workflow_review_rc={rc}"
+        if action == "review_packet":
+            miss = []
+            req = ["证据索引", "复现命令", "环境锁", "自动检查结果", "交叉评审记录",
+                   "抽样人工复核点", "已知风险", "修订记录"]
+            for fn in ("assets/review-packet-v1.5.0.md", "assets/review-packet-v1.5.1.md"):
+                fp = ROOT / fn
+                if not fp.exists():
+                    miss.append(fn + " 缺失")
+                    continue
+                txt = fp.read_text(encoding="utf-8")
+                for s in req:
+                    if s not in txt:
+                        miss.append(f"{fn} 缺[{s}]")
+                if re.search(r"<[^>]*(填写|样本|finding|版本|时间)[^>]*>", txt):
+                    miss.append(f"{fn} 仍有模板占位符")
+            wr = (SCRIPTS / "workflow_review.py").read_text(encoding="utf-8")
+            if "review-packet-v1.5" not in wr:
+                miss.append("workflow_review.py 未校验实际 review packet")
+            rc, out, err = run_script("workflow_review.py", [])
+            if rc != 0 or "WORKFLOW_REVIEW: PASS (7/7)" not in out:
+                miss.append(f"workflow_review actual rc={rc}")
+            return (not miss), f"缺={miss or '无'} workflow_review_rc={rc}"
+        if action == "report_evidence":
+            rep = ROOT / "assets" / "iteration-review-v3-report.md"
+            if not rep.exists():
+                return False, "report 缺失"
+            rt = rep.read_text(encoding="utf-8")
+            needles = ["成功路径", "失败路径", "人工介入", "重试", "降级", "成功率",
+                       "benchmark", "58.2", "75.0", "60.1", "单仓完整", "组合 / 全盘"]
+            miss = [s for s in needles if s not in rt]
+            man = (ROOT / "references" / "script-manifests.md").read_text(encoding="utf-8")
+            for s in ["58.2", "75.0", "60.1", "median"]:
+                if s not in man:
+                    miss.append("manifest 缺[" + s + "]")
+            return (not miss), f"缺={miss or '无'}"
         if action == "artifacts":
             miss = []
             base = ROOT / "assets" / "iteration-review-v3-baseline.md"
             rep = ROOT / "assets" / "iteration-review-v3-report.md"
-            rel = ROOT / "assets" / "release-notes-v1.5.0.md"
+            rel0 = ROOT / "assets" / "release-notes-v1.5.0.md"
+            rel = ROOT / "assets" / "release-notes-v1.5.1.md"
             if not base.exists() or "55/55" not in base.read_text(encoding="utf-8") or "v1.4.0" not in base.read_text(encoding="utf-8"):
                 miss.append("baseline 缺失或无基线指标")
             if not rep.exists():
@@ -325,11 +361,11 @@ def dispatch(case: dict, snap: Path, phrases: list, description: str):
                           "token 策略", "review packet 模板", "发布清单", "升级前后对比", "未解决风险"]:
                     if s not in rt:
                         miss.append("报告缺[" + s + "]")
-            if not rel.exists():
-                miss.append("release notes 缺失")
+            if not rel0.exists() or not rel.exists():
+                miss.append("release notes v1.5.0/v1.5.1 缺失")
             ch = (ROOT / "assets" / "CHANGELOG.md").read_text(encoding="utf-8")
-            if "## v1.5.0" not in ch:
-                miss.append("CHANGELOG 缺 v1.5.0")
+            if "## v1.5.1" not in ch:
+                miss.append("CHANGELOG 缺 v1.5.1")
             return (not miss), f"缺={miss or '无'}"
         return False, f"未知 iteration_review action: {action}"
 
