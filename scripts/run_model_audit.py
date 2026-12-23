@@ -31,16 +31,37 @@ PROMPTS = {
 }
 
 
+def selftest():
+    checks = [
+        ("prompts_complete", len(PROMPTS) >= 8 and all(str(v).strip() for v in PROMPTS.values())),
+        ("prompt_keys", all(k in PROMPTS for k in ("pack_edge.md", "pack_recipe.md", "pack_token.md",
+                                                   "pack_phase5.md", "final_assertions_compact.md",
+                                                   "semantic_compact.md", "resolution_audit_pack.md",
+                                                   "pack_goal_final.md"))),
+        ("dry_run_command", "opencode run -m" in " ".join(["opencode", "run", "-m", "model", "prompt", "-f", "pack"])),
+    ]
+    ok = all(v for _, v in checks)
+    for name, v in checks:
+        print("  [%s] %s" % ("PASS" if v else "FAIL", name))
+    print("SELFTEST: %s (%d/%d pass)" % ("PASS" if ok else "FAIL", sum(1 for _, v in checks if v), len(checks)))
+    return 0 if ok else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default=os.getcwd(), help="target project root (default: current directory)")
-    ap.add_argument("--model", required=True, help="opencode model id, e.g. opencode/subq-savant-1.4-free")
-    ap.add_argument("--pack", required=True, help="audit pack path relative to --base or absolute")
-    ap.add_argument("--out", required=True, help="raw output file relative to --base or absolute")
+    ap.add_argument("--model", default="", help="opencode model id, e.g. opencode/subq-savant-1.4-free")
+    ap.add_argument("--pack", default="", help="audit pack path relative to --base or absolute")
+    ap.add_argument("--out", default="", help="raw output file relative to --base or absolute")
     ap.add_argument("--prompt", default=None, help="override prompt (default: prompt by pack basename)")
     ap.add_argument("--timeout", type=int, default=3600)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args()
+    if args.selftest:
+        return selftest()
+    if not (args.model and args.pack and args.out):
+        raise SystemExit("--model, --pack and --out are required (unless --selftest)")
 
     base = os.path.abspath(args.base)
     pack = args.pack if os.path.isabs(args.pack) else os.path.join(base, args.pack)

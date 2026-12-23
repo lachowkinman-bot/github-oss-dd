@@ -12,7 +12,7 @@
 | Python ≥3.10 / 必需 bin | `shutil.which` + `sys.version` | `blocking` 非空 → 停止 |
 | anyBins: gh / curl | `shutil.which` | 无采集通道 → `blocking` 非空 |
 | GitHub 凭证 | 环境变量只查存在性 + `gh auth status` 只判成败 | 匿名 60/h；回退 gh keyring |
-| git / browser-use / 7z（可选） | `shutil.which` | 对应能力标注 `NOT_COLLECTED(缺失)` |
+| git / browser-use / 7z / opencode（可选） | `shutil.which` | 对应能力标注 `NOT_COLLECTED(缺失)`；opencode 缺失时独立模型审计降级为确定性自审（自审·未达独立审计强度），不得伪造独立模型 PASS |
 | api.github.com / codeload.github.com / star-history.com | socket 连接探测（3s 超时） | 离线模式 / 时间序列降级为 commit 交叉 |
 
 ## 2. 降级矩阵（三档）
@@ -30,6 +30,7 @@
 | 缺失项 | 可完成 | 不可完成 | 输出标注 |
 |---|---|---|---|
 | browser-use | API 采集、tarball、静态扫描、commit 交叉验证 | star-history 时间序列渲染、需 JS 的 GitHub UI 页面（issue 全文树/PR 讨论） | `NOT_COLLECTED(browser-use缺失)`，改用 commit/issue API 交叉 |
+| opencode（可选） | 全部确定性单仓八阶段、批量采集、V2 确定性校验、自审（确定性） | 独立第三方模型审计（`run_model_audit.py`） | `NOT_COLLECTED(opencode缺失)`；显式标注「自审（确定性）·未达独立审计强度」，降置信度，不伪造第三方 PASS |
 | GITHUB_TOKEN（且 gh 未登录） | 公开仓 API 匿名查询（60/h，单仓可行） | 批量尽调、私有仓、高限额 | `API 限额受限（匿名 60/h），批量数据未获取` |
 | gh CLI（curl 在） | curl 匿名采集公开数据 | 认证高限额采集、keyring 凭证 | `未启用认证采集，结论置信度降低` |
 | api.github.com 不可达 | 已有快照目录上的 static_scan/crosscheck/eval 重跑 | 一切新采集 | `离线模式：仅基于已有快照（as_of 封顶）` |

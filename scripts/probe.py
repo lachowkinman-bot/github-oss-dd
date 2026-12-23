@@ -139,6 +139,9 @@ def probe(force=False):
     if "bin:browser-use(opt)" in avail and not avail["bin:browser-use(opt)"]:
         degraded.append("browser-use 缺失 → star-history 渲染与 GitHub UI 页面核查不可，"
                         "标注 NOT_COLLECTED（commit 交叉替代）")
+    if "bin:opencode(opt)" in avail and not avail["bin:opencode(opt)"]:
+        degraded.append("opencode 缺失 → 独立模型审计不可用；降级为确定性自审（自审·未达独立审计强度），"
+                        "不得伪造独立模型 PASS")
     if not avail.get("net:api.github.com"):
         degraded.append("api.github.com 不可达 → 档3 离线：仅基于已有快照目录继续")
     blocking = miss_req.copy()

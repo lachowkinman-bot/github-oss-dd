@@ -1,6 +1,25 @@
 # CHANGELOG — github-oss-dd
 > 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
 
+## v1.5.0 — 2026-12-23（迭代评审 v3：路由/Token 策略、数据治理、脚本 manifest、review-revision 自审阶梯、主机绑定清理）
+
+**问题**：v1.4.0 存在主机绑定残留（Owner 段写本机盘目录）；v1.4 新增 `opencode` 可选依赖未声明（T6）；缺少任务分级路由表与 token 台账/回退规则；可复用脚本缺 manifest；工作区数据治理未入契约；缺无第三方审计时的 review-revision 确定性自审层与 review packet 模板；发布流程缺 release notes/checksum 与干净 clone 证据。
+
+**修改**：
+- 主机绑定清理：`references/iteration-rules.md` §5 Owner 改为「尽调工作流负责人（当前：尽调项目 Owner，即尽调产出目录维护者）」；全库扫描清理盘符/绝对路径/本机目录名；技能源码与 baseline 保持中性表述。
+- T6 环境声明：`SKILL.md` metadata `optional.bins` 增 `opencode` 并同步 compatibility；`scripts/probe.py` 增 opencode 缺失降级提示；`references/portability.md` 增 opencode 行；evals 新增 V-02。
+- 新增 `references/task-routing-token-policy.md`（路由表/档位升降/token 预算与台账/before-after/回退）与 `references/data-governance.md`（缓存/索引/增量 actions=0/快照/schema_version 迁移/清理/血缘/回滚/--base/只读）。
+- 新增 `references/script-manifests.md`（全部脚本输入输出 schema/适用任务/版本/测试/benchmark/失败回退/路由）；`scripts/run_model_audit.py` 增 `--selftest`，v1.4+ 审计脚本均具 `--base` + `--selftest`。
+- 新增 `scripts/workflow_review.py`（W01–W07 七项闭环确定性检查 + `--selftest`）、`references/review-revision.md`、`assets/review-packet-template.md`；明确「自审（确定性）·未达独立审计强度」标注与 L1/L2/L3 审计阶梯。
+- `SKILL.md` description 增加任务分级路由/token 治理策略/review packet/数据治理/脚本 manifest/环境兼容矩阵/workflow_review/自审触发词（73 项）；`README.md` 同步 v1.5 策略、环境矩阵、review-revision 与复现命令；`evals/README.md` 同步说明。
+- `evals/cases.json` schema_version 1.5：55 → **67** 用例、66 → **73** 触发词（新增 T-POS-21..24、L-04、V-01..V-07）；`evals/run_evals.py` 支持 `iteration_review_contract`（主机清理/环境 probe/路由/manifest/数据治理/review 阶梯/验收产物）。
+- 新增 `assets/iteration-review-v3-baseline.md`（升级前基线：v1.4.0 / 55/55 / 13.55s / 66 触发词 / 50 仓 token 等）、`assets/iteration-review-v3-report.md`（九项验收输出 + 七项闭环 + T1–T6 归类 + 升级前后对比）、`assets/release-notes-v1.5.0.md`。
+- 发布：`gh release create v1.5.0` + 发布说明 + 源码包 checksum；GitHub description/topics 同步新增任务路由/review packet/数据治理/自审关键词；安装副本与干净 clone smoke test。
+
+**验证**：RED（仅新增用例/检查后）**58/67 PASS**（D-01/L-04/V-01..V-07 失败）→ GREEN（实现契约/脚本/文档后）**67/67 PASS**；`eval_dd` 8/8；`workflow_review.py` 7/7；`check_relock_deliverables.py --selftest` 2/2；`probe.py --json` blocking=[] 且含 `bin:opencode(opt)`；干净克隆/安装 smoke test 通过。
+
+**升版依据**：新增路由/数据治理/review-revision 契约面、`workflow_review.py` 与批量 eval 用例，按 iteration-rules 从 v1.4.0 升 **v1.5.0**（v1.x 验证版）；单仓八阶段阈值与既有脚本输出契约不变；旧版 `v1.4.0` 保留可回滚。
+
 ## v1.4.0 — 2026-12-23（全量 tarball 补采 / 四层重锁 / 独立模型审计可复用工具）
 
 **问题**：v1.3.1 已覆盖单仓八阶段、组合模式与四层只读契约，但缺少千仓级全量目录的完整 tarball 补采与超限/404 例外标注、四层重锁时序（lifecycle 时间戳耦合）、Token pilot fixture 非 live 标注、独立模型审计上下文隔离及跨项目可复用审计工具；其他用户下载安装后无法按统一契约复现同等质量交付。

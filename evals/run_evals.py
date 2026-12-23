@@ -197,6 +197,142 @@ def dispatch(case: dict, snap: Path, phrases: list, description: str):
                 shutil.rmtree(tmp, ignore_errors=True)
         return False, f"未知 relock action: {action}"
 
+    # ---- 迭代评审 v3 契约（主机清理 / 环境声明 / 路由 / manifest / 数据治理 / review-revision / 验收产物）----
+    if ctype == "iteration_review_contract":
+        action = case.get("action")
+        if action == "host_binding":
+            rules = (ROOT / "references" / "iteration-rules.md").read_text(encoding="utf-8")
+            want = "- **Owner**：尽调工作流负责人（当前：尽调项目 Owner，即尽调产出目录维护者）；"
+            issues = []
+            if want not in rules:
+                issues.append("iteration-rules Owner 未改为中性表述")
+            pats = [re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]"), re.compile(r"[A-Za-z]\s*盘"),
+                    re.compile("Baidu" + "Netdisk|Kin" + "man|AI\\+" + "时代|Users[\\\\/]")]
+            hits = []
+            exts = (".md", ".py", ".json", ".txt")
+            for dp, dn, fn in os.walk(ROOT):
+                dn[:] = [d for d in dn if d not in (".git", "data-test", "__pycache__")]
+                for f in fn:
+                    if not f.endswith(exts):
+                        continue
+                    fp = Path(dp) / f
+                    try:
+                        txt = fp.read_text(encoding="utf-8", errors="ignore")
+                    except Exception:
+                        continue
+                    for i, line in enumerate(txt.splitlines(), 1):
+                        for p in pats:
+                            if p.search(line):
+                                hits.append(f"{fp.relative_to(ROOT).as_posix()}:{i}")
+                                break
+            if hits:
+                issues.append("主机绑定残留=" + ",".join(hits[:8]))
+            return (not issues), f"问题={issues or '无'}"
+        if action == "probe_metadata":
+            sk = SKILL_MD.read_text(encoding="utf-8")
+            port = (ROOT / "references" / "portability.md").read_text(encoding="utf-8")
+            probe_src = (SCRIPTS / "probe.py").read_text(encoding="utf-8")
+            rc, out, err = run_script("probe.py", ["--force", "--json"])
+            try:
+                pj = json.loads(out)
+            except Exception:
+                pj = {}
+            miss = []
+            if not re.search(r"optional:[\s\S]{0,400}?bins:\s*\[[^\]]*opencode", sk):
+                miss.append("SKILL metadata optional.bins 缺 opencode")
+            if "bin:opencode(opt)" not in (pj.get("available") or {}):
+                miss.append("probe JSON 缺 bin:opencode(opt)")
+            if "opencode" not in port:
+                miss.append("portability.md 缺 opencode")
+            if "opencode" not in probe_src:
+                miss.append("probe.py 缺 opencode 探测/降级说明")
+            return (rc == 0 and not miss), f"缺={miss or '无'} probe_rc={rc}"
+        if action == "routing_policy":
+            fp = ROOT / "references" / "task-routing-token-policy.md"
+            if not fp.exists():
+                return False, "references/task-routing-token-policy.md 缺失"
+            txt = fp.read_text(encoding="utf-8")
+            needles = ["单仓快速", "probe+collect_meta+static_scan+present", "单仓完整", "八阶段", "--no-net",
+                       "NOT_COLLECTED", "千仓全量", "v1.4", "审计降级阶梯", "check_relock_deliverables",
+                       "每仓平均 token", "缓存命中", "deferred"]
+            miss = [s for s in needles if s not in txt]
+            sk = SKILL_MD.read_text(encoding="utf-8")
+            rd = (ROOT / "README.md").read_text(encoding="utf-8")
+            if "任务分级路由" not in sk or "task-routing-token-policy.md" not in sk:
+                miss.append("SKILL 缺路由表入口")
+            if "任务分级路由" not in rd or "token 治理" not in rd:
+                miss.append("README 缺路由/token 说明")
+            return (not miss), f"缺={miss or '无'}"
+        if action == "manifests":
+            fp = ROOT / "references" / "script-manifests.md"
+            if not fp.exists():
+                return False, "references/script-manifests.md 缺失"
+            txt = fp.read_text(encoding="utf-8")
+            scripts = sorted(p.name for p in SCRIPTS.glob("*.py"))
+            miss_scripts = [n for n in scripts if n not in txt]
+            fields = ["输入", "输出", "适用任务", "版本", "测试用例", "benchmark", "失败回退", "任务路由"]
+            miss_fields = [f for f in fields if f not in txt]
+            return (not miss_scripts and not miss_fields), f"缺脚本={miss_scripts or '无'} 缺字段={miss_fields or '无'}"
+        if action == "data_governance":
+            fp = ROOT / "references" / "data-governance.md"
+            if not fp.exists():
+                return False, "references/data-governance.md 缺失"
+            txt = fp.read_text(encoding="utf-8")
+            needles = ["缓存", "索引", "增量", "快照", "迁移", "清理", "血缘", "回滚", "schema_version", "--base", "actions=0", "只读"]
+            miss = [s for s in needles if s not in txt]
+            sk = SKILL_MD.read_text(encoding="utf-8")
+            if "data-governance.md" not in sk:
+                miss.append("SKILL 缺 data-governance.md 导航")
+            return (not miss), f"缺={miss or '无'}"
+        if action == "review_ladder":
+            miss = []
+            tpl = ROOT / "assets" / "review-packet-template.md"
+            if not tpl.exists():
+                miss.append("assets/review-packet-template.md 缺失")
+            else:
+                tt = tpl.read_text(encoding="utf-8")
+                for s in ["证据索引", "复现命令", "环境锁", "自动检查结果", "交叉评审记录", "抽样人工复核点", "已知风险", "修订记录"]:
+                    if s not in tt:
+                        miss.append("模板缺[" + s + "]")
+            rp = ROOT / "references" / "review-revision.md"
+            if not rp.exists():
+                miss.append("references/review-revision.md 缺失")
+            else:
+                rt = rp.read_text(encoding="utf-8")
+                for s in ["自审（确定性）·未达独立审计强度", "独立模型审计", "workflow_review.py",
+                          "check_relock_deliverables.py", "eval_dd.py", "evals/run_evals.py"]:
+                    if s not in rt:
+                        miss.append("参考缺[" + s + "]")
+            rd = (ROOT / "README.md").read_text(encoding="utf-8")
+            if "自审（确定性）·未达独立审计强度" not in rd:
+                miss.append("README 缺自审降级口径")
+            rc, out, err = run_script("workflow_review.py", ["--selftest"])
+            if rc != 0 or "SELFTEST: PASS" not in out:
+                miss.append(f"workflow_review selftest rc={rc}")
+            return (not miss), f"缺={miss or '无'} workflow_review_rc={rc}"
+        if action == "artifacts":
+            miss = []
+            base = ROOT / "assets" / "iteration-review-v3-baseline.md"
+            rep = ROOT / "assets" / "iteration-review-v3-report.md"
+            rel = ROOT / "assets" / "release-notes-v1.5.0.md"
+            if not base.exists() or "55/55" not in base.read_text(encoding="utf-8") or "v1.4.0" not in base.read_text(encoding="utf-8"):
+                miss.append("baseline 缺失或无基线指标")
+            if not rep.exists():
+                miss.append("report 缺失")
+            else:
+                rt = rep.read_text(encoding="utf-8")
+                for s in ["升级计划", "变更清单", "脚本/规则清单", "环境兼容矩阵", "质量门禁",
+                          "token 策略", "review packet 模板", "发布清单", "升级前后对比", "未解决风险"]:
+                    if s not in rt:
+                        miss.append("报告缺[" + s + "]")
+            if not rel.exists():
+                miss.append("release notes 缺失")
+            ch = (ROOT / "assets" / "CHANGELOG.md").read_text(encoding="utf-8")
+            if "## v1.5.0" not in ch:
+                miss.append("CHANGELOG 缺 v1.5.0")
+            return (not miss), f"缺={miss or '无'}"
+        return False, f"未知 iteration_review action: {action}"
+
     # ---- 持续运营治理契约 ----
     if ctype == "governance_contract":
         ref_name = case.get("reference", "workflow-governance.md")

@@ -1,6 +1,6 @@
 # evals — github-oss-dd 实测评估套件
 
-> 本目录是技能的回归集与变更留痕，取代旧 `assets/CHANGELOG.md` 与 `assets/backtest-log.md`。
+> 本目录是技能的回归集与变更留痕；`evals/` 与 `assets/CHANGELOG.md` 共同留痕，`assets/backtest-log.md` 仅存档历史。
 > 迭代规则见 `references/iteration-rules.md`。任何规则/脚本变更都必须跑本套件至全 PASS。
 
 ## 运行
@@ -26,6 +26,7 @@ python -I evals/run_evals.py --keep-tmp # 保留临时副本便于排错
 | `R-` | reuse_graph_contract | 复用/组合本体契约（v1.3）：四层 `reuse_boundary`/`asset_index`/`composition_graph`/`token_governance`、fail-closed、许可传播、Token 治理禁止全量重跑 LLM、单页四问与月度四层指标 |
 | `L-` | license_contract | 许可证/署名/GitHub 检索契约（v1.3.1）：Apache-2.0 `LICENSE` + `NOTICE`、非作者分发或商用注明出处与作者署名、README 与 SKILL description 检索关键词同步 |
 | `A-` | relock_audit_contract | 全量目录重锁与独立模型审计契约（v1.4）：全量 tarball 补采与 cap exception、四层重锁时序、独立模型审计隔离与工具跨项目可运行（dry-run / 紧凑包 / 解析 selftest / 交付校验 selftest） |
+| `V-` | iteration_review_contract | 迭代评审 v3 契约（v1.5）：主机绑定清理、T6 opencode 环境声明、任务分级路由与 token 策略、脚本 manifest、数据治理、review packet/自审阶梯、验收产物 |
 
 输出质量用例逐项验证：机械字段与阈值、交叉矩阵机械行、离线许可分区 fail-closed、
 快照 pinning、紧凑摘要、报告 E1–E8 自检（合格报告全 PASS / 劣质报告被拒）。
@@ -37,5 +38,5 @@ python -I evals/run_evals.py --keep-tmp # 保留临时副本便于排错
 
 ## Owner
 
-当前 Owner：尽调项目 Owner（F 盘尽调产出目录维护者）。接手者在此登记姓名与接手日期。
+当前 Owner：尽调工作流负责人（当前：尽调项目 Owner，即尽调产出目录维护者）；接手团队在此登记自己的名字与接手日期（中性表述，不含本机路径）。
 破坏性变更在本文件顶部标注。

@@ -24,7 +24,7 @@
 - `gh repo view lachowkinman-bot/github-oss-dd`
 - `gh api repos/lachowkinman-bot/github-oss-dd`
 - `gh search repos github-oss-dd supply-chain due diligence`
-- 关键词：`github-oss-dd`、`supply-chain due diligence`、`dependency risk`、`license compliance`、`复用边界`、`资产索引`、`组合图谱`、`组合本体`、`Token 治理`、`全量 tarball 补采`、`四层重锁`、`独立模型审计`、`独立审计上下文隔离`、`可复用脚本沉淀`、`full-tarball recollect`、`full-tarball relock`、`four-layer relock`、`independent model audit`、`cap exception`、`raw_sparse_cap_exception`、`Apache-2.0`、`lachowkinman-bot`。
+- 关键词：`github-oss-dd`、`supply-chain due diligence`、`dependency risk`、`license compliance`、`复用边界`、`资产索引`、`组合图谱`、`组合本体`、`Token 治理`、`全量 tarball 补采`、`四层重锁`、`独立模型审计`、`独立审计上下文隔离`、`可复用脚本沉淀`、`full-tarball recollect`、`full-tarball relock`、`four-layer relock`、`independent model audit`、`cap exception`、`raw_sparse_cap_exception`、`任务分级路由`、`token 治理策略`、`review packet`、`数据治理`、`脚本 manifest`、`环境兼容矩阵`、`workflow_review`、`自审（确定性）`、`Apache-2.0`、`lachowkinman-bot`。
 
 ## 安装（ZCode）
 
@@ -98,6 +98,31 @@ python -I ~/.agents/skills/github-oss-dd/scripts/check_relock_deliverables.py --
 
 完整契约、审计包/阈值、GOAL 最终版规划与残余限制处理见 [`references/full-catalog-relock-audit.md`](references/full-catalog-relock-audit.md)。
 
+## 任务分级路由、数据治理与无第三方审计的 review-revision（v1.5）
+
+### 任务分级路由与 token 治理
+- 策略流水线：轻量探测 → 任务分级 → 脚本路由 → 缓存/摘要/输出裁剪 → 预算阈值 → 失败回退。
+- 路由表：单仓快速=`probe+collect_meta+static_scan+present`；单仓完整=八阶段全套（含 `scan_deps`/`crosscheck`/`eval_dd`）；批量=断点续跑+`--no-net`（缺失写 `NOT_COLLECTED`）；千仓全量=v1.4 流水线（全量 tarball、四层重锁、审计降级阶梯、`check_relock_deliverables`）。档位与实际工作量不匹配须记录 finding 与升降档理由。
+- Token 治理：确定性字段 LLM=0；单次 ≤32,000 / 单阶段 ≤500 次 & 8,000,000 tokens / 工作流 ≤2,000 次 & 24,000,000 tokens；超限显式 `deferred` 或回退，不静默继续；台账记录每仓平均 token、耗时、LLM 调用次数、缓存命中、成功率与 before/after 降幅。完整策略见 [`references/task-routing-token-policy.md`](references/task-routing-token-policy.md)。
+
+### 环境兼容矩阵与脚本 manifest
+- 环境指纹（本机实测）：Windows 10 X64 / PowerShell 7.7 / Python 3.11 / gh 2.97 keyring 登录 / opencode 1.19.6 / 裸机 / 网络完整档；`probe.py --json` 的 `blocking=[]`，可选依赖 `browser-use` 缺失时显式降级，`opencode` 为可选 bin（缺失时独立模型审计降级为自审）。
+- 所有可复用脚本的输入输出 schema、适用任务、版本号、测试用例、benchmark、失败回退、任务路由见 [`references/script-manifests.md`](references/script-manifests.md)；准入要求 stdlib-only、跨项目 `--base`、带 `--selftest`、输出契约字段不变。
+- 工作区数据治理（缓存/索引/增量/快照/迁移/清理/血缘/回滚/`schema_version`/`--base` 契约）见 [`references/data-governance.md`](references/data-governance.md)；原始证据只读、派生数据可重建、增量无变化 `actions=0`、旧产物只读兼容。
+
+### 无第三方审计的 review-revision（确定性自审 + 审计降级阶梯）
+- 每次交付生成 **review packet**（模板 [`assets/review-packet-template.md`](assets/review-packet-template.md)）：证据索引、复现命令、环境锁、自动检查结果、交叉评审记录、抽样人工复核点、已知风险、修订记录（缺一不可）。
+- 必须通过的确定性自审（人人可运行，全部 PASS 才可宣称交付）：
+  ```bash
+  python -I scripts/eval_dd.py <report.md>
+  python -I evals/run_evals.py
+  python -I scripts/workflow_review.py
+  python -I scripts/check_relock_deliverables.py --selftest
+  python -I scripts/probe.py --json
+  ```
+- 审计阶梯：L1 仅做确定性自审时，必须显式标注 **「自审（确定性）·未达独立审计强度」** 并降低置信度，不得写“第三方已审计”；L3 独立模型审计（≥2 个实际可用模型，隔离上下文，不传主任务上下文）是加分强度而非唯一通道；模型不可用/限额/拒绝调用如实记录，不伪造 PASS。完整阶梯见 [`references/review-revision.md`](references/review-revision.md)。
+- 本机 v1.5 实测：`evals/run_evals.py` **67/67 PASS**；`eval_dd` 8/8；`workflow_review.py` 7/7；`check_relock_deliverables.py --selftest` PASS；干净 clone/安装副本 smoke test 见 `assets/iteration-review-v3-report.md`。
+
 规则与分级标准见 [`SKILL.md`](SKILL.md) 与 [`references/validation-rules.md`](references/validation-rules.md)；迭代机制见 [`references/iteration-rules.md`](references/iteration-rules.md)；持续运营、交接与工作流 review-revision 见 [`references/workflow-governance.md`](references/workflow-governance.md)；复用/组合本体契约与 Token 治理（v1.3，四层 `reuse_boundary` / `asset_index` / `composition_graph` / `token_governance`、单页四问、月度四层指标）见 [`references/reuse-graph-contract.md`](references/reuse-graph-contract.md)；可移植性与凭证边界见 [`references/portability.md`](references/portability.md)。
 
 ## 组合 / 全盘模式
@@ -128,11 +153,19 @@ references/portfolio-mode.md   组合/全盘模式 + 四层 Evals
 references/workflow-governance.md 持续运营：七项闭环 + 周/月/季节奏 + 交接/复盘模板
 references/reuse-graph-contract.md 复用/组合本体契约（v1.3）：四层 + fail-closed + 许可传播 + Token 治理 + 单页四问
 references/full-catalog-relock-audit.md 全量目录重锁与独立模型审计契约（v1.4）：全量 tarball 补采 / 四层重锁 / 独立模型审计隔离 / GF 规划校验
+references/task-routing-token-policy.md 任务分级路由与 token 治理策略（v1.5）：轻量探测/路由/预算/回退
+references/script-manifests.md 可复用脚本 manifest：输入输出/适用任务/版本/测试/benchmark/回退/路由
+references/data-governance.md 工作区数据治理：缓存/索引/增量/快照/迁移/清理/血缘/回滚
+references/review-revision.md 无第三方审计 review-revision：review packet/确定性自审/审计阶梯
+assets/review-packet-template.md review packet 模板（八项必填）
+assets/iteration-review-v3-baseline.md v1.4.0 升级前基线记录
+assets/iteration-review-v3-report.md v3 迭代评审报告（验收输出）
 LICENSE                        Apache License 2.0 全文
 NOTICE                         版权/作者/出处与署名要求（非作者分发或商用须注明出处与作者署名）
 scripts/                       probe / collect_meta / static_scan / scan_deps
                                / crosscheck / present / eval_dd（stdlib-only）
                                + run_model_audit / build_compact_audit_packs / record_final_model_audits / check_relock_deliverables（v1.4 跨项目可复用）
+                               + workflow_review（v1.5 七项闭环确定性 review）
 assets/                        模板 + CHANGELOG
 examples/                      失败案例 / 成功案例 / 测试走查 / 降级演练
 tests/                         可移植性与脚本化回归记录
@@ -151,6 +184,7 @@ data-test/                     pika 真实缓存夹具
 
 ## 版本
 
+- v1.5.0（2026-12-23）——任务分级路由/token 策略、数据治理、脚本 manifest、无第三方审计 review-revision 自审阶梯与 workflow_review（67/67 PASS）。
 - v1.4.0（2026-12-23）——全量 tarball 补采 / 四层重锁 / 独立模型审计可复用脚本与契约（55/55 PASS）。
 - v1.3.1（2026-12-18）——Apache-2.0 许可证、署名强调与 GitHub 检索元数据同步（47/47 PASS）。
 
