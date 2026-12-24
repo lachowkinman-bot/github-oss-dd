@@ -24,6 +24,7 @@
 | 工作流 review | `python -I scripts/workflow_review.py` | `WORKFLOW_REVIEW: PASS (7/7)` |
 | 重锁交付完整性 | `python -I scripts/check_relock_deliverables.py --selftest`（项目交付再加 `--base <project>`） | `SELFTEST: PASS`；真实项目 `RELOCK_DELIVERABLES: PASS` |
 | 能力探测 | `python -I scripts/probe.py --json` | 无未处理 `blocking`；缺失可选依赖写明降级 |
+| 本地确定性审计（无第三方模型） | `python -I scripts/local_audit.py --selftest`、`--benchmark`、`--base <project-dir> --out-dir <out-dir>` | `SELFTEST: PASS`、`LOCAL_AUDIT_BENCHMARK: PASS`、项目审计无 FAIL（WARN 可解释）；报告与 review packet 生成；`local-audit-no-third-party.md` |
 
 > 上述四项确定性自审（eval_dd / evals.run_evals / workflow_review / check_relock_deliverables）全部 PASS 才可宣称交付；`probe.py --json` 是每次执行前的前置探测。自动化/定时任务只能收集证据与触发检查，不能替代人工真实签核。
 
@@ -32,7 +33,7 @@
 | 等级 | 条件 | 可使用的表述 | 置信度/限制 |
 |---|---|---|---|
 | **L0 脚本冒烟** | 仅 probe/单脚本执行成功 | 仅内部探查，不得宣称交付 | 最低；未过交付门 |
-| **L1 确定性自审** | 四项确定性自审全 PASS + review packet 完整 | 必须显式标注 **「自审（确定性）·未达独立审计强度」** | 中低置信度；不得写“第三方已审计/独立模型审计 PASS”；可作为无模型/离线交付通道 |
+| **L1 确定性自审** | 四项确定性自审全 PASS + review packet 完整；无第三方模型时可追加本地确定性审计 `local_audit.py --selftest/--benchmark`（离线/脱敏/路径约束/合成基准） | 必须显式标注 **「自审（确定性）·未达独立审计强度」**（本地通道可写「本地确定性审计（L1）· 未达独立审计强度」） | 中低置信度；不得写“第三方已审计/独立模型审计 PASS”；可作为无模型/离线交付通道 |
 | **L2 交叉复核** | L1 + 双人交叉 review 或 golden samples 回归 + 抽样人工复核点（签名真实） | 可写“交叉复核 + 自审（确定性）”；若仅为 AI/模型交叉，仍不得冒充第三方独立审计 | 中置信度；记录双方身份与证据 |
 | **L3 独立模型审计** | L1 + ≥2 个实际可用独立模型分别读取审计包（不传主任务上下文）且达到阈值，原始输出留存、结果 JSON `overall_verdict=PASS` | 可写“独立模型审计（≥2 模型）PASS”，同时保留自审结果 | 高置信度；模型不可用/限额/拒绝工具必须如实记录 unavailable，**不得伪造 PASS** |
 

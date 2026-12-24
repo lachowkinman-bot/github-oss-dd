@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Local deterministic audit pre-commit hook (offline; no third-party model).
+# Install: copy this file to <repo>/.git/hooks/pre-commit and chmod +x,
+# or set GITHUB_OSS_DD_HOME to the installed github-oss-dd skill directory.
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+if [[ -n "${GITHUB_OSS_DD_HOME:-}" ]]; then
+  SKILL_HOME="$GITHUB_OSS_DD_HOME"
+elif [[ -f "$REPO_ROOT/scripts/local_audit.py" ]]; then
+  SKILL_HOME="$REPO_ROOT"
+elif [[ -f "$HOME/.agents/skills/github-oss-dd/scripts/local_audit.py" ]]; then
+  SKILL_HOME="$HOME/.agents/skills/github-oss-dd"
+else
+  echo "local_audit hook: skill directory not found; set GITHUB_OSS_DD_HOME" >&2
+  exit 1
+fi
+
+OUT_DIR="${LOCAL_AUDIT_OUT_DIR:-$REPO_ROOT/local_audit_out}"
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
+  PYTHON_BIN="python"
+fi
+ARGS=(--base "$REPO_ROOT" --out-dir "$OUT_DIR")
+if [[ "${LOCAL_AUDIT_STRICT:-0}" == "1" ]]; then
+  ARGS+=(--strict)
+fi
+"$PYTHON_BIN" -I "$SKILL_HOME/scripts/local_audit.py" "${ARGS[@]}"

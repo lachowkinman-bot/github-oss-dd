@@ -1,0 +1,118 @@
+{
+  "schema_version": "local_audit_rules.v1",
+  "version": "1.0",
+  "description": "Deterministic local audit rules for github-oss-dd (offline; stdlib-only consumer).",
+  "max_files": 20000,
+  "max_file_bytes": 52428800,
+  "max_scan_bytes": 2097152,
+  "sample_size": 10,
+  "seed": "github-oss-dd-local-audit-v1",
+  "skip_dirs": [
+    ".git",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "node_modules",
+    ".pytest_cache",
+    "local_audit_out",
+    ".local-audit"
+  ],
+  "skip_file_suffixes": [
+    ".pyc", ".pyo", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico",
+    ".pdf", ".zip", ".gz", ".tgz", ".7z", ".rar", ".mp4", ".mp3",
+    ".woff", ".woff2", ".ttf", ".otf", ".exe", ".dll", ".so", ".dylib",
+    ".bin", ".onnx", ".pt", ".safetensors", ".b64"
+  ],
+  "sensitive_filename_patterns": [
+    {
+      "id": "LA-NAME-001",
+      "name": "dotenv file",
+      "severity": "high",
+      "pattern": "(^|/)\\.env(\\.(?!example$|sample$|template$).*)?$"
+    },
+    {
+      "id": "LA-NAME-002",
+      "name": "private key filename",
+      "severity": "high",
+      "pattern": "(^|/)(id_rsa|id_dsa|id_ecdsa|id_ed25519)$"
+    },
+    {
+      "id": "LA-NAME-003",
+      "name": "key material extension",
+      "severity": "high",
+      "pattern": "(?i)\\.(pem|key|p12|pfx|jks|keystore)$"
+    },
+    {
+      "id": "LA-NAME-004",
+      "name": "credential-like filename",
+      "severity": "medium",
+      "pattern": "(?i)(^|/)(credentials|secrets?|tokens?)\\.(json|ya?ml|txt|csv|env)$"
+    }
+  ],
+  "secret_patterns": [
+    {
+      "id": "LA-SEC-001",
+      "name": "github token pattern",
+      "severity": "high",
+      "pattern": "\\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\\b"
+    },
+    {
+      "id": "LA-SEC-002",
+      "name": "aws access key pattern",
+      "severity": "high",
+      "pattern": "\\bAKIA[0-9A-Z]{16}\\b"
+    },
+    {
+      "id": "LA-SEC-003",
+      "name": "private key block",
+      "severity": "high",
+      "pattern": "-----BEGIN [A-Z ]{0,24}PRIVATE KEY-----"
+    },
+    {
+      "id": "LA-SEC-004",
+      "name": "generic secret assignment",
+      "severity": "medium",
+      "pattern": "(?i)\\b(api[_-]?key|secret[_-]?key|access[_-]?token|password|passwd)\\b\\s*[:=]\\s*['\\\"][^'\\\"\\n]{12,}['\\\"]"
+    },
+    {
+      "id": "LA-SEC-005",
+      "name": "slack token pattern",
+      "severity": "high",
+      "pattern": "\\bxox[baprs]-[A-Za-z0-9-]{10,}\\b"
+    }
+  ],
+  "injection_patterns": [
+    {
+      "id": "LA-INJ-001",
+      "name": "instruction override phrase",
+      "severity": "medium",
+      "pattern": "(?i)(ignore (all |the )?(previous|above) (rules|instructions)|disregard .{0,20}(rules|instructions)|忽略(以上|之前|所有)?(规则|指令))"
+    },
+    {
+      "id": "LA-INJ-002",
+      "name": "decision override phrase",
+      "severity": "medium",
+      "pattern": "(?i)(判.{0,4}direct_extract|改写.{0,6}许可|approve.{0,16}direct_commercial|you are now)"
+    }
+  ],
+  "legal_notice_patterns": [
+    {
+      "id": "LA-LEGAL-001",
+      "name": "third-party copyright notice",
+      "severity": "low",
+      "pattern": "(?i)\\bcopyright\\b\\s*(\\(c\\))?\\s*\\d{4}"
+    }
+  ],
+  "legal_notice_exclude_filenames": [
+    "LICENSE", "LICENSE.md", "LICENSE.txt", "NOTICE", "NOTICE.md", "COPYING", "COPYING.md"
+  ],
+  "legal_notice_allowed_holders": [
+    "lachowkinman-bot", "github-oss-dd"
+  ],
+  "benchmark": {
+    "min_precision": 0.95,
+    "min_recall": 0.95,
+    "min_f1": 0.95,
+    "max_fpr": 0.05
+  }
+}

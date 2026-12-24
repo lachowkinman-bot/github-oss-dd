@@ -1,6 +1,6 @@
 ---
 name: github-oss-dd
-description: "github-oss-dd — GitHub 开源项目/仓库/第三方库的供应链尽调（OSS supply-chain due diligence / dependency risk assessment）：逐仓产出带证据引用的风险清单——依赖与构建脚本投毒、间接依赖与许可分区、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染义务、红/黄/绿红旗分级与待补证清单。中文触发：尽调、供应链、依赖安全评估、能不能用于生产、依赖有没有风险、这个项目还活着吗、许可证合规、star 异常甄别、维护者画像、fork/镜像仓调查、能不能商用、选型对比、全盘复盘、所有项目、哪些项目能用、营销噱头、真实性评级、新增项目、重复项目、重大更新、生命周期、新增内容、去重、定期复盘、工作流复盘、定期交接、技能迭代、review-revision、复用边界、资产索引、组合图、组合图谱、组合本体、本体图谱、Token 治理、互补推荐、全量 tarball 补采、四层重锁、独立模型审计、审计上下文隔离、GOAL 最终版规划、可复用脚本沉淀、cap exception、full-tarball recollect / full-tarball relock / four-layer relock / independent model audit、任务分级路由、token 治理策略、review packet、数据治理、脚本 manifest、环境兼容矩阵、workflow_review、自审；用户问「这个 repo 能不能用于生产」「这个依赖有没有风险」「这个项目还活着吗」时即使没说「尽调」也要触发。English triggers: due diligence on a GitHub repo / open-source dependency, OSS supply-chain risk, is this dependency safe for production / commercial use, license compliance and copyleft contagion, maintainer bus factor and activity check, fake star / star anomaly detection, fork/mirror investigation, portfolio review, which projects are production-ready, marketing hype, duplicate repo, major update, periodic retrospective, handoff, workflow review, skill iteration, reuse boundary, asset index, composition graph, reuse graph, token governance. 不触发：泛泛的编程问答、与尽调无关的代码编写或重构、非 GitHub 生态的版本升级咨询。 协议/检索：Apache-2.0（LICENSE + NOTICE）；GitHub API/CLI 可检索关键词含 github-oss-dd、supply-chain due diligence、license compliance、复用边界、资产索引、组合图谱、Token 治理。非作者本人用于分发或商用必须明显注明出处与作者署名（lachowkinman-bot · https://github.com/lachowkinman-bot/github-oss-dd）。"
+description: "github-oss-dd — GitHub 开源项目/仓库/第三方库的供应链尽调（OSS supply-chain due diligence / dependency risk assessment）：逐仓产出带证据引用的风险清单——依赖与构建脚本投毒、间接依赖与许可分区、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染义务、红/黄/绿红旗分级与待补证清单。中文触发：尽调、供应链、依赖安全评估、能不能用于生产、依赖有没有风险、这个项目还活着吗、许可证合规、star 异常甄别、维护者画像、fork/镜像仓调查、能不能商用、选型对比、全盘复盘、所有项目、哪些项目能用、营销噱头、真实性评级、新增项目、重复项目、重大更新、生命周期、新增内容、去重、定期复盘、工作流复盘、定期交接、技能迭代、review-revision、复用边界、资产索引、组合图、组合图谱、组合本体、本体图谱、Token 治理、互补推荐、全量 tarball 补采、四层重锁、独立模型审计、审计上下文隔离、GOAL 最终版规划、可复用脚本沉淀、cap exception、full-tarball recollect / full-tarball relock / four-layer relock / independent model audit、任务分级路由、token 治理策略、review packet、数据治理、脚本 manifest、环境兼容矩阵、workflow_review、自审、本地审计、无第三方模型、没有第三方模型、本地确定性审计、local audit、offline audit、no third-party model；用户问「这个 repo 能不能用于生产」「这个依赖有没有风险」「这个项目还活着吗」时即使没说「尽调」也要触发。English triggers: due diligence on a GitHub repo / open-source dependency, OSS supply-chain risk, is this dependency safe for production / commercial use, license compliance and copyleft contagion, maintainer bus factor and activity check, fake star / star anomaly detection, fork/mirror investigation, portfolio review, which projects are production-ready, marketing hype, duplicate repo, major update, periodic retrospective, handoff, workflow review, skill iteration, reuse boundary, asset index, composition graph, reuse graph, token governance. 不触发：泛泛的编程问答、与尽调无关的代码编写或重构、非 GitHub 生态的版本升级咨询。 协议/检索：Apache-2.0（LICENSE + NOTICE）；GitHub API/CLI 可检索关键词含 github-oss-dd、supply-chain due diligence、license compliance、复用边界、资产索引、组合图谱、Token 治理。非作者本人用于分发或商用必须明显注明出处与作者署名（lachowkinman-bot · https://github.com/lachowkinman-bot/github-oss-dd）。"
 license: Apache-2.0
 compatibility: Python>=3.10（脚本 stdlib-only，无 pip 依赖）；必需 bin: python3；任一 bin:
   gh 或 curl；可选 bin: git/browser-use/7z/opencode；可选 env: GH_TOKEN/GITHUB_TOKEN/HTTPS_PROXY
@@ -63,12 +63,15 @@ Based on github-oss-dd by lachowkinman-bot — https://github.com/lachowkinman-b
 - `references/script-manifests.md` — 可复用脚本 manifest（输入输出 schema / 适用任务 / 版本 / 测试用例 / benchmark / 失败回退 / 任务路由）。
 - `references/data-governance.md` — 工作区数据治理（缓存 / 索引 / 增量 / 快照 / 迁移 / 清理 / 血缘 / 回滚 / schema_version / `--base` 契约）。
 - `references/review-revision.md` — 无第三方审计的 review-revision：review packet 模板、确定性自审与「自审（确定性）·未达独立审计强度」审计降级阶梯。
+- `references/local-audit-no-third-party.md` — 本地确定性审计（v1.6）：无第三方模型/离线场景，`local_audit.py` + 规则 + hooks + 合成基准（precision/recall/F1/FPR）+ 确定性摘要 + 脱敏/路径约束；L1/L2 标注。
+- `references/dd-issue-ledger.md` — 尽调问题与解决方法经验沉淀（INC-01..INC-13）：根因 → 处理 → 落点脚本 → 回归用例。
 - `references/full-catalog-relock-audit.md` — 全量目录重锁与独立模型审计契约（v1.4）：全量 tarball 补采、200MB / 20,000 文件上限与 `raw_sparse_cap_exception`、四层重锁时序、`pilot-fixture` 标注、独立模型审计隔离（不传主任务上下文）、GF-01..GF-08 最终版 GOAL 规划与脚本沉淀校验。
 - `references/reuse-graph-contract.md` — 复用 / 组合本体契约（v1.3）：四层 `reuse_boundary` / `asset_index` / `composition_graph` / `token_governance`、fail-closed 与证据引用、许可传播、Token 治理、单页四问与月度四层指标。
 - `scripts/` — 确定性脚本（probe / collect_meta / static_scan / scan_deps / crosscheck /
-  present / eval_dd）；以及 v1.4 可跨项目复用的审计工具 `run_model_audit.py`、`build_compact_audit_packs.py`、`record_final_model_audits.py`、`check_relock_deliverables.py`、`workflow_review.py`。
+  present / eval_dd / local_audit）；以及 v1.4 可跨项目复用的审计工具 `run_model_audit.py`、`build_compact_audit_packs.py`、`record_final_model_audits.py`、`check_relock_deliverables.py`、`workflow_review.py`。
+- `rules/local_audit_rules.json` — 本地审计规则（密钥/注入/敏感文件名/版权提示/阈值）；`hooks/pre-commit` + `hooks/README.md` — 离线本地提交钩子示例。
 - `assets/` — 输出表格模板（阶段 7 填写）。
-- `evals/` — 触发、输出质量、组合模式与治理契约用例 + `run_evals.py` 执行器。
+- `evals/` — 触发、输出质量、组合模式与治理契约用例 + `run_evals.py` 执行器（含 `X-01`..`X-06` 本地审计契约）。
 
 ## 工作流（八阶段；"运行" = 执行脚本并读其 JSON 输出，不重建脚本逻辑）
 
@@ -161,6 +164,15 @@ Based on github-oss-dd by lachowkinman-bot — https://github.com/lachowkinman-b
 - **无第三方审计的 review-revision**：每次交付生成 **review packet**（证据索引/复现命令/环境锁/自动检查结果/交叉评审记录/抽样人工复核点/已知风险/修订记录，模板 `assets/review-packet-template.md`）。确定性自审四项必须全 PASS：`scripts/eval_dd.py`、`evals/run_evals.py`、`scripts/workflow_review.py`、`scripts/check_relock_deliverables.py --selftest`；独立模型审计（≥2 可用模型，隔离上下文）是加分强度而非唯一通道。无第三方审计时只能标「自审（确定性）·未达独立审计强度」并降低置信度，不得写“第三方已审计”。
 - **脚本准入**：可复用脚本须 stdlib-only、跨项目（`--base`）、带 `--selftest`（审计/校验工具）、输出契约字段不变，并登记 `references/script-manifests.md` 与 `SKILL.md` scripts 清单。
 
+## 本地确定性审计（无第三方模型，v1.6）
+
+当目标机**没有第三方模型**、离线、限额或隐私受限，或用户要求本地审计 / offline audit / no third-party model 时，按 `references/local-audit-no-third-party.md` 执行；经验问题与修复见 `references/dd-issue-ledger.md`：
+
+- **运行**：`python -I scripts/local_audit.py --base <project-dir> --out-dir <out-dir> --json`；自测 `--selftest`；基准校准 `--benchmark`；防漂移 `--expect-digest <sha>`；严格模式 `--strict`；提交前可用 `hooks/pre-commit`（离线、只读目标、不上传）。
+- **本地数据安全**：默认离线（`network_used=false`）、不执行目标代码、路径限制在 `--base`、越界符号链接打 `LA-PATH-001`、密钥只存 `match_sha256[:16]` 并 `redacted=true`，报告不落原始匹配值。
+- **质量/信度/效度**：每条 finding 带 `rule_id` + `path#line` 证据引用；规则文件 sha256；`deterministic_sha256` 重复一致；合成基准校验 `precision/recall/F1/accuracy/FPR` 阈值（默认 ≥0.95 / FPR≤0.05）；`LA-08` 按 seed 抽样并保持 `pending`，不得伪造签核；高危/非法规则/摘要不匹配即 fail-closed 退出非零。
+- **审计等级**：无第三方模型时只能标注 **「本地确定性审计（L1）· 未达独立审计强度」**（有真实双人交叉复核+抽样签核才可标 L2）；仍须通过既有 `eval_dd.py`、`evals/run_evals.py`、`scripts/workflow_review.py`、`check_relock_deliverables.py --selftest`；L3 独立模型审计是可选加分项，不可用/限额/拒绝调用如实记录，不伪造 PASS。
+- **版权/合规边界**：技能仓库与发布包仅保留原创脚本/文档与最小公开元数据测试夹具，不打包第三方源码/README 全文/图片素材；`LA-05` 第三方版权提示只做人工复核提醒（非法律意见）；`LICENSE`/`NOTICE` 署名保留；`.gitignore` 排除审计输出与缓存。
 
 ## 反例边界（速查；完整表见 `references/validation-rules.md` §6）
 

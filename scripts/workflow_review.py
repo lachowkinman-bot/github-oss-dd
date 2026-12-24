@@ -19,13 +19,17 @@ import tempfile
 REQUIRED_REFS = [
     "reuse-graph-contract.md", "full-catalog-relock-audit.md", "task-routing-token-policy.md",
     "script-manifests.md", "data-governance.md", "review-revision.md",
+    "local-audit-no-third-party.md", "dd-issue-ledger.md",
     "iteration-rules.md", "workflow-governance.md", "portability.md",
 ]
-REQUIRED_FILES = ["SKILL.md", "README.md", "LICENSE", "NOTICE", "assets/CHANGELOG.md",
-                  "assets/review-packet-template.md", "assets/review-packet-v1.5.0.md",
-                  "assets/review-packet-v1.5.1.md", "assets/iteration-review-v3-baseline.md",
+REQUIRED_FILES = ["SKILL.md", "README.md", "README.zh-CN.md", "LICENSE", "NOTICE",
+                  "assets/CHANGELOG.md", "assets/review-packet-template.md",
+                  "assets/review-packet-v1.5.0.md", "assets/review-packet-v1.5.1.md",
+                  "assets/review-packet-v1.6.0.md", "assets/iteration-review-v3-baseline.md",
                   "assets/iteration-review-v3-report.md", "assets/release-notes-v1.5.0.md",
-                  "assets/release-notes-v1.5.1.md"]
+                  "assets/release-notes-v1.5.1.md", "assets/iteration-review-v4-baseline.md",
+                  "assets/iteration-review-v4-report.md", "assets/release-notes-v1.6.0.md",
+                  "scripts/local_audit.py", "rules/local_audit_rules.json", "hooks/pre-commit"]
 
 
 def read(base, rel):
@@ -47,10 +51,10 @@ def run_checks(base):
     else:
         try:
             c = json.load(open(cp, encoding="utf-8"))
-            if int(len(c.get("cases", []))) < 69:
-                e1.append("cases < 69")
-            if int(len(c.get("trigger_phrases", []))) < 73:
-                e1.append("trigger_phrases < 73")
+            if int(len(c.get("cases", []))) < 77:
+                e1.append("cases < 77")
+            if int(len(c.get("trigger_phrases", []))) < 80:
+                e1.append("trigger_phrases < 80")
             if not c.get("schema_version"):
                 e1.append("schema_version 缺失")
         except Exception as e:
@@ -115,7 +119,8 @@ def run_checks(base):
     for s in ["证据索引", "复现命令", "环境锁", "自动检查结果", "交叉评审记录", "抽样人工复核点", "已知风险", "修订记录"]:
         if s not in tpl:
             e6.append("review-packet-template.md 缺[%s]" % s)
-    for fn in ("assets/review-packet-v1.5.0.md", "assets/review-packet-v1.5.1.md"):
+    for fn in ("assets/review-packet-v1.5.0.md", "assets/review-packet-v1.5.1.md",
+               "assets/review-packet-v1.6.0.md"):
         fp = os.path.join(base, fn)
         if not os.path.exists(fp):
             e6.append("缺少实际 review packet: " + fn)
@@ -136,10 +141,10 @@ def run_checks(base):
         if not os.path.exists(os.path.join(base, rel)):
             e7.append("缺失 " + rel)
     ch = read(base, "assets/CHANGELOG.md")
-    if "## v1.5.1" not in ch:
-        e7.append("CHANGELOG 缺 v1.5.1")
-    if "v1.5.1" not in rd:
-        e7.append("README 缺 v1.5.1")
+    if "## v1.5.1" not in ch or "## v1.6.0" not in ch:
+        e7.append("CHANGELOG 缺 v1.5.1/v1.6.0")
+    if "v1.5.1" not in rd or "v1.6.0" not in rd:
+        e7.append("README 缺 v1.5.1/v1.6.0")
     # host binding scan (exclude eval runner itself / package artifacts)
     pat = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]|[A-Za-z]\s*盘|" + "Baidu" + "Netdisk|Kin" + "man|AI\\+" + "时代")
     for dp, dn, fn in os.walk(base):
@@ -181,34 +186,44 @@ def selftest():
 
     try:
         w("SKILL.md", "---\nmetadata:\n  optional:\n    bins: [git, opencode]\n---\n")
-        w("README.md", "v1.5.1 自审（确定性）·未达独立审计强度\n")
+        w("README.md", "v1.5.1 v1.6.0 自审（确定性）·未达独立审计强度\n")
+        w("README.zh-CN.md", "v1.6.0\n")
         w("LICENSE", "Apache License 2.0\n")
         w("NOTICE", "github-oss-dd\n")
-        w("assets/CHANGELOG.md", "## v1.5.1 — test\n")
+        w("assets/CHANGELOG.md", "## v1.5.1 — test\n## v1.6.0 — test\n")
         w("assets/review-packet-template.md", "证据索引 复现命令 环境锁 自动检查结果 交叉评审记录 抽样人工复核点 已知风险 修订记录\n")
         packet = "证据索引 复现命令 环境锁 自动检查结果 交叉评审记录 抽样人工复核点 已知风险 修订记录\n"
         w("assets/review-packet-v1.5.0.md", packet)
         w("assets/review-packet-v1.5.1.md", packet)
+        w("assets/review-packet-v1.6.0.md", packet)
         w("assets/iteration-review-v3-baseline.md", "v1.4.0 55/55\n")
         w("assets/iteration-review-v3-report.md", "report\n")
+        w("assets/iteration-review-v4-baseline.md", "v1.5.1 69/69\n")
+        w("assets/iteration-review-v4-report.md", "v1.6.0 report\n")
         w("assets/release-notes-v1.5.0.md", "release\n")
         w("assets/release-notes-v1.5.1.md", "release\n")
+        w("assets/release-notes-v1.6.0.md", "release\n")
+        w("rules/local_audit_rules.json", "{}\n")
+        w("hooks/pre-commit", "# hook\n")
         refs = {
             "references/reuse-graph-contract.md": "x",
             "references/full-catalog-relock-audit.md": "x",
             "references/task-routing-token-policy.md": "单仓快速 单仓完整 批量 千仓全量 审计降级阶梯 deferred token",
-            "references/script-manifests.md": "输入 输出 适用任务 版本 测试用例 benchmark 失败回退 任务路由 probe.py workflow_review.py",
+            "references/script-manifests.md": "输入 输出 适用任务 版本 测试用例 benchmark 失败回退 任务路由 probe.py workflow_review.py local_audit.py",
             "references/data-governance.md": "缓存 索引 增量 快照 迁移 清理 血缘 回滚 schema_version --base actions=0 只读",
-            "references/review-revision.md": "自审（确定性）·未达独立审计强度 独立模型审计 workflow_review.py check_relock_deliverables.py eval_dd.py evals/run_evals.py",
+            "references/review-revision.md": "自审（确定性）·未达独立审计强度 独立模型审计 workflow_review.py check_relock_deliverables.py eval_dd.py evals/run_evals.py local_audit.py",
+            "references/local-audit-no-third-party.md": "x",
+            "references/dd-issue-ledger.md": "x",
             "references/iteration-rules.md": "x", "references/workflow-governance.md": "x",
             "references/portability.md": "opencode",
         }
         for rel, txt in refs.items():
             w(rel, txt)
-        w("evals/cases.json", json.dumps({"schema_version": "1.6", "cases": [1] * 69, "trigger_phrases": [1] * 73}))
+        w("evals/cases.json", json.dumps({"schema_version": "1.7", "cases": [1] * 77, "trigger_phrases": [1] * 80}))
         w("evals/run_evals.py", "# stub\n")
         w("scripts/probe.py", "# opencode\n")
         w("scripts/workflow_review.py", "# stub\n")
+        w("scripts/local_audit.py", "# stub\n")
         ok1 = all(c["ok"] for c in run_checks(tmp))
         results.append(("valid_fixture_passes", ok1))
         w("SKILL.md", "---\nmetadata:\n  optional:\n    bins: [git]\n---\n")

@@ -27,6 +27,7 @@ python -I evals/run_evals.py --keep-tmp # 保留临时副本便于排错
 | `L-` | license_contract | 许可证/署名/GitHub 检索契约（v1.3.1）：Apache-2.0 `LICENSE` + `NOTICE`、非作者分发或商用注明出处与作者署名、README 与 SKILL description 检索关键词同步 |
 | `A-` | relock_audit_contract | 全量目录重锁与独立模型审计契约（v1.4）：全量 tarball 补采与 cap exception、四层重锁时序、独立模型审计隔离与工具跨项目可运行（dry-run / 紧凑包 / 解析 selftest / 交付校验 selftest） |
 | `V-` | iteration_review_contract | 迭代评审 v3 契约（v1.5）：主机绑定清理、T6 opencode 环境声明、任务分级路由与 token 策略、脚本 manifest、数据治理、review packet/自审阶梯、验收产物 |
+| `X-` | local_audit_contract | 本地确定性审计契约（v1.6）：无第三方模型/离线/脱敏/路径约束/合成基准 precision-recall-F1-FPR/hooks/规则/双语 README/经验沉淀/发布证据 |
 
 输出质量用例逐项验证：机械字段与阈值、交叉矩阵机械行、离线许可分区 fail-closed、
 快照 pinning、紧凑摘要、报告 E1–E8 自检（合格报告全 PASS / 劣质报告被拒）。

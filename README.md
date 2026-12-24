@@ -1,194 +1,190 @@
 # github-oss-dd
 
-**GitHub 开源项目供应链尽调技能（github-oss-dd · OSS supply-chain due diligence / dependency risk assessment / license compliance）**——代码与依赖风险、间接依赖与构建脚本投毒检查、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染性判定，输出带证据引用的风险清单、红旗分级（红/黄/绿）与待补证清单；并只读消费工作流 v2 四层结果（复用边界、资产索引、组合图谱 / 组合本体、Token 治理），以单页四问回答任意仓的复用与组合问题。
+**English** | [简体中文](README.zh-CN.md)
 
-> 作者/维护者：**lachowkinman-bot** · 来源：https://github.com/lachowkinman-bot/github-oss-dd · 许可证：**Apache-2.0**（`LICENSE` + `NOTICE`）
+**GitHub open-source supply-chain due diligence skill** (`github-oss-dd`) — evidence-backed risk assessment for repositories and dependencies: dependency & build-script poisoning checks, transitive dependency and license zoning, maintainer concentration / activity authenticity (stars/forks vs commits), license compliance and copyleft obligations, red/yellow/green flags, and a verification checklist. It also reads the four-layer workflow v2 outputs (`reuse boundary`, `asset index`, `composition graph` / ontology, `Token governance`) to answer reuse and composition questions from a single offline page.
 
-## 许可证与署名（Apache-2.0）
+> Author / maintainer: **lachowkinman-bot** · Source: https://github.com/lachowkinman-bot/github-oss-dd · License: **Apache-2.0** (`LICENSE` + `NOTICE`)
 
-- 许可证：**Apache License 2.0** —— 全文见 [`LICENSE`](LICENSE)，版权、作者与署名声明见 [`NOTICE`](NOTICE)。
-- 作者 / 维护者：**lachowkinman-bot**（https://github.com/lachowkinman-bot）。
-- 来源仓库：https://github.com/lachowkinman-bot/github-oss-dd
-- **非作者本人用于分发或商用，必须明显注明出处与作者署名**；请保留 `LICENSE` 与 `NOTICE`，并在显著位置标注：
+## License and attribution (Apache-2.0)
+
+- License: **Apache License 2.0** — full text in [`LICENSE`](LICENSE), copyright/author/attribution notice in [`NOTICE`](NOTICE).
+- Author / maintainer: **lachowkinman-bot** (https://github.com/lachowkinman-bot).
+- Source repository: https://github.com/lachowkinman-bot/github-oss-dd
+- **Anyone other than the original author redistributing or using this project commercially must clearly credit the source and author**, keep `LICENSE` and `NOTICE`, and display:
 
   ```text
   Based on github-oss-dd by lachowkinman-bot — https://github.com/lachowkinman-bot/github-oss-dd (Apache-2.0)
   ```
 
-- 任何再分发、衍生作品或商用集成不得删除、隐匿或改写作者署名、来源链接与许可证声明。
+- Redistributions, derivative works, and commercial integrations must not remove, hide, or alter the author attribution, source URL, or license statements.
 
-## GitHub API/CLI 检索元数据（description / topics / README 同步）
+## GitHub API / CLI metadata (description / topics / README synced)
 
-本仓库的 GitHub description、topics 与 README / SKILL.md description 保持同一组检索关键词，确保可通过 GitHub API / CLI 检索：
+Repository description, topics, and README / SKILL.md descriptions share the same keyword set so the skill is discoverable via GitHub API/CLI:
 
 - `gh repo view lachowkinman-bot/github-oss-dd`
 - `gh api repos/lachowkinman-bot/github-oss-dd`
 - `gh search repos github-oss-dd supply-chain due diligence`
-- 关键词：`github-oss-dd`、`supply-chain due diligence`、`dependency risk`、`license compliance`、`复用边界`、`资产索引`、`组合图谱`、`组合本体`、`Token 治理`、`全量 tarball 补采`、`四层重锁`、`独立模型审计`、`独立审计上下文隔离`、`可复用脚本沉淀`、`full-tarball recollect`、`full-tarball relock`、`four-layer relock`、`independent model audit`、`cap exception`、`raw_sparse_cap_exception`、`任务分级路由`、`token 治理策略`、`review packet`、`数据治理`、`脚本 manifest`、`环境兼容矩阵`、`workflow_review`、`自审（确定性）`、`Apache-2.0`、`lachowkinman-bot`。
+- Keywords: `github-oss-dd`, `supply-chain due diligence`, `dependency risk`, `license compliance`, `reuse boundary`, `asset index`, `composition graph`, `Token governance`, `full-tarball recollect`, `four-layer relock`, `independent model audit`, `isolated audit context`, reusable script sediment, `full-tarball relock`, `raw_sparse_cap_exception`, `task routing`, `token policy`, `review packet`, `data governance`, `script manifest`, `environment compatibility matrix`, `workflow_review`, `local audit`, `offline audit`, `no third-party model`, `self-audit`, `Apache-2.0`, `lachowkinman-bot`.
 
-## 安装（ZCode）
+## Install
 
 ```bash
-# 复制到用户技能目录（任一发现路径均可）
-cp -r . ~/.agents/skills/github-oss-dd/
+cp -r github-oss-dd ~/.agents/skills/github-oss-dd/
 ```
 
-## 快速开始
+## Quick start (single repository, 8 stages)
 
 ```bash
-# 0. 能力探测（档位判定 + 凭证检查，只读、不回显密钥）
+# 0. Capability probe (tier selection + credential check; read-only, never echoes secrets)
 python scripts/probe.py
 
-# 1. 快照采集（5 端点，断点续跑）
-python scripts/collect_meta.py <owner>/<repo> --out <快照根> --as-of 2026-11-29
+# 1. Snapshot collection (5 endpoints, resumable)
+python scripts/collect_meta.py <owner>/<repo> --out <snapshot-dir> --as-of 2026-11-29
 
-# 2. 机械扫描（180 天非 bot 提交 / top1 占比 / lockfile / 构建脚本命中 / api SPDX vs README 徽章交叉）
-python scripts/static_scan.py <快照目录>
+# 2. Mechanical scan (180-day non-bot commits / top1 share / lockfile / build-script hits / api SPDX vs README badge)
+python scripts/static_scan.py <snapshot-dir>
 
-# 3. 依赖树与许可分区（--no-net 为离线降级；deps.dev 富化默认开启）
-python scripts/scan_deps.py <快照目录> --use-context commercial_closed
+# 3. Dependency tree and license zoning (--no-net is offline fallback; deps.dev enrichment on by default)
+python scripts/scan_deps.py <snapshot-dir> --use-context commercial_closed
 
-# 4. 交叉验证矩阵
-python scripts/crosscheck.py <快照目录>
+# 4. Cross-check matrix
+python scripts/crosscheck.py <snapshot-dir>
 
-# 5. 紧凑摘要（给 LLM 解读，省 token）
-python scripts/present.py <快照目录>
+# 5. Compact summary (for LLM reading, saves tokens)
+python scripts/present.py <snapshot-dir>
 
-# 6. 报告自检（E1-E8：证据引用密度/词汇纪律/反例边界/交叉验证≥2组）
-python scripts/eval_dd.py <报告.md>
+# 6. Report self-check (E1-E8: evidence density / vocabulary discipline / counter-example boundaries / cross-check groups)
+python scripts/eval_dd.py <report.md>
 ```
 
-## 全量 tarball 补采 / 四层重锁 / 独立模型审计（v1.4）
+## Local deterministic audit when no third-party model is available (v1.6)
 
-用于千仓级全量目录的代码级 T0/P2 补采、V2 四层重锁与独立第三方模型审计，确保下载安装到目标机后可按同一契约**复现**同等质量的尽调交付：
-
-- **全量补采**：优先下载完整 tarball；GitHub source tree 超过 200MB / 20,000 blob 或 404 不可用进入显式例外清单（保留选文件静态采集时标 `raw_sparse_cap_exception`，不得冒充完整 tarball），写 `data/t0_p2_scope.json`。
-- **四层重锁**：`lifecycle_run --update` 后先重建 `reuse_boundary`（时间戳取 `lifecycle_state.generated_at`），再依次重建 `asset_index` → `composition_graph` → `token_governance` → 四问展示层；每层过校验与确定性，增量幂等 `actions=0`。
-- **Token 治理**：pilot fixture 明确标 `pilot-fixture`（非 live LLM）；预算/缓存/台账/fail-closed 与 before/after 降幅 ≥60% 必须可复现。
-- **独立模型审计**：每个“模型 × 审计包”独立调用、不传主任务上下文；至少两个实际可用模型，不可用模型如实记录；原始输出保留并由脚本解析为结果 JSON。
-- **交付完整性校验**：`check_relock_deliverables.py` 校验 P2 范围闭合、零隔离、V2 Phase 1–5、四问展示/离线 query、Token before/after、最终验收、GOAL、复用图门禁、独立审计 verdict、报告与交接快照。
-
-### 可复用脚本（`scripts/`，stdlib-only，`--base` 指向目标项目根）
+When the target machine has **no third-party model**, is offline, rate-limited, or privacy-constrained, run this offline deterministic audit (scripts + rules + hooks + synthetic benchmark + evals). It uploads nothing and never executes target code:
 
 ```bash
-# 独立模型审计（隔离上下文；先 --dry-run 核对命令）
-python -I scripts/run_model_audit.py --base <项目根>   --model opencode/subq-savant-1.4-free --pack audit/pack_edge.md   --out data/v2_model_reviews/final/edge_subq.txt --dry-run
-
-# 生成紧凑 FA/SV 审计包
-python -I scripts/build_compact_audit_packs.py --base <项目根>
-
-# 解析所有原始模型输出 → 结果 JSON（含 FA/SV/resolution/GF 规划审计）
-python -I scripts/record_final_model_audits.py --base <项目根>
-python -I scripts/record_final_model_audits.py --selftest
-
-# 校验重锁交付完整性（fail-closed）
-python -I scripts/check_relock_deliverables.py --base <项目根>
-python -I scripts/check_relock_deliverables.py --selftest
+python -I scripts/local_audit.py --selftest                 # self-test: redaction / path confinement / determinism / benchmark
+python -I scripts/local_audit.py --benchmark                # synthetic benchmark: precision / recall / F1 / FPR thresholds
+python -I scripts/local_audit.py --base <project-dir> --out-dir <out-dir> --json
+python -I scripts/local_audit.py --base <project-dir> --out-dir <out-dir> --expect-digest <sha256>
 ```
 
-### 目标机复现最短路径
+- **Local data safety**: offline by default (`network_used=false`), read-only on target, never executes target code, path confinement inside `--base` (out-of-base symlinks flagged as `LA-PATH-001`), secret matches stored only as `match_sha256[:16]` with `redacted=true`, no raw secret/third-party text copied into reports.
+- **Audit quality, reliability, validity**: every finding carries `rule_id` + `path#line` evidence refs; rules file sha256; stable `deterministic_sha256` digest across runs; `--benchmark` measures precision/recall/F1/accuracy/FPR on labeled synthetic fixtures (default thresholds ≥0.95, FPR≤0.05); seeded manual-review points stay `pending` and are never auto-signed; fail-closed exit code on high-severity findings or digest mismatch.
+- **Rules, hooks, evals**: `rules/local_audit_rules.json`, `hooks/pre-commit` + `hooks/README.md`, `X-01`..`X-06` contract cases in evals; `--strict` also blocks on warnings.
+- **Audit label**: without third-party models you may only claim **「本地确定性审计（L1）· 未达独立审计强度」** (deterministic local self-audit, L1; below independent-audit strength). L2 requires real two-person cross-review + signed sampling; L3 independent model audit is an optional bonus — unavailable/rate-limited/refused models must be recorded as unavailable, never faked.
+- Full contract: [`references/local-audit-no-third-party.md`](references/local-audit-no-third-party.md). Issue ledger with root causes and fixes: [`references/dd-issue-ledger.md`](references/dd-issue-ledger.md).
+
+## Full-tarball recollect / four-layer relock / independent model audit (v1.4)
+
+For thousand-repository catalogs: code-level T0/P2 full collection, V2 four-layer relock, and independent third-party model audit that can be reproduced on a target machine:
+
+- **Full tarball recollect**: prefer the complete tarball; GitHub source trees > 200MB / 20,000 blobs or 404/unavailable must go into an explicit exception list (selected-file results kept as `raw_sparse_cap_exception`, never presented as a full tarball), written to `data/t0_p2_scope.json`.
+- **Four-layer relock**: after `lifecycle_run --update`, rebuild `reuse_boundary` first (`created_at` = `lifecycle_state.generated_at`), then `asset_index` → `composition_graph` → `token_governance` → four-question views; every layer must pass validator / determinism / baseline; no-change incremental `actions=0`.
+- **Token governance**: deterministic pilot fixture must be labeled `pilot-fixture`, never claimed as live LLM calls; deterministic fields LLM=0, before/after reduction ≥60% and reproducible.
+- **Independent model audit**: each “model × audit pack” runs in an isolated call without the main task context; start with `run_model_audit.py --dry-run`; at least two actually available models, unavailable/limited models recorded honestly; `build_compact_audit_packs.py` builds compact FA/SV packs, `record_final_model_audits.py` parses raw output into result JSON (including GF-01..GF-08).
+- **Closure checks**: pass `check_relock_deliverables.py`, V2 Phase 1–5, `EVALS_REUSE_GRAPH` 7/7, `final_acceptance --with-selftests` 36/36, `goal_eval` 8/8, `workflow_review` 7/7; keep explicit exceptions/open items, never fabricate.
+
+### Reusable scripts (`scripts/`, stdlib-only, `--base` points to target project root)
+
+```bash
+python -I scripts/run_model_audit.py --base <project-root> --model opencode/subq-savant-1.4-free --pack audit/pack_edge.md --out data/v2_model_reviews/final/edge_subq.txt --dry-run
+python -I scripts/build_compact_audit_packs.py --base <project-root>
+python -I scripts/record_final_model_audits.py --base <project-root>
+python -I scripts/record_final_model_audits.py --selftest
+python -I scripts/check_relock_deliverables.py --base <project-root>
+python -I scripts/check_relock_deliverables.py --selftest
+python -I scripts/local_audit.py --base <project-root> --out-dir local_audit_out --json
+```
+
+### Shortest target-machine reproduction
 
 ```bash
 cp -r github-oss-dd ~/.agents/skills/github-oss-dd
 python -I ~/.agents/skills/github-oss-dd/scripts/probe.py --json
-python -I ~/.agents/skills/github-oss-dd/evals/run_evals.py     # 期望全 PASS
-# 在已有 data/ deliverables/ audit/ 布局的目标项目根：
+python -I ~/.agents/skills/github-oss-dd/evals/run_evals.py     # expect all PASS
+python -I ~/.agents/skills/github-oss-dd/scripts/local_audit.py --base . --out-dir local_audit_out --json
 python -I ~/.agents/skills/github-oss-dd/scripts/check_relock_deliverables.py --base .
 ```
 
-完整契约、审计包/阈值、GOAL 最终版规划与残余限制处理见 [`references/full-catalog-relock-audit.md`](references/full-catalog-relock-audit.md)。
+Full contracts, thresholds, final GOAL plan, and residual limits: [`references/full-catalog-relock-audit.md`](references/full-catalog-relock-audit.md).
 
-## 任务分级路由、数据治理与无第三方审计的 review-revision（v1.5）
+## Task routing, data governance and review-revision without third-party audit (v1.5)
 
-### 任务分级路由与 token 治理
-- 策略流水线：轻量探测 → 任务分级 → 脚本路由 → 缓存/摘要/输出裁剪 → 预算阈值 → 失败回退。
-- 路由表：单仓快速=`probe+collect_meta+static_scan+present`；单仓完整=八阶段全套（含 `scan_deps`/`crosscheck`/`eval_dd`）；批量=断点续跑+`--no-net`（缺失写 `NOT_COLLECTED`）；千仓全量=v1.4 流水线（全量 tarball、四层重锁、审计降级阶梯、`check_relock_deliverables`）。档位与实际工作量不匹配须记录 finding 与升降档理由。
-- Token 治理：确定性字段 LLM=0；单次 ≤32,000 / 单阶段 ≤500 次 & 8,000,000 tokens / 工作流 ≤2,000 次 & 24,000,000 tokens；超限显式 `deferred` 或回退，不静默继续；台账记录每仓平均 token、耗时、LLM 调用次数、缓存命中、成功率与 before/after 降幅。完整策略见 [`references/task-routing-token-policy.md`](references/task-routing-token-policy.md)。
+- **Task routing & token policy**: lightweight probe → task tier → script routing → cache/summary/output pruning → budget threshold → failure fallback. Tiers: single-repo quick=`probe+collect_meta+static_scan+present`; single-repo full=8 stages (including `scan_deps`/`crosscheck`/`eval_dd`); batch=resumable + `--no-net` (missing = `NOT_COLLECTED`); thousand-repo full=v1.4 pipeline. Token governance: deterministic fields LLM=0; per call ≤32,000 / per phase ≤500 calls & 8,000,000 tokens / workflow ≤2,000 calls & 24,000,000 tokens; over-limit `deferred` or fallback, never silently continue; ledger tracks tokens/repo, latency, LLM calls, cache hits, success rate.
+- **Environment compatibility matrix & script manifest**: `probe.py --json` has `blocking=[]`; optional `browser-use` missing yields explicit degradation, `opencode` is optional and degrades to self-audit. All reusable scripts are listed with input/output schema, applicable tasks, version, test cases, benchmark, fallback, and routing in [`references/script-manifests.md`](references/script-manifests.md); admission requires stdlib-only, cross-project `--base`, `--selftest`, stable output contract.
+- **Data governance**: read-only raw evidence, rebuildable derived data, cleanable caches, snapshot-bound `snapshot_id`, incremental no-change `actions=0`, read-only compatibility with old artifacts, `schema_version` migrations with rollback; see [`references/data-governance.md`](references/data-governance.md).
+- **Review-revision without third-party audit**: each delivery produces a **review packet** (evidence index, reproduction commands, environment lock, automated check results, cross-review record, sampled manual review points, known risks, revision history; template [`assets/review-packet-template.md`](assets/review-packet-template.md)). Required deterministic self-audit (all PASS to claim delivery): `scripts/eval_dd.py`, `evals/run_evals.py`, `scripts/workflow_review.py`, `scripts/check_relock_deliverables.py --selftest`, plus `scripts/local_audit.py --selftest/--benchmark` for L1/L2 local audit. Independent model audit (≥2 available models, isolated context) is extra strength, not the only channel. Without third-party audit, label **「自审（确定性）·未达独立审计强度」** (self-audit deterministic; below independent-audit strength) and lower confidence; never claim “third-party audited”.
+- Tested on this host: `evals/run_evals.py` **69/69 PASS** at v1.5.1 (77 cases after v1.6); `eval_dd` 8/8; `workflow_review.py` 7/7; `check_relock_deliverables.py --selftest` PASS; see [`assets/iteration-review-v3-report.md`](assets/iteration-review-v3-report.md) and review packets v1.5.0 / v1.5.1 / v1.6.0.
 
-### 环境兼容矩阵与脚本 manifest
-- 环境指纹（本机实测）：Windows 10 X64 / PowerShell 7.7 / Python 3.11 / gh 2.97 keyring 登录 / opencode 1.19.6 / 裸机 / 网络完整档；`probe.py --json` 的 `blocking=[]`，可选依赖 `browser-use` 缺失时显式降级，`opencode` 为可选 bin（缺失时独立模型审计降级为自审）。
-- 所有可复用脚本的输入输出 schema、适用任务、版本号、测试用例、benchmark、失败回退、任务路由见 [`references/script-manifests.md`](references/script-manifests.md)；准入要求 stdlib-only、跨项目 `--base`、带 `--selftest`、输出契约字段不变。
-- 工作区数据治理（缓存/索引/增量/快照/迁移/清理/血缘/回滚/`schema_version`/`--base` 契约）见 [`references/data-governance.md`](references/data-governance.md)；原始证据只读、派生数据可重建、增量无变化 `actions=0`、旧产物只读兼容。
+## Issue ledger: due-diligence problems and fixes
 
-### 无第三方审计的 review-revision（确定性自审 + 审计降级阶梯）
-- 每次交付生成 **review packet**（模板 [`assets/review-packet-template.md`](assets/review-packet-template.md)）：证据索引、复现命令、环境锁、自动检查结果、交叉评审记录、抽样人工复核点、已知风险、修订记录（缺一不可）。
-- 必须通过的确定性自审（人人可运行，全部 PASS 才可宣称交付）：
-  ```bash
-  python -I scripts/eval_dd.py <report.md>
-  python -I evals/run_evals.py
-  python -I scripts/workflow_review.py
-  python -I scripts/check_relock_deliverables.py --selftest
-  python -I scripts/probe.py --json
-  ```
-- 审计阶梯：L1 仅做确定性自审时，必须显式标注 **「自审（确定性）·未达独立审计强度」** 并降低置信度，不得写“第三方已审计”；L3 独立模型审计（≥2 个实际可用模型，隔离上下文，不传主任务上下文）是加分强度而非唯一通道；模型不可用/限额/拒绝调用如实记录，不伪造 PASS。完整阶梯见 [`references/review-revision.md`](references/review-revision.md)。
-- 本机 v1.5.1 实测：`evals/run_evals.py` **69/69 PASS**；`eval_dd` 8/8；`workflow_review.py` 7/7（校验实际 review packet）；`check_relock_deliverables.py --selftest` PASS；干净 clone v1.5.1 / 安装副本 smoke test 与阶段级复盘/benchmark 见 `assets/iteration-review-v3-report.md`；实际 packet 见 `assets/review-packet-v1.5.0.md` / `review-packet-v1.5.1.md`。
+The [`references/dd-issue-ledger.md`](references/dd-issue-ledger.md) documents 13 concrete issues found during incremental due diligence and their root causes, deterministic fixes, script/rule locations, and regression cases — including snapshot re-lock order, hard-coded count drift, P1 ledger sync, mechanical table append-only merge, non-trigger P2 preservation, candidate overwrite, file-move dedup, sign-off snapshot refresh, phase-report dependency order, token quality gate, missing-model fallback, untrusted-text/secret redaction, and copyright/compliance packaging boundaries.
 
-规则与分级标准见 [`SKILL.md`](SKILL.md) 与 [`references/validation-rules.md`](references/validation-rules.md)；迭代机制见 [`references/iteration-rules.md`](references/iteration-rules.md)；持续运营、交接与工作流 review-revision 见 [`references/workflow-governance.md`](references/workflow-governance.md)；复用/组合本体契约与 Token 治理（v1.3，四层 `reuse_boundary` / `asset_index` / `composition_graph` / `token_governance`、单页四问、月度四层指标）见 [`references/reuse-graph-contract.md`](references/reuse-graph-contract.md)；可移植性与凭证边界见 [`references/portability.md`](references/portability.md)。
+## Portfolio mode
 
-## 组合 / 全盘模式
+When users ask for a full portfolio review, all projects, cross-project comparison, which projects are directly usable, or which are marketing hype, follow [`references/portfolio-mode.md`](references/portfolio-mode.md) and do not substitute single-repo READMEs for portfolio evidence. Four-layer acceptance: `EVALS_ACCEPTANCE.md`, `EVALS_RETROSPECTIVE_REPORT.md` (R01–R20), `EVALS_TRUST_HYPE_LANDING.md` (M01–M20), `EVALS_LIFECYCLE.md` (L01–L20). Lifecycle primary key is `repo_id`; new repos are dilligenced, duplicates marked `DUPLICATE_OF`, and only major updates (SemVer major, license change, archive, entry/dependency major, ≥30% files changed, positioning change) are re-judged.
 
-当用户要“全盘复盘、所有项目、同类对比、哪些能直接用、哪些是营销噱头、新增/重复/重大更新”时，走组合模式：
+## Copyright, compliance and risk controls
+
+- This repository contains only original scripts, original documentation, the Apache-2.0 `LICENSE`, and the `NOTICE` attribution. It does not bundle third-party source code, full README texts, images, fonts, or other unauthorized copyrighted material. `data-test/` keeps only minimal public metadata fragments needed for regression (dependency manifests/summaries), not target project source code or creative text.
+- `local_audit.py` is read-only, offline by default, uploads nothing, and never echoes matched secrets or original text; generated audit outputs and caches are excluded by `.gitignore` to prevent leaking target data or credentials into commits.
+- `LA-05` copyright-notice hits are manual-review leads only, not legal advice; remove or replace any suspected third-party copyrighted content promptly.
+- If a rights holder believes content in this repository is infringing, please contact the maintainer via GitHub repository issues or GitHub's official notice channels; we will verify and remove/replace the content promptly. The skill provides no instructions to bypass DRM or infringe copyright.
+- For redistribution or commercial use, keep `LICENSE`, `NOTICE`, and the attribution shown above.
+
+## Structure
 
 ```text
-references/portfolio-mode.md
+SKILL.md                                     workflow + degradation matrix + portfolio mode
+references/validation-rules.md              validation rules (deterministic thresholds scripted)
+references/iteration-rules.md               iteration rules (triggers/metrics/change/version/Owner)
+references/portability.md                   portability tiers + credential boundaries
+references/portfolio-mode.md                portfolio mode + four-layer evals
+references/workflow-governance.md           continuous operations: seven closed loops + cadence
+references/reuse-graph-contract.md          reuse/composition ontology contract (v1.3)
+references/full-catalog-relock-audit.md     full-catalog relock & independent model audit (v1.4)
+references/task-routing-token-policy.md     task routing & token policy (v1.5)
+references/script-manifests.md              reusable scripts manifest (input/output/tests/benchmark/fallback)
+references/data-governance.md               workspace data governance (cache/index/incremental/snapshot/rollback)
+references/review-revision.md               review-revision without third-party audit
+references/local-audit-no-third-party.md    local deterministic audit (v1.6): offline/redaction/benchmark/hook
+references/dd-issue-ledger.md               issue ledger INC-01..INC-13 (root cause -> fix -> regression)
+assets/review-packet-template.md            review packet template (8 required sections)
+assets/iteration-review-v3-baseline.md      v1.4.0 baseline record
+assets/iteration-review-v3-report.md        v3 iteration report
+assets/iteration-review-v4-baseline.md      v1.5.1 baseline record
+assets/iteration-review-v4-report.md        v4 iteration report (local audit + issue ledger)
+LICENSE                                     Apache License 2.0
+NOTICE                                      copyright/author/source/attribution notice
+scripts/                                    probe / collect_meta / static_scan / scan_deps / crosscheck
+                                             / present / eval_dd (stdlib-only)
+                                             + run_model_audit / build_compact_audit_packs
+                                             / record_final_model_audits / check_relock_deliverables
+                                             + workflow_review (v1.5)
+                                             + local_audit (v1.6 offline deterministic audit)
+rules/                                       local_audit_rules.json
+hooks/                                       pre-commit hook example + install README
+assets/                                      templates + CHANGELOG + release notes + review packets
+examples/                                    failure / success / test walkthrough / degradation drills
+tests/                                       portability and scripted regression records
+evals/                                       trigger / output quality / portfolio / governance / local-audit contract cases
+data-test/                                   minimal pika public metadata fixture
 ```
 
-组合模式接入四层验收：
+## Continuous operations and workflow review-revision
 
-- 交付：`EVALS_ACCEPTANCE.md`
-- 复盘：`EVALS_RETROSPECTIVE_REPORT.md`（R01–R20）
-- 真实性/营销：`EVALS_TRUST_HYPE_LANDING.md`（M01–M20）
-- 生命周期：`EVALS_LIFECYCLE.md`（L01–L20）
+For periodic retrospective, handoff, workflow review, or skill iteration, follow [`references/workflow-governance.md`](references/workflow-governance.md): weekly incremental scan + handoff, monthly portfolio retrospective + workflow review-revision, quarterly skill iteration review, event triggers (eval FAIL, missing source, new risk pattern, user restart). Handoffs must record `snapshot_id`, Evals, human sign-off, open items, and next actions; never fabricate sign-off. All seven loops must PASS before claiming a healthy workflow.
 
-组合模式不替代单仓八阶段；单仓证据仍由 `collect_meta / static_scan / scan_deps / crosscheck / eval_dd` 产生。
+## Version
 
-## 结构
+- v1.6.0 (2026-12-24) — offline local deterministic audit (no third-party model): `local_audit.py` + rules + hooks + synthetic benchmark (precision/recall/F1/FPR) + deterministic digest + bilingual README (English home, Chinese `README.zh-CN.md`) + issue ledger INC-01..INC-13.
+- v1.5.1 (2026-12-23) — review v3 patch: actual review packets, real `workflow_review` checks, stage-level retrospective, success-rate comparison, measured benchmarks (69/69 PASS).
+- v1.5.0 (2026-12-23) — task routing / token policy, data governance, script manifest, review-revision without third-party audit, `workflow_review` (67/67 PASS).
+- v1.4.0 (2026-12-23) — full-tarball recollect / four-layer relock / independent model audit reusable scripts and contracts (55/55 PASS).
+- v1.3.1 (2026-12-18) — Apache-2.0 license, attribution emphasis, GitHub search metadata sync (47/47 PASS).
 
-```
-SKILL.md                      工作流 + 降级矩阵 + 组合模式（<500 行）
-references/validation-rules.md 验证规则（维护文档：确定性阈值已脚本化）
-references/iteration-rules.md  迭代规则（触发/指标/变更/版本/Owner 五组）
-references/portability.md      可移植性分级 + 凭证边界
-references/portfolio-mode.md   组合/全盘模式 + 四层 Evals
-references/workflow-governance.md 持续运营：七项闭环 + 周/月/季节奏 + 交接/复盘模板
-references/reuse-graph-contract.md 复用/组合本体契约（v1.3）：四层 + fail-closed + 许可传播 + Token 治理 + 单页四问
-references/full-catalog-relock-audit.md 全量目录重锁与独立模型审计契约（v1.4）：全量 tarball 补采 / 四层重锁 / 独立模型审计隔离 / GF 规划校验
-references/task-routing-token-policy.md 任务分级路由与 token 治理策略（v1.5）：轻量探测/路由/预算/回退
-references/script-manifests.md 可复用脚本 manifest：输入输出/适用任务/版本/测试/benchmark/回退/路由
-references/data-governance.md 工作区数据治理：缓存/索引/增量/快照/迁移/清理/血缘/回滚
-references/review-revision.md 无第三方审计 review-revision：review packet/确定性自审/审计阶梯
-assets/review-packet-template.md review packet 模板（八项必填）
-assets/iteration-review-v3-baseline.md v1.4.0 升级前基线记录
-assets/iteration-review-v3-report.md v3 迭代评审报告（验收输出）
-LICENSE                        Apache License 2.0 全文
-NOTICE                         版权/作者/出处与署名要求（非作者分发或商用须注明出处与作者署名）
-scripts/                       probe / collect_meta / static_scan / scan_deps
-                               / crosscheck / present / eval_dd（stdlib-only）
-                               + run_model_audit / build_compact_audit_packs / record_final_model_audits / check_relock_deliverables（v1.4 跨项目可复用）
-                               + workflow_review（v1.5 七项闭环确定性 review）
-assets/                        模板 + CHANGELOG
-examples/                      失败案例 / 成功案例 / 测试走查 / 降级演练
-tests/                         可移植性与脚本化回归记录
-evals/                         触发/输出质量/组合模式契约用例
-data-test/                     pika 真实缓存夹具
-```
+See [`assets/CHANGELOG.md`](assets/CHANGELOG.md) for the full history.
 
-## 持续运营与工作流 review-revision
-
-当用户要求“定期复盘、定期交接、工作流复盘、review-revision、技能迭代”时，按
-[`references/workflow-governance.md`](references/workflow-governance.md) 执行：
-
-- 七项闭环：新增内容、去重、定期复盘、技能迭代、定期交接、溯源评估与 Evals、工作流 review-revision。
-- 节奏：每周增量扫描与交接；每月全盘复盘与工作流审计；每季度技能迭代评审；事件触发立即处理。
-- 交接必须包含 `snapshot_id`、Evals、人工签核、未决项、待办与下一动作；不得伪造签核。
-
-## 版本
-
-- v1.5.1（2026-12-23）——评审 v3 补丁：实际 review packet（v1.5.0/v1.5.1）、workflow_review 实际校验、阶段级工作流复盘、成功率对比与 benchmark 实测证据（69/69 PASS）。
-- v1.5.0（2026-12-23）——任务分级路由/token 策略、数据治理、脚本 manifest、无第三方审计 review-revision 自审阶梯与 workflow_review（67/67 PASS）。
-- v1.4.0（2026-12-23）——全量 tarball 补采 / 四层重锁 / 独立模型审计可复用脚本与契约（55/55 PASS）。
-- v1.3.1（2026-12-18）——Apache-2.0 许可证、署名强调与 GitHub 检索元数据同步（47/47 PASS）。
-
-见 `assets/CHANGELOG.md`。
-
-许可：未随附开源许可前，仓库内容默认保留所有权利；引用规则与模板请标注来源。
+License: Apache License 2.0 (`LICENSE`); see `NOTICE` for copyright, author/source attribution, and redistribution requirements.

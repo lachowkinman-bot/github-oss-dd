@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.6",
+  "schema_version": "1.7",
   "skill": "github-oss-dd",
   "note": "evals-based iteration loop: cases here are the regression set; run_evals.py output is the backtest evidence. Replaces CHANGELOG/backtest-log.",
   "fixture": "data-test/pika-monitor__pika",
@@ -76,7 +76,14 @@
     "数据治理",
     "脚本 manifest",
     "环境兼容矩阵",
-    "workflow_review"
+    "workflow_review",
+    "本地审计",
+    "无第三方模型",
+    "没有第三方模型",
+    "本地确定性审计",
+    "local audit",
+    "offline audit",
+    "no third-party model"
   ],
   "cases": [
     {
@@ -564,9 +571,17 @@
           "Apache-2.0",
           "LICENSE",
           "NOTICE",
+          "lachowkinman-bot",
+          "https://github.com/lachowkinman-bot/github-oss-dd",
+          "README.zh-CN.md"
+        ],
+        "README.zh-CN.md": [
+          "Apache-2.0",
+          "LICENSE",
+          "NOTICE",
           "非作者本人",
-          "注明出处",
-          "作者署名",
+          "署名",
+          "再分发",
           "lachowkinman-bot",
           "https://github.com/lachowkinman-bot/github-oss-dd"
         ]
@@ -591,6 +606,17 @@
       "name": "GitHub API/CLI 检索元数据同步：README 与 SKILL description 关键词",
       "files_contains": {
         "README.md": [
+          "github-oss-dd",
+          "supply-chain due diligence",
+          "license compliance",
+          "reuse boundary",
+          "asset index",
+          "composition graph",
+          "Token governance",
+          "GitHub API",
+          "gh repo view"
+        ],
+        "README.zh-CN.md": [
           "github-oss-dd",
           "supply-chain due diligence",
           "license compliance",
@@ -646,7 +672,16 @@
       "name": "v1.4 全量重锁/独立审计检索元数据同步：README 与 SKILL description",
       "files_contains": {
         "README.md": [
-          "全量 tarball",
+          "full-tarball recollect",
+          "four-layer relock",
+          "independent model audit",
+          "full-catalog-relock-audit.md",
+          "run_model_audit.py",
+          "raw_sparse_cap_exception",
+          "check_relock_deliverables.py"
+        ],
+        "README.zh-CN.md": [
+          "全量 tarball 补采",
           "四层重锁",
           "独立模型审计",
           "full-catalog-relock-audit.md",
@@ -662,7 +697,7 @@
         ]
       },
       "description_contains": [
-        "全量 tarball",
+        "全量 tarball 补采",
         "四层重锁",
         "独立模型审计",
         "full-tarball relock",
@@ -733,7 +768,8 @@
         "README.md": [
           "run_model_audit.py",
           "check_relock_deliverables.py",
-          "复现"
+          "local_audit.py",
+          "本地确定性审计"
         ]
       }
     },
@@ -777,20 +813,29 @@
       "name": "v1.5 任务路由/数据治理/review-revision 检索元数据同步",
       "files_contains": {
         "README.md": [
+          "task routing",
+          "token policy",
+          "review packet",
+          "self-audit",
+          "script manifest",
+          "data governance",
+          "workflow_review.py",
+          "自审（确定性）·未达独立审计强度"
+        ],
+        "README.zh-CN.md": [
           "任务分级路由",
           "token 治理",
           "review packet",
-          "数据治理",
+          "自审（确定性）",
           "脚本 manifest",
-          "环境兼容矩阵",
-          "workflow_review.py",
-          "自审（确定性）"
+          "工作区数据治理",
+          "workflow_review.py"
         ],
         "SKILL.md": [
           "任务分级路由",
           "review packet",
           "scripts/workflow_review.py",
-          "自审（确定性）"
+          "自审（确定性）·未达独立审计强度"
         ]
       },
       "description_contains": [
@@ -858,6 +903,200 @@
       "type": "iteration_review_contract",
       "action": "report_evidence",
       "name": "报告补齐单仓八阶段+组合/全盘成功/失败/人工/重试/降级复盘、成功率对比与 benchmark 实测证据"
+    },
+    {
+      "id": "T-POS-25",
+      "type": "trigger",
+      "name": "本地审计/无第三方模型（中文触发）",
+      "request": "目标机没有第三方模型，请用本地审计方案完成离线尽调审计",
+      "expect_trigger": true
+    },
+    {
+      "id": "T-POS-26",
+      "type": "trigger",
+      "name": "local audit / no third-party model（英文触发）",
+      "request": "Run a local audit and offline audit for this repo when no third-party model is available",
+      "expect_trigger": true
+    },
+    {
+      "id": "X-01",
+      "type": "local_audit_contract",
+      "action": "reference",
+      "name": "本地确定性审计契约（无第三方模型、离线、安全、质量、信度、效度）",
+      "reference": "local-audit-no-third-party.md",
+      "expect_contains": [
+        "本地确定性审计",
+        "无第三方模型",
+        "离线",
+        "不上传",
+        "脱敏",
+        "redact",
+        "precision",
+        "recall",
+        "F1",
+        "review packet",
+        "L1",
+        "L2",
+        "fail-closed",
+        "local_audit.py",
+        "--benchmark",
+        "hooks",
+        "规则"
+      ],
+      "skill_contains": [
+        "local-audit-no-third-party.md",
+        "local_audit.py",
+        "本地确定性审计"
+      ]
+    },
+    {
+      "id": "X-02",
+      "type": "local_audit_contract",
+      "action": "files",
+      "name": "本地审计脚本/规则/hook/文档文件契约",
+      "files_contains": {
+        "scripts/local_audit.py": [
+          "--base",
+          "--selftest",
+          "--benchmark",
+          "--out-dir",
+          "deterministic_sha256",
+          "redacted",
+          "network_used",
+          "LA-SEC-001"
+        ],
+        "rules/local_audit_rules.json": [
+          "local_audit_rules.v1",
+          "secret_patterns",
+          "injection_patterns",
+          "legal_notice_patterns",
+          "benchmark"
+        ],
+        "hooks/pre-commit": [
+          "local_audit.py",
+          "GITHUB_OSS_DD_HOME"
+        ],
+        "hooks/README.md": [
+          "core.hooksPath",
+          "local_audit.py"
+        ],
+        "README.md": [
+          "local-audit-no-third-party.md",
+          "local_audit.py",
+          "README.zh-CN.md",
+          "local audit",
+          "no third-party model"
+        ],
+        "README.zh-CN.md": [
+          "local-audit-no-third-party.md",
+          "local_audit.py",
+          "README.md",
+          "本地审计",
+          "无第三方模型"
+        ],
+        "SKILL.md": [
+          "local-audit-no-third-party.md",
+          "local_audit.py",
+          "dd-issue-ledger.md"
+        ]
+      }
+    },
+    {
+      "id": "X-03",
+      "type": "local_audit_contract",
+      "action": "toolkit",
+      "name": "本地审计可执行回归（selftest/benchmark/实际项目/脱敏/确定性）"
+    },
+    {
+      "id": "X-04",
+      "type": "local_audit_contract",
+      "action": "issue_ledger",
+      "name": "尽调问题与解决方法经验沉淀（INC-01..INC-13 + 回归映射）",
+      "reference": "dd-issue-ledger.md",
+      "expect_contains": [
+        "INC-01",
+        "INC-02",
+        "INC-03",
+        "INC-04",
+        "INC-05",
+        "INC-06",
+        "INC-07",
+        "INC-08",
+        "INC-09",
+        "INC-10",
+        "INC-11",
+        "INC-12",
+        "INC-13",
+        "根因",
+        "处理",
+        "回归用例",
+        "local_audit.py"
+      ]
+    },
+    {
+      "id": "X-05",
+      "type": "local_audit_contract",
+      "action": "bilingual",
+      "name": "中英文 README 同步（主页英文 + 链接中文版）",
+      "readme_en": [
+        "[简体中文](README.zh-CN.md)",
+        "github-oss-dd",
+        "supply-chain due diligence",
+        "license compliance",
+        "reuse boundary",
+        "asset index",
+        "composition graph",
+        "Token governance",
+        "full-tarball recollect",
+        "four-layer relock",
+        "independent model audit",
+        "raw_sparse_cap_exception",
+        "local audit",
+        "no third-party model",
+        "v1.6.0",
+        "自审（确定性）·未达独立审计强度"
+      ],
+      "readme_zh": [
+        "[English](README.md)",
+        "github-oss-dd",
+        "供应链尽调",
+        "复用边界",
+        "资产索引",
+        "组合图谱",
+        "Token 治理",
+        "全量 tarball 补采",
+        "四层重锁",
+        "独立模型审计",
+        "本地审计",
+        "无第三方模型",
+        "v1.6.0"
+      ]
+    },
+    {
+      "id": "X-06",
+      "type": "local_audit_contract",
+      "action": "release_evidence",
+      "name": "v1.6.0 发布产物与迭代复盘证据",
+      "files": [
+        "assets/release-notes-v1.6.0.md",
+        "assets/iteration-review-v4-report.md",
+        "assets/iteration-review-v4-baseline.md",
+        "assets/review-packet-v1.6.0.md"
+      ],
+      "changelog": "## v1.6.0",
+      "manifest": [
+        "local_audit.py",
+        "benchmark",
+        "v1.6"
+      ],
+      "report_sections": [
+        "经验沉淀",
+        "本地审计",
+        "RED",
+        "GREEN",
+        "复核",
+        "残余风险"
+      ]
     }
   ]
 }

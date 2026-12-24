@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .probe-cache/
+local_audit_out/
+.local-audit/
+*.tmp

@@ -1,6 +1,24 @@
 # CHANGELOG — github-oss-dd
 > 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
 
+## v1.6.0 — 2026-12-24（本地确定性审计（无第三方模型）+ 问题经验沉淀 + 双语 README + 版权/风险控制）
+
+**问题**：目标机没有第三方模型或模型限额/离线/隐私受限时，缺少统一的本地确定性审计通道（离线、脱敏、路径约束、合成基准校准、确定性摘要、hook）；真实增量尽调中识别的问题（快照重锁、计数基线漂移、P1 账本同步、机械层追加、未触发仓 P2 保留、候选覆盖、文件移动去重、签核快照、阶段报告依赖、Token 质量门、缺失模型降级、脱敏/注入、版权合规）未沉淀到技能；README 仅中文且缺少版权/合规风险控制说明。
+
+**修改**：
+- 新增 `scripts/local_audit.py`（stdlib-only，离线，`--base`/`--out-dir`/`--json`/`--strict`/`--expect-digest`/`--selftest`/`--benchmark`）：`LA-01` 路径/盘点、`LA-02` 密钥扫描（仅存 `match_sha256[:16]` 且 `redacted=true`）、`LA-03` 不可信指令扫描、`LA-04` 敏感文件名、`LA-05` 版权提示人工复核、`LA-06` 证据 schema、`LA-07` 确定性摘要、`LA-08` 抽样人工复核点（`pending`，不伪造签核）；输出 `local_audit_report.json` + `local_audit_review_packet.md`。
+- 新增 `rules/local_audit_rules.json`（`local_audit_rules.v1`）、`hooks/pre-commit`、`hooks/README.md`（离线本地审计钩子，支持 `GITHUB_OSS_DD_HOME`/`core.hooksPath`/`LOCAL_AUDIT_STRICT`）。
+- 新增 `references/local-audit-no-third-party.md`（本地数据安全 / 审计质量 / 信度 / 效度四目标，L1/L2/L3 降级阶梯，fail-closed 与版权边界）与 `references/dd-issue-ledger.md`（INC-01..INC-13 根因→处理→落点→回归用例）。
+- `SKILL.md`：description 增加本地审计/无第三方模型/没有第三方模型/本地确定性审计/local audit/offline audit/no third-party model 触发词；导航与新章节；`references/review-revision.md` 纳入 L1 本地通道与 `local_audit.py`；`references/script-manifests.md` 登记新脚本与 v1.6 测试 runner。
+- 双语 README：`README.md` 英文主页（顶部链接 `README.zh-CN.md`），`README.zh-CN.md` 中文版（链接 English），同步 v1.6 本地审计、经验台账、版权合规与版本记录；`LICENSE`/`NOTICE` 署名保留。
+- 版权/风险控制：技能仓库仅含原创脚本/文档与最小公开元数据夹具，不打包第三方源码/README 全文/图片/字体；`.gitignore` 排除 `local_audit_out/`、`.local-audit/`、缓存；README 增加版权合规章节、权利人通知/下架替换渠道与不提供绕过 DRM 方法。
+- `evals/cases.json` schema 1.7：69 → **77 用例**、73 → **80 触发词**（新增 `T-POS-25..26`、`X-01..X-06`，更新 `L-01..L-04`/`A-02` 双语 README 契约）；`evals/run_evals.py` 增加 `local_audit_contract` 真实执行 selftest/benchmark/构造夹具/脱敏/确定性/双语/发布证据。
+- 新增 `assets/release-notes-v1.6.0.md`、`assets/review-packet-v1.6.0.md`、`assets/iteration-review-v4-baseline.md`、`assets/iteration-review-v4-report.md`。
+
+**验证**：RED **65/77 PASS** → GREEN **77/77 PASS**（schema 1.7，80 触发词）；`local_audit.py --selftest` **15/15 PASS**；`--benchmark` `precision=1.0 recall=1.0 f1=1.0 accuracy=1.0 fpr=0.0`（12 正例 + 5 清洁文件，redaction/determinism/tamper 均 True）；技能仓库自审 PASS（0 findings）；`eval_dd.py` 8/8；`workflow_review.py` 7/7；`check_relock_deliverables.py --selftest` PASS；`probe.py --json` blocking=[]；实测中位耗时：selftest 223.6 ms、benchmark 207.9 ms。审计等级 **L1 本地确定性审计（无第三方模型复核）**，未伪造第三方 PASS。
+
+**兼容性**：v1.5.1 → v1.6.0，向后兼容；旧 `v1.5.x` 文档与 review packet 只读保留。发布 tag `v1.6.0` + GitHub Release 资产 `github-oss-dd-v1.6.0.zip`（含 `.sha256`）。
+
 ## v1.5.1 — 2026-12-23（评审 v3 补丁：实际 review packet、阶段级复盘、成功率对比、benchmark 证据）
 
 **问题**：v1.5.0 只有 review packet 模板与综合报告，缺实际填写的交付 packet，且 `workflow_review.py` 未校验实际 packet；工作流复盘未逐项记录单仓八阶段/组合全盘的成功路径、失败路径、人工介入、重试与降级；升级前后对比缺“成功率”；manifest 中 `run_model_audit` / `build_compact_audit_packs` / `record_final_model_audits` 的“<1s 本机实测”缺原始计时证据。
