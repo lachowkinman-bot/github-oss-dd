@@ -100,32 +100,50 @@ def main():
     # 构建脚本扫描（根 package.json + Makefile + setup.py）
     pkg = next((p for p, _ in paths if p.lower().endswith("package.json")), None)
     build_hits = []
+    network_used = False
+    frozen_root = os.path.join(d, "selection_snapshot", "files")
     if pkg:
-        import urllib.request
-        try:
-            from collect_meta import api, gh_token
-            tok = gh_token()
-            blob = api(f"/repos/{meta['full_name'].split('/')[0]}/{meta['full_name'].split('/')[1]}"
-                       f"/contents/{pkg}?ref={snap.get('head_sha','')}", tok)
-            import base64
-            t = base64.b64decode(blob.get("content") or "").decode("utf-8", "replace")
-            if NET_EXEC.search(t): build_hits.append(f"net_exec:{pkg}")
-            if re.search(r'"(pre)?install"\s*:', t): build_hits.append(f"install_hook:{pkg}")
-        except Exception as e:
-            build_hits.append(f"package_json_fetch_failed:{type(e).__name__}")
-    # README 徽章交叉（v0.1.1 规则）
+        frozen = os.path.join(frozen_root, pkg)
+        if os.path.isfile(frozen):
+            try:
+                t = open(frozen, encoding="utf-8", errors="replace").read()
+                if NET_EXEC.search(t): build_hits.append(f"net_exec:{pkg}")
+                if re.search(r'"(pre)?install"\s*:', t): build_hits.append(f"install_hook:{pkg}")
+            except Exception as e:
+                build_hits.append(f"package_json_frozen_read_failed:{type(e).__name__}")
+        else:
+            network_used = True
+            try:
+                from collect_meta import api, gh_token
+                tok = gh_token()
+                blob = api(f"/repos/{meta['full_name'].split('/')[0]}/{meta['full_name'].split('/')[1]}"
+                           f"/contents/{pkg}?ref={snap.get('head_sha','')}", tok)
+                import base64
+                t = base64.b64decode(blob.get("content") or "").decode("utf-8", "replace")
+                if NET_EXEC.search(t): build_hits.append(f"net_exec:{pkg}")
+                if re.search(r'"(pre)?install"\s*:', t): build_hits.append(f"install_hook:{pkg}")
+            except Exception as e:
+                build_hits.append(f"package_json_fetch_failed:{type(e).__name__}")
+    # README 徽章交叉（v0.1.1 规则；优先读 selection_snapshot 冻结文本）
     readme_path = next((p for p, _ in paths if p.lower().startswith("readme.")), None)
     readme_txt = ""
     if readme_path:
-        import urllib.request
-        try:
-            from collect_meta import api, gh_token
-            blob = api(f"/repos/{meta['full_name']}/contents/{readme_path}"
-                       f"?ref={snap.get('head_sha','')}", gh_token())
-            import base64
-            readme_txt = base64.b64decode(blob.get("content") or "").decode("utf-8", "replace")
-        except Exception:
-            pass
+        frozen = os.path.join(frozen_root, readme_path)
+        if os.path.isfile(frozen):
+            try:
+                readme_txt = open(frozen, encoding="utf-8", errors="replace").read()
+            except Exception:
+                readme_txt = ""
+        else:
+            network_used = True
+            try:
+                from collect_meta import api, gh_token
+                blob = api(f"/repos/{meta['full_name']}/contents/{readme_path}"
+                           f"?ref={snap.get('head_sha','')}", gh_token())
+                import base64
+                readme_txt = base64.b64decode(blob.get("content") or "").decode("utf-8", "replace")
+            except Exception:
+                pass
     lic_api = (meta.get("license") or {}).get("spdx_id", "")
     badge = ""
     m = re.search(r"(?:license|licen[cs]e-)[-\]]+[!\[]?\(?[^\n]{0,80}", readme_txt or "",
@@ -168,6 +186,7 @@ def main():
         "signature_assets": any(SIGASSET.search(p) for p in low),
         "build_script_hits": build_hits,
         "tree_truncated": tree.get("truncated", False),
+        "network_used": network_used,
         "collected_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
     }
     with open(os.path.join(d, "scan.json"), "w", encoding="utf-8") as f:

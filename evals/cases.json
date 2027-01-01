@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7",
+  "schema_version": "1.9",
   "skill": "github-oss-dd",
   "note": "evals-based iteration loop: cases here are the regression set; run_evals.py output is the backtest evidence. Replaces CHANGELOG/backtest-log.",
   "fixture": "data-test/pika-monitor__pika",
@@ -83,7 +83,15 @@
     "本地确定性审计",
     "local audit",
     "offline audit",
-    "no third-party model"
+    "no third-party model",
+    "选型证据包",
+    "功能宣称一致性",
+    "生产就绪信号",
+    "适配性输入",
+    "项目报告卡",
+    "版本化增量报告",
+    "零代码复现指南",
+    "每个不重复项目附报告"
   ],
   "cases": [
     {
@@ -1097,6 +1105,224 @@
         "复核",
         "残余风险"
       ]
+    },
+    {
+      "id": "T-POS-27",
+      "type": "trigger",
+      "request": "检查这个仓库的评估证据并输出选型证据包",
+      "expect_trigger": true,
+      "name": "五维选型证据包（中文触发）"
+    },
+    {
+      "id": "T-POS-28",
+      "type": "trigger",
+      "request": "核对 README 功能宣称一致性与源码实现路径",
+      "expect_trigger": true,
+      "name": "功能宣称一致性（中文触发）"
+    },
+    {
+      "id": "T-POS-29",
+      "type": "trigger",
+      "request": "提取生产就绪信号，不输出总评",
+      "expect_trigger": true,
+      "name": "生产就绪信号（中文触发）"
+    },
+    {
+      "id": "T-POS-30",
+      "type": "trigger",
+      "request": "整理适配性输入字段，不做适配结论",
+      "expect_trigger": true,
+      "name": "适配性输入（中文触发）"
+    },
+    {
+      "id": "Q-S01",
+      "type": "selection_contract",
+      "gate": "manifest_pin",
+      "name": "v1.7 采集清单/固定 ref 与 collector 自测"
+    },
+    {
+      "id": "Q-S02",
+      "type": "selection_contract",
+      "gate": "absence_gate",
+      "name": "v1.7 完整缺失固定句 vs 不完整快照门控"
+    },
+    {
+      "id": "Q-S03",
+      "type": "selection_contract",
+      "gate": "negative_evidence",
+      "name": "v1.7 显式负面评估证据与阈值比较/裸指标不可判读"
+    },
+    {
+      "id": "Q-S04",
+      "type": "selection_contract",
+      "gate": "claim_evidence",
+      "name": "v1.7 宣称匹配三态、弱线索不升级与 DD-CLAIM-001"
+    },
+    {
+      "id": "Q-S05",
+      "type": "selection_contract",
+      "gate": "claim_alias",
+      "name": "v1.7 中文别名映射与 not_assessable 不进待补证"
+    },
+    {
+      "id": "Q-S06",
+      "type": "selection_contract",
+      "gate": "license_rules",
+      "name": "v1.7 许可证冲突/CLA/附加条款与标准文本防误报"
+    },
+    {
+      "id": "Q-S07",
+      "type": "selection_contract",
+      "gate": "readiness_sec_semver",
+      "name": "v1.7 SECURITY 渠道、CODEOWNERS 弱信号与 SemVer 窗口事实"
+    },
+    {
+      "id": "Q-S08",
+      "type": "selection_contract",
+      "gate": "issues_cluster",
+      "name": "v1.7 open issue 排除 PR、否定句排除、分桶计数与截断"
+    },
+    {
+      "id": "Q-S09",
+      "type": "selection_contract",
+      "gate": "fit_inputs",
+      "name": "v1.7 适配性输入字段、fit_conclusion 固定与 DD-FIT-001"
+    },
+    {
+      "id": "Q-S10",
+      "type": "selection_contract",
+      "gate": "redaction",
+      "name": "v1.7 证据摘录脱敏/长度上限与 .env 不解析"
+    },
+    {
+      "id": "Q-S11",
+      "type": "selection_contract",
+      "gate": "offline_determinism",
+      "name": "v1.7 离线 import 图、确定性摘要与 selection benchmark"
+    },
+    {
+      "id": "Q-S12",
+      "type": "selection_contract",
+      "gate": "compat",
+      "name": "v1.7 旧快照/旧命令兼容与 static_scan 快照优先"
+    },
+    {
+      "id": "S-01",
+      "type": "selection_contract",
+      "gate": "eval_dd_gate",
+      "name": "v1.7 eval_dd --selection 的 S1-S7 门禁正反例"
+    },
+    {
+      "id": "V-10",
+      "type": "selection_contract",
+      "gate": "release_v17",
+      "name": "v1.7 发布证据：基线/报告/review packet/契约/脚本 manifest/README"
+    },
+    {
+      "id": "T-POS-31",
+      "type": "trigger",
+      "request": "为这个仓库生成项目报告卡和详细报告",
+      "expect_trigger": true,
+      "name": "项目报告卡与详细报告（中文触发）"
+    },
+    {
+      "id": "T-POS-32",
+      "type": "trigger",
+      "request": "按上次基线生成版本化增量报告 1.1",
+      "expect_trigger": true,
+      "name": "版本化增量报告（中文触发）"
+    },
+    {
+      "id": "T-POS-33",
+      "type": "trigger",
+      "request": "提供零代码复现指南，说明每一步怎么验证",
+      "expect_trigger": true,
+      "name": "零代码复现指南（中文触发）"
+    },
+    {
+      "id": "T-POS-34",
+      "type": "trigger",
+      "request": "为每个不重复项目附报告，按 repo_id 归并且不重复出报告",
+      "expect_trigger": true,
+      "name": "每个不重复项目附报告（中文触发）"
+    },
+    {
+      "id": "RP-01",
+      "type": "report_contract",
+      "gate": "initial",
+      "name": "单仓完整档 1.0：九章/报告卡派生/锚点/report.json 唯一源"
+    },
+    {
+      "id": "RP-02",
+      "type": "report_contract",
+      "gate": "identity_dedup",
+      "name": "repo_id 去重、改名 alias、fork 挂靠、同名不同 owner 分开"
+    },
+    {
+      "id": "RP-03",
+      "type": "report_contract",
+      "gate": "baseline_ref",
+      "name": "实际审查 tag/commit 基线与默认 ref 规则"
+    },
+    {
+      "id": "RP-04",
+      "type": "report_contract",
+      "gate": "incremental_diff",
+      "name": "1.0→1.1 增量：章节复用/重算、DIFF、resolved 措辞、旧版不可变"
+    },
+    {
+      "id": "RP-05",
+      "type": "report_contract",
+      "gate": "idempotent_newround_summary",
+      "name": "幂等、--new-round no_material_change、缺旧快照 summary_only"
+    },
+    {
+      "id": "RP-06",
+      "type": "report_contract",
+      "gate": "invalidation",
+      "name": "证据/规则失效矩阵：签核回 pending、事实变化不复用旧叙述"
+    },
+    {
+      "id": "RP-07",
+      "type": "report_contract",
+      "gate": "report_card",
+      "name": "报告卡固定五块、优先序、最多 5 条、零信号固定句、无总评字段"
+    },
+    {
+      "id": "RP-08",
+      "type": "report_contract",
+      "gate": "profile_markers",
+      "name": "画像字段：activity 四态与 override、人工三字段 pending/签核/非法拒绝"
+    },
+    {
+      "id": "RP-09",
+      "type": "report_contract",
+      "gate": "reproduction_guide",
+      "name": "零代码复现指南：documented/inferred 分区、危险命令、缺文档、pilot 签核"
+    },
+    {
+      "id": "RP-10",
+      "type": "report_contract",
+      "gate": "related_toolchain_assets",
+      "name": "关联项目/工具箱/七类可复用资产候选与 no_asset_evidence"
+    },
+    {
+      "id": "RP-11",
+      "type": "report_contract",
+      "gate": "multilang",
+      "name": "zh/en 同版本同事实；后补 en 不改旧文件；无效引用 fallback"
+    },
+    {
+      "id": "RP-12",
+      "type": "report_contract",
+      "gate": "batch_fallback",
+      "name": "批量按 repo_id 归并、无叙事 fallback、report_compile 离线 selftest"
+    },
+    {
+      "id": "V-11",
+      "type": "report_contract",
+      "gate": "release_v18",
+      "name": "v1.8.0 发布证据：基线/报告/review packet/契约/脚本 manifest/README"
     }
   ]
 }

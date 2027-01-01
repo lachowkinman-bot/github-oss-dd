@@ -72,6 +72,21 @@ def main():
             print(f"  UNKNOWN-LIC {len(unk)}: {', '.join(unk[:6])}…")
     else:
         print("DEPS NOT_COLLECTED(未运行 scan_deps.py)")
+    sel = load(d, "selection.json")
+    if sel:
+        ds = sel.get("dd_summary") or {}
+        print(f"SELECTION completeness={sel.get('snapshot_completeness')} "
+              f"findings={len(sel.get('findings') or [])} gaps={len(sel.get('gaps') or [])} "
+              f"human_review_required={ds.get('human_review_required')}")
+        dims = ds.get("dimensions") or {}
+        if dims:
+            print("  DIMS " + " ".join(f"{k}={v.get('coverage')}" for k, v in dims.items()))
+        for f in (sel.get("findings") or [])[:8]:
+            ev = (f.get("evidence") or [{}])[0]
+            print(f"  {f.get('rule_id')} {f.get('severity')} {ev.get('path')}:{ev.get('line')} — {str(f.get('reason',''))[:100]}")
+        fit = (sel.get("modules") or {}).get("fit_inputs") or {}
+        if fit:
+            print(f"  FIT fit_conclusion={fit.get('fit_conclusion')} missing_inputs={(fit.get('missing_inputs') or [])}")
     print("NOTE 以上为机械层结论字段；红旗分级语义裁决由 LLM 按 validation-rules 完成。")
 
 

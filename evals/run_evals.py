@@ -26,6 +26,10 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 FIXTURE = ROOT / "data-test" / "pika-monitor__pika"
 SKILL_MD = ROOT / "SKILL.md"
 CASES = HERE / "cases.json"
@@ -512,6 +516,16 @@ def dispatch(case: dict, snap: Path, phrases: list, description: str):
         skill = SKILL_MD.read_text(encoding="utf-8")
         missing_skill = [s for s in case.get("skill_contains", []) if s not in skill]
         return (not missing and not missing_skill), f"参考缺={missing or '无'} 正文缺={missing_skill or '无'}"
+
+    # ---- v1.7.0 五维选型证据包契约 ----
+    if ctype == "selection_contract":
+        from selection_contract import run_gate
+        return run_gate(case.get("gate"), case)
+
+    # ---- v1.8.0 报告卡 / 详细报告 / 版本化增量报告契约 ----
+    if ctype == "report_contract":
+        from report_contract import run_gate
+        return run_gate(case.get("gate"), case)
 
     # ---- 输出质量（实际执行脚本）----
     if ctype != "output_quality":
