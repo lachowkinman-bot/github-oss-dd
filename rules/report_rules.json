@@ -1,0 +1,73 @@
+{
+  "schema_version": "report_rules.v1",
+  "version": "1.0",
+  "report_schema_version": "report.v1",
+  "narrative_template_version": "report-template.v1",
+  "activity": {"active_days": 180, "frozen_days": 365, "labels": ["active", "maintenance", "frozen", "unknown"]},
+  "card": {
+    "max_signals": 5,
+    "priority_groups": [
+      ["DD-LIC-002", "DD-LIC-004"],
+      ["DD-EVAL-002", "DD-PROD-002"],
+      ["DD-CLAIM-001"],
+      ["DD-FIT-001"]
+    ],
+    "no_signal_text": "未触发高优先级人工复核信号（不等于无风险）"
+  },
+  "allowed_markers": {
+    "completion_marker": ["complete", "partial", "demo", "unknown"],
+    "unfinished_demo_flag": ["yes", "no", "unknown"],
+    "maturity_levels": ["完美", "夯实", "中规中矩", "NPC", "拉完了"],
+    "maturity_axes": ["authenticity_reliability", "hype_component", "landing_maturity", "outcome_guidance"]
+  },
+  "reproduction": {
+    "section_terms": ["install", "installation", "quick start", "getting started", "setup", "usage", "run", "demo", "reproduce", "reproduction", "deploy", "安装", "快速开始", "使用", "运行", "复现", "部署"],
+    "max_steps": 25,
+    "max_command_chars": 500,
+    "safety_patterns": [
+      {"flag": "remote_script_pipe", "pattern": "(?i)(?:curl|wget)[^\\n|]*\\|\\s*(?:ba)?sh"},
+      {"flag": "sudo_admin", "pattern": "(?i)\\bsudo\\b|\\brunas\\b|管理员权限"},
+      {"flag": "global_install", "pattern": "(?i)(?:npm|pnpm|yarn)\\s+(?:add|install)\\s+-g\\b|pip\\s+install[^\\n]*--user"},
+      {"flag": "destructive_or_irreversible", "pattern": "(?i)\\brm\\s+-rf\\b|\\bdel\\s+/[sq]\\b|drop\\s+database|mkfs\\.|format\\s+c:"},
+      {"flag": "outbound_data", "pattern": "(?i)\\bcurl\\b[^\\n]*(?:-d|--data|-F|--upload-file)\\b"},
+      {"flag": "secret_literal", "pattern": "(?i)(?:api[_-]?key|token|secret)\\s*=\\s*['\"]?[A-Za-z0-9_\\-]{12,}"}
+    ],
+    "inferred_commands": [
+      {"basis": "pyproject.toml", "command": "python -m pip install -e ."},
+      {"basis": "setup.py", "command": "python -m pip install -e ."},
+      {"basis": "package.json", "command": "npm install"},
+      {"basis": "docker-compose.yml", "command": "docker compose up"},
+      {"basis": "compose.yml", "command": "docker compose up"},
+      {"basis": "Dockerfile", "command": "docker build ."}
+    ]
+  },
+  "asset_patterns": {
+    "code_design": ["(^|/)(src|lib|pkg|app)/.+\\.(py|ts|tsx|js|go|rs|java|kt)$"],
+    "scripts": ["(^|/)(scripts|bin|tools)/.+\\.(py|sh|bash|js|ts|rb|go)$", "(^|/)Makefile$"],
+    "methodology": ["(?i)(methodology|playbook|how[-_]?to|process|sop|runbook)[^/]*\\.(md|txt|rst)$"],
+    "architecture_mechanism": ["(?i)(architecture|mechanism|blueprint|design|orchestrat)[^/]*\\.(md|json|ya?ml|py|ts|js)$"],
+    "rules": ["(^|/)rules?/.*", "(^|/)(rules?|policy|guideline|convention)[^/]*\\.(md|json|ya?ml|toml|txt|cfg)$"],
+    "verification_independent_review": ["(^|/)(tests?|specs?|audit|checks?|validators?|review)/", "(?i)(test|spec|audit|review|validator|lint)[^/]*\\.(py|js|ts|sh|md|ya?ml)$", "^\\.github/workflows/"],
+    "isolation_anti_contamination": ["(?i)(sandbox|isolation|quarantine|allowlist|denylist|secret[-_]?scan|pre[-_]?commit|firewall|\\.gitignore|dockerfile|compose)"]
+  },
+  "tool_categories": {
+    "shell_cli": ["bash", "shell", "zsh", "powershell", "cli", "terminal"],
+    "http_fetch": ["curl", "wget", "requests", "httpx", "axios", "httpie"],
+    "browser_automation_computer_use": ["playwright", "selenium", "puppeteer", "browser-use", "computer-use"],
+    "web_discovery_scraping": ["scrapy", "beautifulsoup", "serp", "tavily", "firecrawl", "crawler", "scraper", "sitemap", "ai-scraper"],
+    "feed": ["rss", "atom", "json feed", "feedparser"],
+    "webhook_messaging": ["webhook", "slack", "discord", "telegram", "lark", "feishu"],
+    "tts_audio": ["tts", "elevenlabs", "whisper", "speech", "audio"],
+    "media": ["ffmpeg", "pillow", "opencv", "image", "video", "crop", "cut", "caption"],
+    "search": ["search", "serp", "elasticsearch", "meilisearch", "tavily"],
+    "generation": ["openai", "anthropic", "llm", "generate", "generation", "dashscope", "qwen"],
+    "analysis_audit": ["audit", "analysis", "pytest", "ruff", "eslint", "mypy", "coverage", "validator"],
+    "document_rw": ["markdown", "pdf", "docx", "read", "write", "create"],
+    "orchestration": ["planner", "workflow", "agent", "langgraph", "crewai", "dify"],
+    "source_control": ["git", "clone", "github"],
+    "build": ["docker", "makefile", "build", "pip", "npm"]
+  },
+  "self_reported_cert_patterns": [
+    "SOC 2", "SOC2", "ISO 27001", "ISO/IEC 27001", "ISO 27017", "ISO 27018", "PCI DSS", "HIPAA", "FedRAMP"
+  ]
+}
