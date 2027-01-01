@@ -1,6 +1,6 @@
 ---
 name: github-oss-dd
-description: "github-oss-dd — GitHub 开源项目/仓库/第三方库的供应链尽调（OSS supply-chain due diligence / dependency risk assessment）：逐仓产出带证据引用的风险清单——依赖与构建脚本投毒、间接依赖与许可分区、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染义务、红/黄/绿红旗分级与待补证清单。中文触发：尽调、供应链、依赖安全评估、能不能用于生产、依赖有没有风险、这个项目还活着吗、许可证合规、star 异常甄别、维护者画像、fork/镜像仓调查、能不能商用、选型对比、全盘复盘、所有项目、哪些项目能用、营销噱头、真实性评级、新增项目、重复项目、重大更新、生命周期、新增内容、去重、定期复盘、工作流复盘、定期交接、技能迭代、review-revision、复用边界、资产索引、组合图、组合图谱、组合本体、本体图谱、Token 治理、互补推荐、全量 tarball 补采、四层重锁、独立模型审计、审计上下文隔离、GOAL 最终版规划、可复用脚本沉淀、cap exception、full-tarball recollect / full-tarball relock / four-layer relock / independent model audit、任务分级路由、token 治理策略、review packet、数据治理、脚本 manifest、环境兼容矩阵、workflow_review、自审、本地审计、无第三方模型、没有第三方模型、本地确定性审计、local audit、offline audit、no third-party model；用户问「这个 repo 能不能用于生产」「这个依赖有没有风险」「这个项目还活着吗」时即使没说「尽调」也要触发。English triggers: due diligence on a GitHub repo / open-source dependency, OSS supply-chain risk, is this dependency safe for production / commercial use, license compliance and copyleft contagion, maintainer bus factor and activity check, fake star / star anomaly detection, fork/mirror investigation, portfolio review, which projects are production-ready, marketing hype, duplicate repo, major update, periodic retrospective, handoff, workflow review, skill iteration, reuse boundary, asset index, composition graph, reuse graph, token governance. 不触发：泛泛的编程问答、与尽调无关的代码编写或重构、非 GitHub 生态的版本升级咨询。 协议/检索：Apache-2.0（LICENSE + NOTICE）；GitHub API/CLI 可检索关键词含 github-oss-dd、supply-chain due diligence、license compliance、复用边界、资产索引、组合图谱、Token 治理。非作者本人用于分发或商用必须明显注明出处与作者署名（lachowkinman-bot · https://github.com/lachowkinman-bot/github-oss-dd）。"
+description: "github-oss-dd — GitHub 开源项目/仓库/第三方库的供应链尽调（OSS supply-chain due diligence / dependency risk assessment）：逐仓产出带证据引用的风险清单——依赖与构建脚本投毒、间接依赖与许可分区、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染义务、红/黄/绿红旗分级与待补证清单。中文触发：尽调、供应链、依赖安全评估、能不能用于生产、依赖有没有风险、这个项目还活着吗、许可证合规、star 异常甄别、维护者画像、fork/镜像仓调查、能不能商用、选型对比、全盘复盘、所有项目、哪些项目能用、营销噱头、真实性评级、新增项目、重复项目、重大更新、生命周期、新增内容、去重、定期复盘、工作流复盘、定期交接、技能迭代、review-revision、复用边界、资产索引、组合图、组合图谱、组合本体、本体图谱、Token 治理、互补推荐、全量 tarball 补采、四层重锁、独立模型审计、审计上下文隔离、GOAL 最终版规划、可复用脚本沉淀、cap exception、full-tarball recollect / full-tarball relock / four-layer relock / independent model audit、任务分级路由、token 治理策略、review packet、数据治理、脚本 manifest、环境兼容矩阵、workflow_review、自审、本地审计、无第三方模型、没有第三方模型、本地确定性审计、local audit、offline audit、no third-party model、选型证据包、评估证据存在性、功能宣称一致性、生产就绪信号、适配性输入、项目报告卡、详细尽调报告、版本化增量报告、零代码复现指南、每个不重复项目附报告；用户问「这个 repo 能不能用于生产」「这个依赖有没有风险」「这个项目还活着吗」时即使没说「尽调」也要触发。English triggers: due diligence on a GitHub repo / open-source dependency, OSS supply-chain risk, is this dependency safe for production / commercial use, license compliance and copyleft contagion, maintainer bus factor and activity check, fake star / star anomaly detection, fork/mirror investigation, portfolio review, which projects are production-ready, marketing hype, duplicate repo, major update, periodic retrospective, handoff, workflow review, skill iteration, reuse boundary, asset index, composition graph, reuse graph, token governance, selection evidence pack, claim-source consistency, production readiness signals, fit inputs, project report card, detailed due-diligence report, versioned incremental report, zero-code reproduction guide. 不触发：泛泛的编程问答、与尽调无关的代码编写或重构、非 GitHub 生态的版本升级咨询。 协议/检索：Apache-2.0（LICENSE + NOTICE）；GitHub API/CLI 可检索关键词含 github-oss-dd、supply-chain due diligence、license compliance、复用边界、资产索引、组合图谱、Token 治理。非作者本人用于分发或商用必须明显注明出处与作者署名（lachowkinman-bot · https://github.com/lachowkinman-bot/github-oss-dd）。"
 license: Apache-2.0
 compatibility: Python>=3.10（脚本 stdlib-only，无 pip 依赖）；必需 bin: python3；任一 bin:
   gh 或 curl；可选 bin: git/browser-use/7z/opencode；可选 env: GH_TOKEN/GITHUB_TOKEN/HTTPS_PROXY
@@ -65,10 +65,12 @@ Based on github-oss-dd by lachowkinman-bot — https://github.com/lachowkinman-b
 - `references/review-revision.md` — 无第三方审计的 review-revision：review packet 模板、确定性自审与「自审（确定性）·未达独立审计强度」审计降级阶梯。
 - `references/local-audit-no-third-party.md` — 本地确定性审计（v1.6）：无第三方模型/离线场景，`local_audit.py` + 规则 + hooks + 合成基准（precision/recall/F1/FPR）+ 确定性摘要 + 脱敏/路径约束；L1/L2 标注。
 - `references/dd-issue-ledger.md` — 尽调问题与解决方法经验沉淀（INC-01..INC-13）：根因 → 处理 → 落点脚本 → 回归用例。
+- `references/selection-evidence.md` — 五维选型证据包（v1.7）：collect_selection 只读固化快照 → selection_scan 离线确定性证据 → selection.json / DD-* findings / fit_conclusion=not_provided；含 DD-LIC-001..004、DD-CLAIM-001、DD-EVAL-001..002、DD-PROD-001..002、DD-FIT-001。
+- `references/report-contract.md` — 报告卡 + 九章详细尽调报告 + 版本化增量报告（v1.8）：report_compile.py 离线编译 report.v1、事实/叙述双层哈希复用/失效、DIFF、人工签核 profile/pilot、零代码复现指南、关联项目/工具箱/七类可复用资产候选、多语言与批量按 repo_id。
 - `references/full-catalog-relock-audit.md` — 全量目录重锁与独立模型审计契约（v1.4）：全量 tarball 补采、200MB / 20,000 文件上限与 `raw_sparse_cap_exception`、四层重锁时序、`pilot-fixture` 标注、独立模型审计隔离（不传主任务上下文）、GF-01..GF-08 最终版 GOAL 规划与脚本沉淀校验。
 - `references/reuse-graph-contract.md` — 复用 / 组合本体契约（v1.3）：四层 `reuse_boundary` / `asset_index` / `composition_graph` / `token_governance`、fail-closed 与证据引用、许可传播、Token 治理、单页四问与月度四层指标。
-- `scripts/` — 确定性脚本（probe / collect_meta / static_scan / scan_deps / crosscheck /
-  present / eval_dd / local_audit）；以及 v1.4 可跨项目复用的审计工具 `run_model_audit.py`、`build_compact_audit_packs.py`、`record_final_model_audits.py`、`check_relock_deliverables.py`、`workflow_review.py`。
+- `scripts/` — 确定性脚本（probe / collect_meta / collect_selection / static_scan / scan_deps / crosscheck /
+  present / eval_dd / local_audit / selection_scan / report_compile）；以及 v1.4 可跨项目复用的审计工具 `run_model_audit.py`、`build_compact_audit_packs.py`、`record_final_model_audits.py`、`check_relock_deliverables.py`、`workflow_review.py`。
 - `rules/local_audit_rules.json` — 本地审计规则（密钥/注入/敏感文件名/版权提示/阈值）；`hooks/pre-commit` + `hooks/README.md` — 离线本地提交钩子示例。
 - `assets/` — 输出表格模板（阶段 7 填写）。
 - `evals/` — 触发、输出质量、组合模式与治理契约用例 + `run_evals.py` 执行器（含 `X-01`..`X-06` 本地审计契约）。
@@ -104,6 +106,26 @@ Based on github-oss-dd by lachowkinman-bot — https://github.com/lachowkinman-b
 - **阶段 7 输出与自检**：填写 `assets/` 表格；运行 `scripts/present.py <快照目录>` 生成紧凑
   摘要（只含结论字段，省 token）；运行 `scripts/eval_dd.py <报告.md>` 自检 E1–E8，FAIL
   必须修复后重跑至全 PASS。
+
+## 五维选型证据包（v1.7）
+
+- 采集（唯一联网、只读）：`python -I scripts/collect_selection.py <快照目录> [--ref auto|tag|commit]` → `selection_snapshot/`（manifest + 冻结文本 + issues/releases API 快照）；tarball 优先，超限/失败退回白名单并标 `partial`。
+- 离线分析（零网络、零执行、零 LLM）：`python -I scripts/selection_scan.py <快照目录>` → `selection.json`（`selection.v1`），产出 `license_evidence`、`claim_evidence`、`eval_evidence_presence`、`readiness_signals`、`fit_inputs`、`findings`、`gaps`、`dd_summary`、`deterministic_sha256`。
+- 证据门控：`snapshot_completeness` 取 `full / partial / not_collected`；`partial` 不输出缺失固定句、`not_found`、`not_evidenced` 或缺失类 finding。
+- 规则：`DD-LIC-001..004`（许可证缺失/来源不一致/CLA-DCO/附加条款）、`DD-CLAIM-001`（宣称低匹配待人工确认）、`DD-EVAL-001..002`（评估基础不足/显式负面评估证据）、`DD-PROD-001..002`（安全政策渠道/issue 关键词候选）、`DD-FIT-001`（适配性输入不完整）；新增 `DD-*` 规则在 v1.7 最高 WARN。
+- `fit_inputs.fit_conclusion` 永远为 `not_provided`；不输出法律裁定、成熟度等级、生产就绪结论或适配性结论；`selection.json` 不使用 `assessment_maturity`。
+- 自检与基准：`python -I scripts/selection_scan.py --selftest`、`python -I scripts/selection_scan.py --benchmark`；`local_audit.py --benchmark` 保持原基准不变。
+- 报告门禁：`python -I scripts/eval_dd.py <report.md> --selection <selection.json>` 在 E1–E8 后追加 S1–S7（schema、证据引用、完整性门控、禁止总评/适配结论、离线标志、finding 形状、dd_summary 一致性）；不带 `--selection` 保持旧行为。
+
+## 报告卡 + 九章详细报告 + 版本化增量报告（v1.8）
+
+- 离线编译（零网络、零 LLM、不执行目标代码）：`python -I scripts/report_compile.py <快照目录> --reports-root <报告根> [--new-round] [--lang zh,en] [--narrative-dir <目录>] [--review <json>]`；批量 `--batch-root <快照根>`；自测 `--selftest`；重建状态 `--rebuild-state <档案目录>`。
+- 产物：`<reports_root>/<repo_id>/v1.0|v1.1/…/{report.json, narratives.<lang>.json, REPORT.md/REPORT.en.md, DIFF.md}` + `state.json`/`events.jsonl`/`LATEST.json`；旧版本字节不可变。
+- 版本：初始 1.0；幂等重复编译不升版；证据/规则/模板/签核/修订/显式 `--new-round` 才递增 minor；同版可后补语言而不改 `report.json`；`DIFF.md` 自 1.1 起；缺上一版原始快照 `diff_scope=summary_only`。
+- 报告卡：固定五块、最多 5 条高优先级人工复核信号（既有 RED→`DD-LIC-002/004`→`DD-EVAL-002/DD-PROD-002`→`DD-CLAIM-001`→`DD-FIT-001`），无总分/适配结论；九章 S1–S9。
+- 人工边界：`completion_marker`/`maturity_marker`（portfolio 四轴+五档）/`unfinished_demo_flag` 默认 `pending`，需 `--review` 绑定 `profile_evidence_hash`；复现试点需绑定 `reproduction_basis_hash`，仅 `pilot_verified` 后允许“已验证/可复现同等效果”；证据变化自动失效回 `pending`。
+- 复现指南：`documented` 文档代码块逐字引用 + `inferred_unverified` 候选分区；危险命令 `safety_flags`；无文档 `insufficient_documentation`；复用资产候选不得自动称 `human_verified`，无证据 `no_asset_evidence`。
+- 叙事：可由执行代理/人工基于冻结证据提供 `narrative.<lang>.json`（带 `evidence_refs`）；无叙事时输出完整确定性 fallback；无效引用 fallback 并记入 `narrative_validation_errors`；不设模型调用。
 
 ## 组合 / 全盘模式（portfolio mode）
 

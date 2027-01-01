@@ -214,7 +214,29 @@ data-test/                     pika 真实缓存夹具
 - 如权利人认为仓库内容侵权，请通过 GitHub 仓库 issue 或 GitHub 官方通知渠道联系我们，我们会核实并尽快下架/替换相关内容；不提供任何绕过 DRM 或侵犯版权的方法。
 - 引用/再分发请保留 `LICENSE`、`NOTICE` 与署名（见上）。
 
+## 五维选型证据包（v1.7）
+
+- 采集（唯一联网、只读 GitHub）：`python -I scripts/collect_selection.py <快照目录> [--ref auto|tag|commit]` → `selection_snapshot/`（manifest + 冻结文本 + issues/releases API 快照）；在 200MB / 20,000 blob 内优先 tarball，超限/失败退回白名单 API 并标 `partial`。
+- 离线分析（零网络、零执行、零 LLM）：`python -I scripts/selection_scan.py <快照目录>` → `selection.json`（`selection.v1`），含 `license_evidence`、`claim_evidence`、`eval_evidence_presence`、`readiness_signals`、`fit_inputs`、`findings`、`gaps`、`dd_summary`、`deterministic_sha256`。
+- 规则：`DD-LIC-001..004`、`DD-CLAIM-001`、`DD-EVAL-001..002`、`DD-PROD-001..002`、`DD-FIT-001`；新增 DD 规则仅 INFO/WARN，不自动 RED。`fit_inputs.fit_conclusion` 永远为 `not_provided`；不输出 `assessment_maturity`。
+- 完整性门控：`full / partial / not_collected`；`partial` 快照不输出缺失固定句、`not_found`、`not_evidenced` 或缺失类 finding。
+- 自检/基准：`python -I scripts/selection_scan.py --selftest`、`python -I scripts/selection_scan.py --benchmark`；`local_audit.py --benchmark` 保持原安全/注入/版权基准不变。
+- 报告门禁：`python -I scripts/eval_dd.py <report.md> --selection <selection.json>` 追加 S1–S7 检查；不带 `--selection` 时 E1–E8 行为不变。
+- 契约见 [`references/selection-evidence.md`](references/selection-evidence.md)。
+
+## 报告卡 + 详细报告 + 版本化增量报告（v1.8）
+
+- 离线编译（零网络、零 LLM、不执行目标代码）：`python -I scripts/report_compile.py <快照目录> --reports-root <报告根> [--new-round] [--lang zh,en] [--narrative-dir <目录>] [--review <json>]`。
+- 每个唯一 `repo_id` 形成不可变版本链 `1.0 → 1.1 → 1.2 …`：`report.json`（`report.v1`）、`narratives.<lang>.json`、`REPORT.md`/`REPORT.en.md`、`DIFF.md`（1.1 起）、`state.json`、`events.jsonl`、`LATEST.json`。
+- 一页报告卡（固定五块、最多 5 条高优先级人工复核信号、无总分/适配结论）+ 九章详细报告：身份与许可、报告卡、五维供应链证据、零代码复现指南、已知负面证据 vs 待验证风险、关联项目与工具箱、七类可复用资产候选、画像标记与签核、版本差异。
+- 事实/叙述双层哈希复用；缺上一版原始快照时 `diff_scope=summary_only`；`resolved` 只表示“本版未再触发”。人工签核（`profile`/`pilot`）与修订生成新的不可变版本，旧版不覆盖；绑定哈希不符 fail-closed；未签核画像保持 `pending`。
+- 无叙事文件时输出完整确定性 fallback；无效叙述证据引用会 fallback 并记录错误。只有真实 `pilot_verified` 签核后才允许“已验证/可复现同等效果”措辞；复用资产候选不会自动升级为 `human_verified`。
+- 批量：`--batch-root` 为每个唯一 `repo_id` 输出报告；fork/upstream 别名挂靠既有档案；同名不同 owner 分开。`--selftest` 验证离线 import、幂等、同版加语言、增量复用/diff、签核与状态重建。
+- 契约见 [`references/report-contract.md`](references/report-contract.md)。
+
 ## 版本
+
+- v1.7.0（2027-01-01）——五维选型证据包：`collect_selection.py`、`selection_scan.py`、DD-* 规则、S1–S7 报告门禁、95 个 evals、合成选择基准；新增 DD 规则仅 INFO/WARN，L1 确定性自审。
 
 - v1.6.0（2026-12-24）——本地确定性审计（无第三方模型）：`local_audit.py` + 规则 + hooks + 合成基准（precision/recall/F1/FPR）+ 双语 README + 尽调问题经验沉淀（INC-01..INC-13）；无第三方模型亦可离线交付 L1/L2。
 - v1.5.1（2026-12-23）——评审 v3 补丁：实际 review packet（v1.5.0/v1.5.1）、workflow_review 实际校验、阶段级工作流复盘、成功率对比与 benchmark 实测证据（69/69 PASS）。
@@ -225,3 +247,4 @@ data-test/                     pika 真实缓存夹具
 见 `assets/CHANGELOG.md`。
 
 许可：Apache License 2.0（`LICENSE`）；版权、作者/来源署名与再分发要求见 `NOTICE`。
+- v1.8.0（2027-01-01）——报告卡 + 九章详细报告 + 版本化增量报告：`report_compile.py`、`report_rules.json`、`report.v1`、章节复用/失效、diff、人工签核、多语言、17 个新 evals（112/112）；L1 确定性自审。

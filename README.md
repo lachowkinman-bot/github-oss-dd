@@ -177,7 +177,29 @@ data-test/                                   minimal pika public metadata fixtur
 
 For periodic retrospective, handoff, workflow review, or skill iteration, follow [`references/workflow-governance.md`](references/workflow-governance.md): weekly incremental scan + handoff, monthly portfolio retrospective + workflow review-revision, quarterly skill iteration review, event triggers (eval FAIL, missing source, new risk pattern, user restart). Handoffs must record `snapshot_id`, Evals, human sign-off, open items, and next actions; never fabricate sign-off. All seven loops must PASS before claiming a healthy workflow.
 
+## Five-dimension selection evidence pack (v1.7)
+
+- Collect (read-only GitHub; the only network step): `python -I scripts/collect_selection.py <snapshot-dir> [--ref auto|tag|commit]` → `selection_snapshot/` (manifest + frozen text files + issues/releases API snapshots). Full tarball first within 200MB / 20,000 blobs; fallback to whitelist API text marked `partial`.
+- Analyze offline (no network, no execution, no LLM): `python -I scripts/selection_scan.py <snapshot-dir>` → `selection.json` (`selection.v1`) with `license_evidence`, `claim_evidence`, `eval_evidence_presence`, `readiness_signals`, `fit_inputs`, `findings`, `gaps`, `dd_summary` and `deterministic_sha256`.
+- Rules: `DD-LIC-001..004`, `DD-CLAIM-001`, `DD-EVAL-001..002`, `DD-PROD-001..002`, `DD-FIT-001`; new DD rules are INFO/WARN only (never auto RED). `fit_inputs.fit_conclusion` is always `not_provided`; `assessment_maturity` is never emitted.
+- Completeness gate: `full` / `partial` / `not_collected`; partial snapshots never emit absence phrases, `not_found`, `not_evidenced` or absence findings.
+- Self-check / benchmark: `python -I scripts/selection_scan.py --selftest`, `python -I scripts/selection_scan.py --benchmark`; `local_audit.py --benchmark` keeps its existing security/injection/copyright benchmark unchanged.
+- Report gate: `python -I scripts/eval_dd.py <report.md> --selection <selection.json>` appends S1–S7 checks; without `--selection` old E1–E8 behavior is unchanged.
+- Contract: [`references/selection-evidence.md`](references/selection-evidence.md).
+
+## Report card, detailed report and versioned incremental reports (v1.8)
+
+- Compile offline (zero network, zero LLM, no target execution): `python -I scripts/report_compile.py <snapshot-dir> --reports-root <reports-root> [--new-round] [--lang zh,en] [--narrative-dir <dir>] [--review <json>]`.
+- Each unique `repo_id` gets an immutable version chain `1.0 → 1.1 → 1.2 …` with `report.json` (`report.v1`), `narratives.<lang>.json`, `REPORT.md`/`REPORT.en.md`, `DIFF.md` (1.1+), `state.json`, `events.jsonl` and `LATEST.json`.
+- One-page report card (fixed five blocks, max 5 priority human-review signals, no overall score/fit verdict) + nine detailed chapters: identity/license, card, supply-chain evidence, zero-code reproduction guide, known negative evidence vs pending risks, related projects/toolbox, seven candidate reusable-asset categories, profile markers/sign-off, version diff.
+- Reuse/invalidation by fact/narrative hashes; `summary_only` when the previous raw snapshot is unavailable; `resolved` only means “not re-triggered in this version”. Human sign-off (`profile`/`pilot`) and revisions create new immutable versions; stale bound hashes fail closed; unsigned markers stay `pending`.
+- Without narrative files, the compiler emits deterministic fallback summaries; invalid narrative evidence refs fall back and are logged. `pilot_verified` is required before any “verified/equivalent” wording; reuse-asset candidates are never auto-promoted to `human_verified`.
+- Batch: `--batch-root` compiles one report per unique `repo_id`; fork/upstream aliases attach to the existing archive; same name with a different owner is separate. `--selftest` verifies offline imports, idempotence, language addition, incremental reuse/diff, sign-off and state rebuild.
+- Contract: [`references/report-contract.md`](references/report-contract.md).
+
 ## Version
+
+- v1.7.0 (2027-01-01) — five-dimension selection evidence pack: `collect_selection.py`, `selection_scan.py`, DD-* rules, S1–S7 report gates, 95 evals, synthetic selection benchmark; only INFO/WARN for new DD rules and L1 deterministic self-audit.
 
 - v1.6.0 (2026-12-24) — offline local deterministic audit (no third-party model): `local_audit.py` + rules + hooks + synthetic benchmark (precision/recall/F1/FPR) + deterministic digest + bilingual README (English home, Chinese `README.zh-CN.md`) + issue ledger INC-01..INC-13.
 - v1.5.1 (2026-12-23) — review v3 patch: actual review packets, real `workflow_review` checks, stage-level retrospective, success-rate comparison, measured benchmarks (69/69 PASS).
@@ -188,3 +210,4 @@ For periodic retrospective, handoff, workflow review, or skill iteration, follow
 See [`assets/CHANGELOG.md`](assets/CHANGELOG.md) for the full history.
 
 License: Apache License 2.0 (`LICENSE`); see `NOTICE` for copyright, author/source attribution, and redistribution requirements.
+- v1.8.0（2027-01-01）——报告卡 + 九章详细报告 + 版本化增量报告：`report_compile.py`、`report_rules.json`、`report.v1`、章节复用/失效、diff、人工签核、多语言、17 个新 evals（112/112）；L1 确定性自审。

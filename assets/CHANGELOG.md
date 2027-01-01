@@ -1,6 +1,34 @@
 # CHANGELOG — github-oss-dd
 > 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
 
+## v1.8.0 — 2027-01-01（报告卡 + 九章详细尽调报告 + 版本化增量报告）
+
+**问题**：v1.7.0 只有证据内核与摘要，缺少可交付的报告卡、九章详报、零代码复现指南、关联项目/工具箱/可复用资产，以及按用户尽调轮次演进的不可变版本链与只重算受影响章节的增量机制。
+
+**修改**：
+- 新增 `scripts/report_compile.py`（stdlib-only、零网络、零 LLM、不执行目标代码）：`report.v1` 九章（S1–S9）、报告卡五块/最多 5 条优先信号、画像字段与哈希绑定签核、零代码复现指南（documented vs inferred_unverified、安全 flags、`pilot_verified` 门控）、关联项目/工具箱、七类可复用资产候选、多语言同版本、`--batch-root` 按 `repo_id` 归并、`--new-round`、`--review`、`--rebuild-state`、`--selftest`。
+- 新增 `rules/report_rules.json`（活动性 180/365 天、卡片优先序、允许画像值、复现安全模式、inferred 命令、资产模式、工具类别）；`references/report-contract.md`。
+- 版本：`v1.0 → v1.1 …` 数值排序；旧版不可变；幂等重跑不升版；`DIFF.md` 含 added/resolved/persisting，`resolved` 固定谨慎措辞；缺上一版原始快照 `diff_scope=summary_only`；事实/叙述双层哈希复用与失效矩阵；同版后补语言不改 `report.json` 不升版。
+- 签核：`profile`/`pilot` 需匹配 `bound_hash`，非法/过期拒绝；签核/修订生成新版本，证据变化自动失效回 `pending`；`activity_fact` 自动 + override 保留 auto_label。
+- evals schema 1.9：新增 17 用例（`T-POS-31..34`、`RP-01..RP-12`、`V-11`），总数 95→**112**，触发词 84→**88**；`workflow_review.py` 阈值/必需文件更新至 112/88 与 v1.8 产物。
+- 文档/发布：双语 README、`SKILL.md`、`references/script-manifests.md`、`assets/iteration-review-v6-baseline.md`、`assets/iteration-review-v6-report.md`、`assets/review-packet-v1.8.0.md`、`assets/release-notes-v1.8.0.md`。
+
+**验证**：evals **112/112 PASS**；`report_compile.py --selftest` **12/12 PASS**；v1.7 门禁不退化（evals 旧 95、selection_scan 16/16 与 benchmark、collect_selection 12/12、local_audit 15/15 与 benchmark、eval_dd 8/8、workflow_review 7/7、check_relock selftest）；L1 确定性自审，未伪造独立审计/真实试点/真人签核。
+
+## v1.7.0 — 2027-01-01（五维尽调选型证据包：采集/离线分析/DD-* 规则/S1–S7 门禁）
+
+**问题**：v1.6.0 缺少许可证附加条款/CLA/多源一致性、README 功能宣称与源码一致性、评估证据存在性（含负面证据）、生产就绪信号与适配性输入字段；不能把五维框架落成离线确定性证据。
+
+**修改**：
+- 新增 `scripts/collect_selection.py`（只读 GitHub；`--ref auto|tag|commit`；tarball 优先/白名单回退；manifest/sha256/截断原因；issues 排除 PR 分页；release 窗口；`--selftest` 12/12）。
+- 新增 `scripts/selection_scan.py` + `scripts/selection_checks/*`（stdlib-only、零网络、零执行、零 LLM；`selection.v1` 五维模块、`evidence_index`、`findings`、`gaps`、`dd_summary`、`deterministic_sha256`；`--selftest` 16/16；`--benchmark` 合成夹具）。
+- 新增 `rules/selection_rules.json` 与 `references/selection-evidence.md`；新增 10 条 `DD-*` 规则（最高 WARN）：`DD-LIC-001..004`、`DD-CLAIM-001`、`DD-EVAL-001..002`、`DD-PROD-001..002`、`DD-FIT-001`。
+- `static_scan.py` 快照优先并记录 `network_used`；`present.py` 追加 SELECTION 摘要；`eval_dd.py --selection` 追加 S1–S7；`workflow_review.py` 阈值更新至 95/84 与 v1.7 产物。
+- `evals` schema 1.8：77→95 用例（`T-POS-27..30`、`Q-S01..S12`、`S-01`、`V-10`），触发词 80→84；`local_audit.py --benchmark` 保持原基准，DD 夹具进入 `selection_scan.py --benchmark`。
+- 文档/发布：双语 README、脚本 manifest、`assets/selection-pilot-review-template.md`、`assets/iteration-review-v5-baseline.md`、`assets/iteration-review-v5-report.md`、`assets/review-packet-v1.7.0.md`、`assets/release-notes-v1.7.0.md`。
+
+**验证**：evals 95/95 PASS；collect_selection selftest 12/12；selection_scan selftest 16/16、benchmark precision/recall/F1=1.0000 FPR=0.0000 claim_f1=1.0000（合成）；local_audit selftest 15/15 与 benchmark 1.0000/0.0000 不退化；eval_dd 8/8；eval_dd --selection 15/15；workflow_review 7/7；check_relock selftest PASS；L1 确定性自审。
+
 ## v1.6.0 — 2026-12-24（本地确定性审计（无第三方模型）+ 问题经验沉淀 + 双语 README + 版权/风险控制）
 
 **问题**：目标机没有第三方模型或模型限额/离线/隐私受限时，缺少统一的本地确定性审计通道（离线、脱敏、路径约束、合成基准校准、确定性摘要、hook）；真实增量尽调中识别的问题（快照重锁、计数基线漂移、P1 账本同步、机械层追加、未触发仓 P2 保留、候选覆盖、文件移动去重、签核快照、阶段报告依赖、Token 质量门、缺失模型降级、脱敏/注入、版权合规）未沉淀到技能；README 仅中文且缺少版权/合规风险控制说明。
