@@ -1,0 +1,249 @@
+{
+  "schema_version": "selection_rules.v1",
+  "version": "1.0",
+  "limits": {
+    "max_excerpt_chars": 160,
+    "max_claim_tokens": 24,
+    "max_claims": 40,
+    "max_source_file_bytes": 524288,
+    "max_source_files": 4000
+  },
+  "excluded_dirs": [
+    ".git", ".hg", ".svn", "node_modules", "vendor", "vendors", "third_party",
+    "third-party", "generated", "gen", "dist", "build", "out", "target",
+    "coverage", ".venv", "venv", "__pycache__", ".tox", ".mypy_cache",
+    ".pytest_cache", "site-packages", "archived", "archive", "fixtures", "fixture"
+  ],
+  "source_extensions": [
+    ".py", ".pyi", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".go", ".rs",
+    ".java", ".kt", ".kts", ".scala", ".rb", ".php", ".c", ".h", ".cc", ".cpp",
+    ".hpp", ".cs", ".swift", ".sh", ".bash", ".ps1", ".lua", ".r", ".jl",
+    ".ex", ".exs", ".dart", ".vue", ".svelte", ".sql", ".proto", ".graphql"
+  ],
+  "config_extensions": [
+    ".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf", ".env",
+    ".properties", ".xml", ".gradle", ".tf", ".tfvars"
+  ],
+  "config_basenames": [
+    "Dockerfile", "Makefile", "Containerfile", "Procfile", "requirements.txt",
+    ".env.example", ".env.sample", ".env.template"
+  ],
+  "claim_headings_exclude": [
+    "install", "installation", "quick start", "quickstart", "getting started",
+    "license", "licence", "contributing", "contribution", "faq", "frequently asked",
+    "changelog", "change log", "citation", "acknowledg", "roadmap", "development",
+    "testing", "tests", "community", "support", "security", "table of contents",
+    "contents", "links", "references", "credits", "sponsor", "star history",
+    "安装", "快速开始", "许可证", "许可", "贡献", "常见问题", "更新日志", "引用",
+    "致谢", "路线图", "开发", "测试", "社区", "安全", "目录", "链接", "参考", "赞助"
+  ],
+  "claim_feature_verbs": [
+    "support", "supports", "provide", "provides", "generate", "generates", "build",
+    "builds", "deploy", "deploys", "search", "retrieve", "retrieval", "manage",
+    "index", "compile", "sync", "extract", "convert", "validate", "monitor", "run",
+    "execute", "create", "edit", "automate", "integrate", "visualize", "analyze",
+    "track", "embed", "embedding", "rank", "rerank", "schedule", "orchestrate",
+    "支持", "提供", "实现", "生成", "检索", "搜索", "管理", "构建", "部署", "编译",
+    "同步", "提取", "转换", "校验", "监控", "运行", "执行", "自动化", "集成",
+    "可视化", "分析", "追踪", "嵌入", "排序", "调度", "编排", "解析", "导出", "导入"
+  ],
+  "claim_stopwords": [
+    "a", "an", "the", "and", "or", "for", "with", "to", "of", "in", "on", "by",
+    "from", "is", "are", "be", "as", "this", "that", "your", "our", "you", "it",
+    "can", "will", "all", "any", "into", "via", "more", "than", "not", "no",
+    "support", "supports", "supported", "supporting", "provide", "provides",
+    "provided", "providing", "feature", "features", "fast", "easy", "simple",
+    "powerful", "full", "complete", "build", "built", "make", "made", "use",
+    "uses", "used", "using", "run", "runs", "running", "get", "getting", "quick",
+    "start", "started", "installation", "install", "usage", "license", "project",
+    "tool", "tools", "app", "application", "framework", "library", "system",
+    "platform", "solution", "open", "source", "code", "data", "via", "etc", "new",
+    "modern", "best", "world", "ready", "based", "high", "quality", "production",
+    "developer", "developers", "user", "users", "work", "works", "working",
+    "supporting", "enable", "enables", "allow", "allows", "help", "helps", "let",
+    "lets", "one", "two", "first", "also", "just", "very", "much", "well", "like",
+    "what", "when", "where", "which", "who", "how", "why", "about", "over", "under"
+  ],
+  "bilingual_aliases": {
+    "检索": ["retrieval", "search"],
+    "搜索": ["search", "retrieval"],
+    "向量": ["vector", "embedding"],
+    "嵌入": ["embedding", "vector"],
+    "知识图谱": ["knowledge", "graph"],
+    "图谱": ["graph"],
+    "缓存": ["cache"],
+    "评估": ["eval", "evaluation", "benchmark"],
+    "评测": ["eval", "evaluation", "benchmark"],
+    "基准": ["benchmark"],
+    "部署": ["deploy", "deployment"],
+    "工作流": ["workflow", "pipeline"],
+    "流水线": ["pipeline", "workflow"],
+    "代理": ["agent"],
+    "智能体": ["agent"],
+    "插件": ["plugin"],
+    "记忆": ["memory"],
+    "沙箱": ["sandbox"],
+    "隔离": ["isolation", "sandbox"],
+    "审计": ["audit"],
+    "权限": ["permission", "auth"],
+    "认证": ["auth", "authentication"],
+    "并发": ["concurrency", "parallel"],
+    "流式": ["stream", "streaming"],
+    "调度": ["scheduler", "orchestration"],
+    "编排": ["orchestration", "workflow"],
+    "多模态": ["multimodal"],
+    "语音": ["voice", "tts", "audio"],
+    "视频": ["video"],
+    "图像": ["image"],
+    "文档": ["document", "doc"],
+    "解析": ["parser", "parse"],
+    "摘要": ["summary", "summarize"],
+    "翻译": ["translation", "translate"],
+    "监控": ["monitor", "monitoring"],
+    "追踪": ["track", "tracing"],
+    "日志": ["log", "logging"],
+    "告警": ["alert", "alarm"],
+    "仪表盘": ["dashboard"],
+    "可视化": ["visualize", "visualization"],
+    "导出": ["export"],
+    "导入": ["import"],
+    "同步": ["sync"],
+    "增量": ["incremental"],
+    "快照": ["snapshot"],
+    "版本": ["version"],
+    "回滚": ["rollback"],
+    "模板": ["template"],
+    "提示词": ["prompt"],
+    "工具调用": ["tool", "function"],
+    "函数调用": ["function", "tool"],
+    "浏览器": ["browser", "playwright"],
+    "爬虫": ["crawler", "scraper", "spider"],
+    "定时": ["cron", "schedule"],
+    "通知": ["notification", "webhook"],
+    "订阅": ["feed", "rss", "atom"],
+    "数据库": ["database", "db"],
+    "索引": ["index", "indexing"],
+    "查询": ["query"],
+    "排序": ["rank", "ranking"],
+    "重排": ["rerank", "reranker"],
+    "推荐": ["recommend", "recommendation"],
+    "自动化": ["automation", "automate"],
+    "测试": ["test", "testing"]
+  },
+  "claim_thresholds": {
+    "supported": 0.6,
+    "partial": 0.25,
+    "min_supported_tokens": 1
+  },
+  "license_patterns": [
+    {"id": "AGPL-3.0", "markers": ["gnu affero general public license"]},
+    {"id": "LGPL-3.0", "markers": ["gnu lesser general public license", "version 3"]},
+    {"id": "LGPL-2.1", "markers": ["gnu lesser general public license", "version 2.1"]},
+    {"id": "GPL-3.0", "markers": ["gnu general public license", "version 3"]},
+    {"id": "GPL-2.0", "markers": ["gnu general public license", "version 2"]},
+    {"id": "SSPL-1.0", "markers": ["server side public license"]},
+    {"id": "BUSL-1.1", "markers": ["business source license"]},
+    {"id": "Elastic-2.0", "markers": ["elastic license"]},
+    {"id": "Commons-Clause", "markers": ["commons clause"]},
+    {"id": "MPL-2.0", "markers": ["mozilla public license"]},
+    {"id": "Apache-2.0", "markers": ["apache license", "version 2.0"]},
+    {"id": "MIT", "markers": ["mit license"]},
+    {"id": "MIT", "markers": ["permission is hereby granted", "free of charge"]},
+    {"id": "BSD-3-Clause", "markers": ["redistribution and use in source and binary forms", "neither the name"]},
+    {"id": "BSD-2-Clause", "markers": ["redistribution and use in source and binary forms"]},
+    {"id": "ISC", "markers": ["permission to use, copy, modify, and/or distribute"]},
+    {"id": "Unlicense", "markers": ["this is free and unencumbered software released into the public domain"]},
+    {"id": "CC0-1.0", "markers": ["cc0 1.0 universal"]}
+  ],
+  "license_nc_markers": [
+    "non-commercial", "noncommercial", "non commercial", "cc-by-nc", "cc by-nc",
+    "polyform noncommercial", "nposl", "非商业", "禁止商用"
+  ],
+  "standard_known_licenses": [
+    "MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0",
+    "LGPL-2.1", "LGPL-3.0", "GPL-2.0", "GPL-3.0", "AGPL-3.0", "Unlicense", "CC0-1.0"
+  ],
+  "additional_terms_strict": [
+    {"term": "Commons Clause", "pattern": "commons\\s+clause"},
+    {"term": "Business Source License", "pattern": "business\\s+source\\s+license"},
+    {"term": "Elastic License", "pattern": "elastic\\s+license"},
+    {"term": "SSPL", "pattern": "server\\s+side\\s+public\\s+license|\\bsspl\\b"},
+    {"term": "non-commercial", "pattern": "non[- ]?commercial|noncommercial|非商业|禁止商用"},
+    {"term": "multi-tenant restriction", "pattern": "multi[- ]?tenant|多租户"},
+    {"term": "commercial license required", "pattern": "commercial\\s+license\\s+required|需商业授权|需要商业授权"},
+    {"term": "not for commercial use", "pattern": "not\\s+for\\s+commercial\\s+use"},
+    {"term": "SaaS restriction", "pattern": "(?:may not|shall not|not permitted|prohibited)[^.\\n]{0,80}\\b(?:saas|software as a service)\\b|(?:saas|software as a service)[^.\\n]{0,80}(?:prohibited|not permitted|requires? (?:a )?commercial)"}
+  ],
+  "additional_terms_conditional": [
+    {"term": "SaaS", "pattern": "\\bsaas\\b|software\\s+as\\s+a\\s+service"},
+    {"term": "multi-tenant", "pattern": "multi[- ]?tenant"},
+    {"term": "branding retention", "pattern": "branding|brand\\s+name"},
+    {"term": "trademark restriction", "pattern": "trademark"}
+  ],
+  "eval_path_patterns": [
+    "(^|/)evals?(/|$)", "(^|/)benchmarks?(/|$)", "(^|/)bench/",
+    "(^|/)(eval|benchmark|bench)[^/]*\\.(py|sh|js|ts|rb|go|rs)$",
+    "(^|/)[^/]*_(eval|benchmark|bench)[^/]*\\.(py|sh|js|ts)$"
+  ],
+  "eval_terms": ["eval", "evaluation", "benchmark", "bench", "评测", "评估", "基准", "测试集"],
+  "eval_negative_markers": [
+    "\\bfail(?:ed|ing|s)?\\b", "\\bregression\\b", "\\bregressed\\b", "\\bdegraded\\b",
+    "\\bdegrade(?:s|d)?\\b", "\\bworse\\b", "known\\s+failures?", "cannot\\s+reproduce",
+    "not\\s+reproducible", "below\\s+(?:the\\s+)?(?:baseline|threshold|target)",
+    "underperform(?:s|ed)?", "失败", "回归", "劣化", "退化", "无法复现", "未达标",
+    "低于.{0,8}(?:基线|阈值|目标)"
+  ],
+  "eval_required_fields": ["data_scale", "model", "config", "failure_cases"],
+  "issue_buckets": {
+    "critical_blocker": [
+      "\\bcritical\\b", "\\bblocker\\b", "\\bblocking\\b", "\\bp0\\b", "阻塞", "严重", "紧急"
+    ],
+    "race_concurrency": [
+      "race\\s+condition", "data\\s+race", "\\brace\\b", "\\bdeadlock\\b", "死锁", "竞态"
+    ],
+    "data_loss_corruption": [
+      "data\\s+loss", "data\\s+corruption", "\\bcorrupt(?:s|ed|ion)?\\b", "null\\s+embedding",
+      "数据丢失", "数据损坏"
+    ],
+    "crash_availability": [
+      "\\bcrash(?:es|ed|ing)?\\b", "segfault", "\\boutage\\b", "\\bhang(?:s|ing)?\\b",
+      "崩溃", "闪退"
+    ]
+  },
+  "issue_negations": [
+    "\\bno\\b", "\\bnot\\b", "\\bwithout\\b", "\\bnever\\b", "\\bcannot\\b", "\\bcan't\\b",
+    "\\bdoesn't\\b", "\\bdoes not\\b", "\\bdon't\\b", "\\bisn't\\b", "\\baren't\\b",
+    "\\bzero\\b", "无", "没有", "不存在", "不会", "并非", "未发现"
+  ],
+  "security_policy_paths": [
+    "(^|/)security\\.md$", "^\\.github/security\\.md$", "^docs/security\\.md$"
+  ],
+  "codeowners_paths": ["^\\.github/codeowners$", "^codeowners$", "^docs/codeowners$"],
+  "env_secret_suffixes": ["_API_KEY", "_KEY", "_TOKEN", "_SECRET", "_ENDPOINT", "_BASE_URL"],
+  "external_package_categories": {
+    "llm_provider_sdk": ["openai", "anthropic", "google-generativeai", "google-genai", "litellm", "cohere", "mistralai", "ollama", "vllm", "transformers", "sentence-transformers", "llama-cpp-python", "dashscope", "qianfan", "zhipuai"],
+    "cloud_sdk": ["boto3", "google-cloud-storage", "google-cloud-aiplatform", "azure-identity", "azure-storage-blob", "supabase"],
+    "http_client": ["requests", "httpx", "aiohttp", "urllib3", "axios", "node-fetch", "got"],
+    "browser_automation": ["playwright", "selenium", "puppeteer", "pyppeteer"],
+    "web_discovery_scraping": ["feedparser", "beautifulsoup4", "bs4", "scrapy", "trafilatura", "newspaper3k", "cheerio"],
+    "media": ["ffmpeg-python", "moviepy", "pillow", "opencv-python", "whisper", "openai-whisper", "elevenlabs"],
+    "search": ["tavily-python", "serpapi", "duckduckgo-search", "exa-py", "wikipedia"]
+  },
+  "tool_category_patterns": {
+    "shell_cli": ["bash", "shell", "zsh", "powershell", "cli", "terminal"],
+    "http_fetch": ["curl", "wget", "requests", "httpx", "axios", "httpie"],
+    "browser_automation_computer_use": ["playwright", "selenium", "puppeteer", "browser-use", "computer-use"],
+    "web_discovery_scraping": ["scrapy", "beautifulsoup", "serp", "tavily", "firecrawl", "crawler", "scraper", "sitemap", "ai-scraper"],
+    "feed": ["rss", "atom", "json feed", "feedparser"],
+    "webhook_messaging": ["webhook", "slack", "discord", "telegram", "lark", "feishu"],
+    "tts_audio": ["tts", "elevenlabs", "whisper", "speech", "audio"],
+    "media": ["ffmpeg", "image", "video", "crop", "cut", "caption", "pillow", "opencv"],
+    "search": ["search", "serp", "elasticsearch", "meilisearch", "tavily"],
+    "generation": ["generate", "llm", "openai", "anthropic", "text-generation"],
+    "analysis_audit": ["audit", "analysis", "pytest", "ruff", "eslint", "mypy", "coverage", "validator"],
+    "document_rw": ["read", "write", "create", "pdf", "markdown", "docx"],
+    "orchestration": ["planner", "workflow", "agent", "langgraph", "crewai", "dify"],
+    "source_control": ["git", "clone", "github"],
+    "build": ["docker", "dockerfile", "makefile", "build", "package.json", "pyproject"]
+  }
+}
