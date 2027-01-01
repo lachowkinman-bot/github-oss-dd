@@ -2,6 +2,12 @@
 
 **简体中文** | [English](README.md)
 
+**中文一句话** — 离线确定性的 GitHub 开源项目尽调技能：供应链审计 + 五维选型证据 + 一页报告卡 / 九章详细报告 / 版本化增量报告。**English TL;DR** — Offline deterministic due-diligence skill for GitHub projects: supply-chain audit, five-dimension selection evidence, one-page report card, nine-chapter report and versioned incremental reports.
+
+- **从 Release 源码包安装**：下载 [`github-oss-dd-v1.8.1.zip`](https://github.com/lachowkinman-bot/github-oss-dd/releases)，解压后运行 `python install.py --full`。
+- **逐步 SOP（安装 → 复现报告 → 增量更新 1.1 → 修复 bug）**：[`SOP.zh-CN.md`](SOP.zh-CN.md) · [`SOP.md`](SOP.md)（English）。
+- **当前版本**：[v1.8.1](https://github.com/lachowkinman-bot/github-oss-dd/releases/tag/v1.8.1) · **上一版**：[v1.8.0](https://github.com/lachowkinman-bot/github-oss-dd/releases/tag/v1.8.0)
+
 **GitHub 开源项目供应链尽调技能（github-oss-dd · OSS supply-chain due diligence / dependency risk assessment / license compliance）**——代码与依赖风险、间接依赖与构建脚本投毒检查、维护者集中度与活跃度真实性（star/fork 与 commit 交叉验证）、许可证合规与传染性判定，输出带证据引用的风险清单、红旗分级（红/黄/绿）与待补证清单；并只读消费工作流 v2 四层结果（复用边界、资产索引、组合图谱 / 组合本体、Token 治理），以单页四问回答任意仓的复用与组合问题。
 
 > 作者/维护者：**lachowkinman-bot** · 来源：https://github.com/lachowkinman-bot/github-oss-dd · 许可证：**Apache-2.0**（`LICENSE` + `NOTICE`）
@@ -26,14 +32,26 @@
 - `gh repo view lachowkinman-bot/github-oss-dd`
 - `gh api repos/lachowkinman-bot/github-oss-dd`
 - `gh search repos github-oss-dd supply-chain due diligence`
-- 关键词：`github-oss-dd`、`supply-chain due diligence`、`dependency risk`、`license compliance`、`复用边界`、`资产索引`、`组合图谱`、`组合本体`、`Token 治理`、`全量 tarball 补采`、`四层重锁`、`独立模型审计`、`独立审计上下文隔离`、`可复用脚本沉淀`、`full-tarball recollect`、`full-tarball relock`、`four-layer relock`、`independent model audit`、`cap exception`、`raw_sparse_cap_exception`、`任务分级路由`、`token 治理策略`、`review packet`、`数据治理`、`脚本 manifest`、`环境兼容矩阵`、`workflow_review`、`自审（确定性）`、`Apache-2.0`、`lachowkinman-bot`。
+- 关键词：`github-oss-dd`、`supply-chain due diligence`、`dependency risk`、`license compliance`、`复用边界`、`资产索引`、`组合图谱`、`组合本体`、`Token 治理`、`全量 tarball 补采`、`四层重锁`、`独立模型审计`、`独立审计上下文隔离`、`可复用脚本沉淀`、`full-tarball recollect`、`full-tarball relock`、`four-layer relock`、`independent model audit`、`cap exception`、`raw_sparse_cap_exception`、`任务分级路由`、`token 治理策略`、`review packet`、`数据治理`、`脚本 manifest`、`环境兼容矩阵`、`workflow_review`、`自审（确定性）`、`选型证据包`、`五维尽调`、`报告卡`、`详细尽调报告`、`版本化增量报告`、`零代码复现指南`、`SOP`、`installer`、`Apache-2.0`、`lachowkinman-bot`。
 
-## 安装（ZCode）
+## 安装（推荐用安装器）
+
+**从 Release 源码包安装（目标机全新环境可用）：**
 
 ```bash
-# 复制到用户技能目录（任一发现路径均可）
-cp -r . ~/.agents/skills/github-oss-dd/
+# 1) 从 GitHub Releases 下载并解压 github-oss-dd-v1.8.1.zip，进入解压目录
+cd github-oss-dd-v1.8.1
+python install.py --full          # 复制到 ~/.agents/skills/github-oss-dd，并运行自测 + 112 evals
 ```
+
+```bash
+# 2) 或从 Git 克隆安装
+git clone --branch v1.8.1 --depth 1 https://github.com/lachowkinman-bot/github-oss-dd.git
+cd github-oss-dd
+python install.py --full --target ~/.agents/skills/github-oss-dd
+```
+
+无需 `pip install`；`install.py` 先写入临时目录再原子替换，安装后校验，校验失败自动恢复旧版本；支持 `--dry-run`。手动复制（`cp -r . ~/.agents/skills/github-oss-dd/`）仍可用。完整“安装 → 复现报告 → 增量更新 → 故障修复”步骤见 [`SOP.zh-CN.md`](SOP.zh-CN.md)。
 
 ## 快速开始
 
@@ -248,3 +266,4 @@ data-test/                     pika 真实缓存夹具
 
 许可：Apache License 2.0（`LICENSE`）；版权、作者/来源署名与再分发要求见 `NOTICE`。
 - v1.8.0（2027-01-01）——报告卡 + 九章详细报告 + 版本化增量报告：`report_compile.py`、`report_rules.json`、`report.v1`、章节复用/失效、diff、人工签核、多语言、17 个新 evals（112/112）；L1 确定性自审。
+- v1.8.1（2027-01-01）——补丁：一键 `install.py`（原子替换/校验/失败回滚）、双语 SOP（安装/复现/增量更新/排障/TDD 修复）、双语简述、GitHub description/topics/labels 同步；采集 selftest 离线化 13/13。

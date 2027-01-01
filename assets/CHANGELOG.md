@@ -1,6 +1,19 @@
 # CHANGELOG — github-oss-dd
 > 版本语义：v0.x 案例版 / v1.x 验证版 / v1.x.y 修补版。禁止无回测变更、禁止覆盖旧版。
 
+## v1.8.1 — 2027-01-01（可安装性 + 双语 SOP + 检索元数据补丁）
+
+**问题**：v1.8.0 已提供 Release zip，但解压目录名带版本号、无安装器与回滚校验；README 以功能清单为主，缺少从安装到复现报告、增量更新、排障与修 bug 的端到端 SOP；GitHub description/topics 未同步 v1.7/v1.8 关键词，仓库缺少可按领域检索的 labels。
+
+**修改**：
+- 新增 `install.py`（stdlib-only）：从 Release zip/clone 原子安装到 `~/.agents/skills/github-oss-dd`（可 `--target`），安装后运行 5 项离线 selftest；`--full` 追加 112 evals；校验失败恢复旧版本；支持 `--dry-run`/`--no-verify`。
+- 新增 `SOP.md`（English）与 `SOP.zh-CN.md`（中文）：Release 源码包安装、验证、单仓复现、1.0→1.1 增量更新、双语叙事、profile/pilot 签核、故障排查表、TDD 修 bug 与发布清单。
+- README 顶部新增中英双语一句话简述、Release/SOP 入口与安装器快速路径；同步检索关键词；`scripts/collect_selection.py --selftest` 移除网络依赖（12/12→13/13，输出“ref resolver fails closed offline”）。
+- GitHub 仓库 description/topics 与 labels 同步 v1.7/v1.8 关键词（selection evidence、report card、versioned/incremental reports、zero-code guide、SOP、installer 等）；新增 issue templates 引导 `bug`/`enhancement`/`documentation` 标签。
+- 发布 v1.8.1 patch；v1.8.0 tag/Release 保持不可变。
+
+**验证**：evals 112/112 PASS；report_compile selftest 12/12；selection_scan selftest 16/16 与 benchmark 1.0/0.0；collect_selection selftest 13/13（离线）；local_audit 15/15 与 benchmark 1.0/0.0；eval_dd 8/8；workflow_review 7/7；从 v1.8.1 Release zip 在全新目录 `python install.py --full` 后 112/112 PASS（目标机安装复现证据）。
+
 ## v1.8.0 — 2027-01-01（报告卡 + 九章详细尽调报告 + 版本化增量报告）
 
 **问题**：v1.7.0 只有证据内核与摘要，缺少可交付的报告卡、九章详报、零代码复现指南、关联项目/工具箱/可复用资产，以及按用户尽调轮次演进的不可变版本链与只重算受影响章节的增量机制。

@@ -2,6 +2,12 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+**English TL;DR** — Offline deterministic due-diligence skill for GitHub projects: supply-chain audit + five-dimension selection evidence + one-page report card, nine-chapter detailed report and versioned incremental reports. **中文一句话** — 离线确定性的 GitHub 开源项目尽调技能：供应链审计 + 五维选型证据 + 报告卡 / 九章详尽报告 / 版本化增量报告。
+
+- **Install from Release**: download [`github-oss-dd-v1.8.1.zip`](https://github.com/lachowkinman-bot/github-oss-dd/releases), extract, then `python install.py --full`.
+- **Step-by-step SOP (install → reproduce a report → update 1.1 → fix bugs)**: [`SOP.md`](SOP.md) (English) · [`SOP.zh-CN.md`](SOP.zh-CN.md) (中文).
+- **Release**: [v1.8.1](https://github.com/lachowkinman-bot/github-oss-dd/releases/tag/v1.8.1) · **Previous**: [v1.8.0](https://github.com/lachowkinman-bot/github-oss-dd/releases/tag/v1.8.0)
+
 **GitHub open-source supply-chain due diligence skill** (`github-oss-dd`) — evidence-backed risk assessment for repositories and dependencies: dependency & build-script poisoning checks, transitive dependency and license zoning, maintainer concentration / activity authenticity (stars/forks vs commits), license compliance and copyleft obligations, red/yellow/green flags, and a verification checklist. It also reads the four-layer workflow v2 outputs (`reuse boundary`, `asset index`, `composition graph` / ontology, `Token governance`) to answer reuse and composition questions from a single offline page.
 
 > Author / maintainer: **lachowkinman-bot** · Source: https://github.com/lachowkinman-bot/github-oss-dd · License: **Apache-2.0** (`LICENSE` + `NOTICE`)
@@ -26,13 +32,26 @@ Repository description, topics, and README / SKILL.md descriptions share the sam
 - `gh repo view lachowkinman-bot/github-oss-dd`
 - `gh api repos/lachowkinman-bot/github-oss-dd`
 - `gh search repos github-oss-dd supply-chain due diligence`
-- Keywords: `github-oss-dd`, `supply-chain due diligence`, `dependency risk`, `license compliance`, `reuse boundary`, `asset index`, `composition graph`, `Token governance`, `full-tarball recollect`, `four-layer relock`, `independent model audit`, `isolated audit context`, reusable script sediment, `full-tarball relock`, `raw_sparse_cap_exception`, `task routing`, `token policy`, `review packet`, `data governance`, `script manifest`, `environment compatibility matrix`, `workflow_review`, `local audit`, `offline audit`, `no third-party model`, `self-audit`, `Apache-2.0`, `lachowkinman-bot`.
+- Keywords: `github-oss-dd`, `supply-chain due diligence`, `dependency risk`, `license compliance`, `reuse boundary`, `asset index`, `composition graph`, `Token governance`, `full-tarball recollect`, `four-layer relock`, `independent model audit`, `isolated audit context`, reusable script sediment, `full-tarball relock`, `raw_sparse_cap_exception`, `task routing`, `token policy`, `review packet`, `data governance`, `script manifest`, `environment compatibility matrix`, `workflow_review`, `local audit`, `offline audit`, `no third-party model`, `self-audit`, `selection evidence pack`, `five-dimension due diligence`, `report card`, `detailed report`, `versioned incremental reports`, `zero-code reproduction guide`, `project report`, `SOP`, `installer`, `Apache-2.0`, `lachowkinman-bot`.
 
 ## Install
 
+**From the Release source package (recommended; works on a fresh target machine):**
+
 ```bash
-cp -r github-oss-dd ~/.agents/skills/github-oss-dd/
+# 1) download and extract github-oss-dd-v1.8.1.zip from GitHub Releases
+cd github-oss-dd-v1.8.1
+python install.py --full          # copies to ~/.agents/skills/github-oss-dd and runs self-tests + 112 evals
 ```
+
+```bash
+# 2) or from a git clone
+git clone --branch v1.8.1 --depth 1 https://github.com/lachowkinman-bot/github-oss-dd.git
+cd github-oss-dd
+python install.py --full --target ~/.agents/skills/github-oss-dd
+```
+
+No `pip install` is needed. `install.py` stages atomically, verifies the installed copy, restores the previous installation if verification fails, and supports `--dry-run`. Manual copy (`cp -r . ~/.agents/skills/github-oss-dd/`) still works. See [`SOP.md`](SOP.md) for the full install → reproduce → update → repair walkthrough.
 
 ## Quick start (single repository, 8 stages)
 
@@ -211,3 +230,4 @@ See [`assets/CHANGELOG.md`](assets/CHANGELOG.md) for the full history.
 
 License: Apache License 2.0 (`LICENSE`); see `NOTICE` for copyright, author/source attribution, and redistribution requirements.
 - v1.8.0（2027-01-01）——报告卡 + 九章详细报告 + 版本化增量报告：`report_compile.py`、`report_rules.json`、`report.v1`、章节复用/失效、diff、人工签核、多语言、17 个新 evals（112/112）；L1 确定性自审。
+- v1.8.1 (2027-01-01) — patch: one-command `install.py` with rollback/verification, bilingual SOP (install/reproduce/incremental update/troubleshooting/TDD bug-fix), bilingual quick summaries, updated GitHub description/topics/labels; offline collector selftest 13/13.

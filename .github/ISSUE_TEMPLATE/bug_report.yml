@@ -1,0 +1,44 @@
+name: Bug report / 缺陷报告
+description: Report a reproducible failure in install, collection, evidence scan, report compiler or SOP.
+title: "[bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: run the commands in SOP.md / SOP.zh-CN.md and attach the failing output.
+        Never paste real API keys, tokens or private repository content.
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: "v1.8.1 / commit"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Failing command
+      description: Exact command and working directory role (not absolute local paths).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Output / evidence
+      description: Redact secrets and private text; include failing eval case ID if any.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I can reproduce this with synthetic fixtures or a public repository.
+        - label: I did not include secrets or private repository text.

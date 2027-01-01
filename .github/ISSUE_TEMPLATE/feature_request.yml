@@ -1,0 +1,30 @@
+name: Feature / docs request
+description: Propose a skill, evidence rule, report capability, SOP or label/topic improvement.
+title: "[feature] "
+labels: ["enhancement", "documentation"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / user scenario
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Include the evidence source and fail-closed boundary if it affects rules.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - selection evidence / rules
+        - report compiler / version lifecycle
+        - installer / release packaging
+        - SOP / docs / discoverability
+        - evals / workflow review
+    validations:
+      required: true

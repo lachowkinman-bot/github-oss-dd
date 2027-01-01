@@ -513,13 +513,22 @@ def selftest():
         wl, wt = _whitelist_paths(["README.md", "src/a.py", "evals/run.py", "node_modules/x/a.js", "logo.png"], rules)
         ck("whitelist includes docs/eval/source and excludes vendor/binary",
            "README.md" in wl and "evals/run.py" in wl and "src/a.py" in wl and not any("node_modules" in x or x.endswith(".png") for x in wl), str(wl))
-        # URL encoding / ref resolve pure failure path
+        # ref resolver fail-closed without touching the network (monkeypatch API helper)
+        global _api_json
+        orig_api = _api_json
         try:
-            _resolve_ref("a/b", "missing", "", "a" * 40)
-            # network may succeed only if repo exists; not a pure offline check - skip assertion
-            ck("ref resolver reachable", True, "network/skip")
-        except Exception as e:
-            ck("ref resolver fails closed", "REF_" in str(e), str(e)[:80])
+            def _offline_api(*a, **k):
+                raise RuntimeError("OFFLINE_TEST")
+            _api_json = _offline_api
+            try:
+                _resolve_ref("a/b", "missing", "", "a" * 40)
+                ck("ref resolver fails closed offline", False, "did not raise")
+            except Exception as e:
+                ck("ref resolver fails closed offline", "REF_RESOLVE_FAILED" in str(e), str(e)[:80])
+        finally:
+            _api_json = orig_api
+        # explicit no-network behaviour of selftest: all checks stay local
+        ck("manual ref fallback stays pinned", _resolve_ref("a/b", None, "", "d" * 40).get("commit_sha") == "d" * 40)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     passed = sum(1 for _, ok, _ in checks if ok)
